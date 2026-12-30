@@ -59,7 +59,7 @@ process.on('unhandledRejection', (e) => { console.error(e); process.exit(1); });
     check('POST /v1/scrapes starts a scrape (202 with its address)', started.status === 202 && !!started.json.id && started.headers.get('location') === `/v1/scrapes/${started.json.id}`, started.text);
     const id = started.json.id;
     let s; for (let i = 0; i < 240; i++) { s = (await call(`/v1/scrapes/${id}`, { key })).json; if (s.finished) break; await new Promise((r) => setTimeout(r, 1000)); }
-    check('the scrape finishes and reports pages and scores', s.finished && s.pages >= 2 && s.scores && typeof s.scores.overall === 'number' && !!s.scores.areas.security, JSON.stringify(s).slice(0, 300));
+    check('the scrape finishes and reports pages and scores', s.finished && !!s.finishedAt && s.pages >= 2 && s.scores && typeof s.scores.overall === 'number' && !!s.scores.areas.security, JSON.stringify(s).slice(0, 300));
     const list = (await call('/v1/scrapes?limit=5', { key })).json; check('it is listed', list.scrapes.some((x) => x.id === id));
     const pages = (await call(`/v1/scrapes/${id}/pages?limit=3`, { key })).json;
     check('pages are listed, with paging', pages.total >= 2 && pages.pages.length <= 3 && !!pages.pages[0].id, JSON.stringify(pages).slice(0, 300));
