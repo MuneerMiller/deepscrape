@@ -245,7 +245,7 @@ small website's address and it reads up to 50 pages, then scores the site for se
 and search, shows the design tokens and every issue page by page, and exports a Markdown report, a CSV page list, JSON,
 design tokens as CSS and security header settings.
 
-Small websites to try: example.com, info.cern.ch (the first website), quotes.toscrape.com and books.toscrape.com
+Small websites to try: example.com, info.cern.ch (the first website, http only), quotes.toscrape.com and books.toscrape.com
 (made for scraping practice), scrapethissite.com, berkshirehathaway.com, and jgthms.com/web-design-in-4-minutes.
 
 The live version reads pages as the server sends them, without running their scripts, so sites built entirely in

@@ -76,6 +76,7 @@ export default {
     const meta = { ...cors(origin), 'x-status': String(res.status), 'x-final-url': res.url, 'x-headers': encodeURIComponent(JSON.stringify(headers)), 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' };
     if (type && !TYPES.test(type)) { await res.body?.cancel(); return new Response('', { status: 200, headers: { ...meta, 'x-truncated': 'not-text' } }); }
 
+    if (!res.body) return new Response('', { status: 200, headers: meta });
     // Read at most MAX_BYTES.
     const reader = res.body.getReader(); const chunks = []; let size = 0, truncated = false;
     for (;;) {
