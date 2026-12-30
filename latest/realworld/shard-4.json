@@ -4,20 +4,20 @@
   "pages": 15,
   "node": "v22.24.0",
   "platform": "linux",
-  "finished": "2026-12-30T20:44:09.258Z",
+  "finished": "2026-12-30T20:56:34.435Z",
   "results": [
     {
       "url": "https://jgthms.com/web-design-in-4-minutes/",
       "kind": "one long designed page",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 32,
+        "seconds": 33,
         "hung": false,
         "crashed": false,
         "error": null,
         "pages": 15,
         "okPages": 15,
-        "words": 4168,
+        "words": 4166,
         "emptyPages": 0,
         "statuses": "200:15",
         "needSignIn": 1,
@@ -29,8 +29,8 @@
           "differing": []
         },
         "scores": {
-          "overall": 65,
-          "security": 45,
+          "overall": 64,
+          "security": 44,
           "accessibility": 68,
           "speed": 100,
           "privacy": 18,
@@ -70,7 +70,7 @@
           "Jekyll v3.10.0",
           "React"
         ],
-        "peakRssMb": 233,
+        "peakRssMb": 231,
         "lastLog": [
           "[  15] 200  https://jgthms.com/wysiwyg.css/  (28 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
@@ -82,11 +82,11 @@
         "flags": []
       },
       "lighthouse": {
-        "performance": 98,
+        "performance": 88,
         "accessibility": 89,
         "bestPractices": 100,
         "seo": 91,
-        "lcpMs": 1917
+        "lcpMs": 3776
       },
       "axe": {
         "rules": 2,
@@ -112,7 +112,7 @@
       "kind": "content written by JavaScript",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 25,
+        "seconds": 21,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -163,23 +163,23 @@
           "Bootstrap",
           "jQuery 2.1.4"
         ],
-        "peakRssMb": 200,
+        "peakRssMb": 208,
         "lastLog": [
           "[  14] 200  https://quotes.toscrape.com/tag/life/page/1/  (74 queued)",
           "[  15] 200  https://quotes.toscrape.com/tag/live/page/1/  (74 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 19s: 15 pages, 7 assets, 0 files, 0 API responses.",
+          "Done in 20s: 15 pages, 7 assets, 0 files, 0 API responses.",
           "74 URLs were still queued (page limit reached or stopped). Resume to continue."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 97,
+        "performance": 92,
         "accessibility": 83,
         "bestPractices": 89,
         "seo": 90,
-        "lcpMs": 2044
+        "lcpMs": 3092
       },
       "axe": {
         "rules": 4,
@@ -207,13 +207,13 @@
       "kind": "shop sandbox, tabs and menus",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 134,
+        "seconds": 133,
         "hung": false,
         "crashed": false,
         "error": null,
         "pages": 15,
         "okPages": 15,
-        "words": 13140,
+        "words": 13130,
         "emptyPages": 0,
         "statuses": "200:15",
         "needSignIn": 0,
@@ -225,30 +225,30 @@
           "differing": []
         },
         "scores": {
-          "overall": 78,
-          "security": 78,
+          "overall": 81,
+          "security": 88,
           "accessibility": 99,
           "speed": 89,
-          "privacy": 24,
+          "privacy": 29,
           "search": 100
         },
         "topDeductions": {
           "security": [
-            "Session-type cookie readable by scripts (-10)",
             "Cookie without the Secure flag (-4)",
-            "Content Security Policy allows inline scripts (-4)"
+            "Content Security Policy allows inline scripts (-4)",
+            "Scripts from other sites loaded without integrity checks (-4)"
           ],
           "accessibility": [
             "Text with low contrast (-0.9)",
             "Heading levels skipped (-0.1)"
           ],
           "speed": [
-            "Pages are heavy (-11)"
+            "Pages are heavy (-10.9)"
           ],
           "privacy": [
             "Trackers (-40)",
             "Tracking with no consent banner seen (-15)",
-            "Many other companies contacted (-11)"
+            "Many other companies contacted (-8)"
           ],
           "search": []
         },
@@ -259,33 +259,33 @@
           "Amazon CloudFront",
           "WooCommerce"
         ],
-        "peakRssMb": 235,
+        "peakRssMb": 236,
         "lastLog": [
           "[  14] 200  https://webscraper.io/tutorials  (463 queued)",
           "[  15] 200  https://webscraper.io/test-sites  (463 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 133s: 15 pages, 116 assets, 3 files, 149 API responses.",
+          "Done in 133s: 15 pages, 117 assets, 3 files, 101 API responses.",
           "463 URLs were still queued (page limit reached or stopped). Resume to continue."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 61,
+        "performance": 74,
         "accessibility": 96,
-        "bestPractices": 96,
+        "bestPractices": 75,
         "seo": 100,
-        "lcpMs": 4846
+        "lcpMs": 2862
       },
       "axe": {
         "rules": 2,
         "critical": 0,
-        "serious": 10,
+        "serious": 9,
         "moderate": 0,
         "minor": 0,
         "score": 84,
         "top": [
-          "color-contrast (serious, 8)",
+          "color-contrast (serious, 7)",
           "label-content-name-mismatch (serious, 2)"
         ]
       },
@@ -361,21 +361,21 @@
           "  bot check  https://securityheaders.com/api/manage",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 16s: 7 pages, 29 assets, 2 files, 6 API responses.",
+          "Done in 17s: 7 pages, 30 assets, 2 files, 6 API responses.",
           "1 pages need a sign-in or human check and were not scraped (listed in site.json).",
-          "18 URLs skipped because robots.txt disallows them."
+          "21 URLs skipped because robots.txt disallows them."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 96,
+        "performance": 95,
         "accessibility": 86,
         "bestPractices": 93,
         "seo": 100,
-        "lcpMs": 2473
+        "lcpMs": 2655
       },
       "axe": {
-        "error": "page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'script-src 'nonce-pxtgNsFHWyyWTuDXSO15eA' 'unsafe-eval' https://challenges.cloudflare.com'. Either the 'unsafe-inline' keyword, a hash ('sha256-h2IXB6eQho27Dj+vz4OaTmk347w8QkPSVHmwbg9vOi8='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        "error": "page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'script-src 'nonce-3LC5FMssx30DB2b1XZXCfm' 'unsafe-eval' https://challenges.cloudflare.com'. Either the 'unsafe-inline' keyword, a hash ('sha256-h2IXB6eQho27Dj+vz4OaTmk347w8QkPSVHmwbg9vOi8='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
       },
       "observatory": {
         "grade": "A+",
@@ -389,7 +389,7 @@
       "kind": "language site",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 55,
+        "seconds": 54,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -445,23 +445,23 @@
           "Google Fonts",
           "Server: Google Frontend"
         ],
-        "peakRssMb": 809,
+        "peakRssMb": 781,
         "lastLog": [
-          "[  14] 200  https://go.dev/solutions/  (192 queued)",
-          "[  15] 200  https://go.dev/dl  (9346 queued)",
+          "[  14] 200  https://go.dev/dl  (9346 queued)",
+          "[  15] 200  https://go.dev/solutions/  (9346 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 53s: 15 pages, 132 assets, 3 files, 25 API responses.",
+          "Done in 52s: 15 pages, 134 assets, 3 files, 25 API responses.",
           "9346 URLs were still queued (page limit reached or stopped). Resume to continue."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 84,
+        "performance": 78,
         "accessibility": 88,
         "bestPractices": 93,
         "seo": 85,
-        "lcpMs": 3399
+        "lcpMs": 4276
       },
       "axe": {
         "error": "page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'sha256-n6OdwTrm52KqKm6aHYgD0TFUdMgww4a0GQlIAVrMzck=' 'sha256-4ryYrf7Y5daLOBv0CpYtyBIcJPZkRD2eBPdfqsN3r1M=' 'sha256-sVKX08+SqOmnWhiySYk3xC7RDUgKyAkmbXV2GWts4fo=' www.google.com apis.google.com www.gstatic.com gstatic.com support.google.com www.googletagmanager.com www.google-analytics.com ssl.google-analytics.com tagmanager.google.com'. Either the 'unsafe-inline' keyword, a hash ('sha256-h2IXB6eQho27Dj+vz4OaTmk347w8QkPSVHmwbg9vOi8='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
@@ -478,15 +478,15 @@
       "kind": "Svelte site",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 63,
+        "seconds": 60,
         "hung": false,
         "crashed": false,
         "error": null,
-        "pages": 25,
+        "pages": 24,
         "okPages": 14,
-        "words": 29058,
+        "words": 30160,
         "emptyPages": 0,
-        "statuses": "200:24 404:1",
+        "statuses": "200:23 404:1",
         "needSignIn": 0,
         "robotsSkipped": 0,
         "selfCheck": {
@@ -496,12 +496,12 @@
           "differing": []
         },
         "scores": {
-          "overall": 82,
+          "overall": 83,
           "security": 68,
           "accessibility": 83,
           "speed": 86,
           "privacy": 85,
-          "search": 87
+          "search": 92
         },
         "topDeductions": {
           "security": [
@@ -511,20 +511,20 @@
           ],
           "accessibility": [
             "Text with low contrast (-15)",
-            "Heading levels skipped (-1.2)",
+            "Heading levels skipped (-1.5)",
             "Form fields without a label (-0.3)"
           ],
           "speed": [
-            "Very large page structure (-7.7)",
-            "Pages are heavy (-5.9)"
+            "Very large page structure (-7.8)",
+            "Pages are heavy (-6)"
           ],
           "privacy": [
             "No privacy policy found (-15)"
           ],
           "search": [
             "Broken links inside the site (-5.4)",
-            "Pages without a main heading (-2.1)",
-            "Pages without a description (-1.4)"
+            "Pages without a main heading (-0.7)",
+            "Pages sharing a title (-0.7)"
           ]
         },
         "technologies": [
@@ -532,23 +532,23 @@
           "Server: Vercel",
           "Vercel"
         ],
-        "peakRssMb": 364,
+        "peakRssMb": 395,
         "lastLog": [
-          "[  24] 200  https://svelte.dev/docs/kit/remote-functions  (435 queued)",
-          "[  25] 200  https://svelte.dev/docs/ai/skills  (436 queued)",
+          "[  23] 200  https://svelte.dev/docs/ai/local-setup  (438 queued)",
+          "[  24] 200  https://svelte.dev/docs/ai/remote-setup  (439 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 62s: 25 pages, 119 assets, 14 files, 22 API responses.",
-          "436 URLs were still queued (page limit reached or stopped). Resume to continue."
+          "Done in 58s: 24 pages, 121 assets, 13 files, 22 API responses.",
+          "439 URLs were still queued (page limit reached or stopped). Resume to continue."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 97,
+        "performance": 96,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 92,
-        "lcpMs": 2540
+        "lcpMs": 2602
       },
       "axe": {
         "rules": 1,

@@ -4,14 +4,14 @@
   "pages": 15,
   "node": "v22.24.0",
   "platform": "linux",
-  "finished": "2026-12-30T20:46:06.669Z",
+  "finished": "2026-12-30T20:57:08.912Z",
   "results": [
     {
       "url": "http://info.cern.ch/",
       "kind": "the first website, plain http",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 21,
+        "seconds": 20,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -60,7 +60,7 @@
         "technologies": [
           "Server: Apache"
         ],
-        "peakRssMb": 143,
+        "peakRssMb": 160,
         "lastLog": [
           "[  14] 200  http://info.cern.ch/hypertext/WWW/LineMode/Browser.html  (83 queued)",
           "[  15] 200  http://info.cern.ch/hypertext/WWW/NeXT/WorldWideWeb.html  (88 queued)",
@@ -156,7 +156,7 @@
           "Cloudflare",
           "GitHub Pages"
         ],
-        "peakRssMb": 244,
+        "peakRssMb": 242,
         "lastLog": [
           "[  14] 404  https://danluu.com/no-slow/&  (509 queued)",
           "[  15] 404  https://danluu.com/bitfunnel-sigir.pdf&  (509 queued)",
@@ -172,7 +172,7 @@
         "accessibility": 70,
         "bestPractices": 96,
         "seo": 73,
-        "lcpMs": 859
+        "lcpMs": 840
       },
       "axe": {
         "rules": 6,
@@ -201,7 +201,7 @@
       "kind": "shop sandbox, pagination",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 23,
+        "seconds": 22,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -249,13 +249,13 @@
           "jQuery 1.9.1",
           "Bootstrap"
         ],
-        "peakRssMb": 212,
+        "peakRssMb": 206,
         "lastLog": [
           "[  14] 200  https://books.toscrape.com/catalogue/category/books/nonfiction_13/index.html  (266 queued)",
           "[  15] 200  https://books.toscrape.com/catalogue/category/books/music_14/index.html  (277 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 21s: 15 pages, 241 assets, 0 files, 0 API responses.",
+          "Done in 20s: 15 pages, 241 assets, 0 files, 0 API responses.",
           "277 URLs were still queued (page limit reached or stopped). Resume to continue."
         ],
         "flags": []
@@ -265,7 +265,7 @@
         "accessibility": 87,
         "bestPractices": 75,
         "seo": 91,
-        "lcpMs": 1563
+        "lcpMs": 1706
       },
       "axe": {
         "rules": 4,
@@ -346,7 +346,7 @@
           "Jekyll v4.4.1",
           "GitHub Pages"
         ],
-        "peakRssMb": 228,
+        "peakRssMb": 226,
         "lastLog": [
           "[  15] 200  https://www.w3.org/WAI/demos/bad/changelog.html  (242 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
@@ -358,11 +358,11 @@
         "flags": []
       },
       "lighthouse": {
-        "performance": 76,
+        "performance": 67,
         "accessibility": 93,
         "bestPractices": 96,
         "seo": 45,
-        "lcpMs": 2773
+        "lcpMs": 2792
       },
       "axe": {
         "rules": 2,
@@ -437,7 +437,7 @@
         "technologies": [
           "Server: nginx"
         ],
-        "peakRssMb": 251,
+        "peakRssMb": 260,
         "lastLog": [
           "[  15] 200  https://docs.python.org/3/library/index.html  (592 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
@@ -453,7 +453,7 @@
         "accessibility": 96,
         "bestPractices": 100,
         "seo": 100,
-        "lcpMs": 1572
+        "lcpMs": 1535
       },
       "axe": {
         "rules": 4,
@@ -481,7 +481,7 @@
       "kind": "React single-page app",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 76,
+        "seconds": 71,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -499,10 +499,10 @@
           "differing": []
         },
         "scores": {
-          "overall": 71,
+          "overall": 70,
           "security": 64,
           "accessibility": 85,
-          "speed": 72,
+          "speed": 71,
           "privacy": 33,
           "search": 99
         },
@@ -519,7 +519,7 @@
           ],
           "speed": [
             "Pages are heavy (-20)",
-            "Many requests per page (-8.3)",
+            "Many requests per page (-8.6)",
             "Very large page structure (-0.1)"
           ],
           "privacy": [
@@ -540,23 +540,23 @@
           "Vercel",
           "Google Fonts"
         ],
-        "peakRssMb": 377,
+        "peakRssMb": 396,
         "lastLog": [
           "[  14] 200  https://react.dev/blog/2024/04/25/react-19-upgrade-guide  (268 queued)",
           "[  15] 200  https://react.dev/blog/2025/04/23/react-labs-view-transitions-activity-and-more  (271 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 71s: 15 pages, 162 assets, 4 files, 793 API responses.",
+          "Done in 70s: 15 pages, 162 assets, 4 files, 809 API responses.",
           "271 URLs were still queued (page limit reached or stopped). Resume to continue."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 77,
+        "performance": 85,
         "accessibility": 94,
         "bestPractices": 100,
         "seo": 92,
-        "lcpMs": 5285
+        "lcpMs": 3880
       },
       "axe": {
         "rules": 3,
@@ -583,7 +583,7 @@
       "kind": "heavy design system",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 109,
+        "seconds": 108,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -639,12 +639,12 @@
           "Vercel",
           "Powered by: Next.js"
         ],
-        "peakRssMb": 445,
+        "peakRssMb": 347,
         "lastLog": [
-          "[  15] 200  https://tailwindcss.com/docs/colors  (292 queued)",
+          "[  15] 200  https://tailwindcss.com/docs/theme  (292 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 108s: 15 pages, 318 assets, 0 files, 2124 API responses.",
+          "Done in 107s: 15 pages, 304 assets, 0 files, 2175 API responses.",
           "292 URLs were still queued (page limit reached or stopped). Resume to continue.",
           "1 pages need a sign-in or human check and were not scraped (listed in site.json)."
         ],
@@ -655,7 +655,7 @@
         "accessibility": 85,
         "bestPractices": 96,
         "seo": 91,
-        "lcpMs": 13559
+        "lcpMs": 13616
       },
       "axe": {
         "rules": 9,

@@ -4,14 +4,14 @@
   "pages": 15,
   "node": "v22.24.0",
   "platform": "linux",
-  "finished": "2026-12-30T20:45:27.419Z",
+  "finished": "2026-12-30T20:57:19.797Z",
   "results": [
     {
       "url": "https://example.com/",
       "kind": "one tiny page",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 5,
+        "seconds": 6,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -58,10 +58,10 @@
           "Server: cloudflare",
           "Cloudflare"
         ],
-        "peakRssMb": 149,
+        "peakRssMb": 136,
         "lastLog": [
           "Scraping https://example.com/",
-          "Output: /tmp/ds-real-c142YB",
+          "Output: /tmp/ds-real-hGDqGQ",
           "[   1] 200  https://example.com/  (0 queued)",
           "Checking accuracy: re-reading 1 page slowly and comparing.",
           "Accuracy check: 1 of 1 sampled pages match their slow re-read (average coverage 100%).",
@@ -70,11 +70,11 @@
         "flags": []
       },
       "lighthouse": {
-        "performance": 94,
+        "performance": 100,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 80,
-        "lcpMs": 1164
+        "lcpMs": 844
       },
       "axe": {
         "rules": 3,
@@ -101,7 +101,7 @@
       "kind": "old table layout, many essays",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 20,
+        "seconds": 23,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -148,7 +148,7 @@
           ]
         },
         "technologies": [],
-        "peakRssMb": 181,
+        "peakRssMb": 198,
         "lastLog": [
           "[  14] 200  https://paulgraham.com/ind.html  (282 queued)",
           "[  15] 200  https://paulgraham.com/info.html  (282 queued)",
@@ -164,7 +164,7 @@
         "accessibility": 76,
         "bestPractices": 89,
         "seo": 75,
-        "lcpMs": 2166
+        "lcpMs": 2127
       },
       "axe": {
         "rules": 6,
@@ -193,13 +193,13 @@
       "kind": "infinite scroll",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 24,
+        "seconds": 23,
         "hung": false,
         "crashed": false,
         "error": null,
         "pages": 15,
         "okPages": 15,
-        "words": 6085,
+        "words": 6084,
         "emptyPages": 0,
         "statuses": "200:15",
         "needSignIn": 0,
@@ -244,23 +244,23 @@
           "Bootstrap",
           "jQuery 2.1.4"
         ],
-        "peakRssMb": 178,
+        "peakRssMb": 184,
         "lastLog": [
           "[  14] 200  https://quotes.toscrape.com/tag/live/page/1/  (71 queued)",
           "[  15] 200  https://quotes.toscrape.com/tag/miracle/page/1/  (71 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 23s: 15 pages, 7 assets, 0 files, 10 API responses.",
+          "Done in 22s: 15 pages, 7 assets, 0 files, 11 API responses.",
           "71 URLs were still queued (page limit reached or stopped). Resume to continue."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 92,
+        "performance": 94,
         "accessibility": 77,
         "bestPractices": 89,
         "seo": 90,
-        "lcpMs": 2720
+        "lcpMs": 2814
       },
       "axe": {
         "rules": 4,
@@ -341,23 +341,23 @@
           "Jekyll v4.4.1",
           "GitHub Pages"
         ],
-        "peakRssMb": 220,
+        "peakRssMb": 214,
         "lastLog": [
           "[  15] 200  https://www.w3.org/WAI/demos/bad/changelog.html  (250 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 33s: 15 pages, 160 assets, 1 files, 6 API responses.",
+          "Done in 32s: 15 pages, 161 assets, 1 files, 6 API responses.",
           "250 URLs were still queued (page limit reached or stopped). Resume to continue.",
           "1 URLs skipped because robots.txt disallows them."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 67,
+        "performance": 72,
         "accessibility": 93,
         "bestPractices": 96,
         "seo": 45,
-        "lcpMs": 2806
+        "lcpMs": 2644
       },
       "axe": {
         "rules": 7,
@@ -386,7 +386,7 @@
       "kind": "strict security headers",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 57,
+        "seconds": 55,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -439,13 +439,13 @@
           "Google Tag Manager",
           "Stripe"
         ],
-        "peakRssMb": 258,
+        "peakRssMb": 244,
         "lastLog": [
           "[  14] 200  https://www.mozilla.org/locales/  (505 queued)",
           "[  15] 200  https://www.mozilla.org/en-US/careers/  (510 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 56s: 15 pages, 457 assets, 1 files, 18 API responses.",
+          "Done in 54s: 15 pages, 457 assets, 1 files, 18 API responses.",
           "510 URLs were still queued (page limit reached or stopped). Resume to continue."
         ],
         "flags": []
@@ -455,7 +455,7 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "lcpMs": 2248
+        "lcpMs": 2289
       },
       "axe": {
         "rules": 1,
@@ -480,7 +480,7 @@
       "kind": "language site, many languages",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 27,
+        "seconds": 24,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -525,23 +525,23 @@
           "Server: GitHub.com",
           "GitHub Pages"
         ],
-        "peakRssMb": 241,
+        "peakRssMb": 233,
         "lastLog": [
           "[  14] 200  https://rust-lang.org/policies/security  (63 queued)",
           "[  15] 200  https://rust-lang.org/what/embedded  (63 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 24s: 15 pages, 115 assets, 1 files, 4 API responses.",
+          "Done in 23s: 15 pages, 115 assets, 1 files, 4 API responses.",
           "63 URLs were still queued (page limit reached or stopped). Resume to continue."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 97,
+        "performance": 96,
         "accessibility": 87,
         "bestPractices": 100,
         "seo": 100,
-        "lcpMs": 2257
+        "lcpMs": 2357
       },
       "axe": {
         "rules": 1,
@@ -566,7 +566,7 @@
       "kind": "Next.js site",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 102,
+        "seconds": 88,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -619,23 +619,23 @@
           "Vercel",
           "Powered by: Next.js"
         ],
-        "peakRssMb": 365,
+        "peakRssMb": 300,
         "lastLog": [
-          "[  14] 200  https://nextjs.org/docs/app/guides/third-party-libraries  (1176 queued)",
-          "[  15] 200  https://nextjs.org/learn/seo/nextjs-speed-insights  (1178 queued)",
+          "[  14] 200  https://nextjs.org/learn/seo/nextjs-speed-insights  (1178 queued)",
+          "[  15] 200  https://nextjs.org/docs/app/guides/third-party-libraries  (1178 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 99s: 15 pages, 166 assets, 2 files, 1555 API responses.",
+          "Done in 87s: 15 pages, 166 assets, 2 files, 1558 API responses.",
           "1178 URLs were still queued (page limit reached or stopped). Resume to continue."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 70,
+        "performance": 71,
         "accessibility": 100,
         "bestPractices": 96,
         "seo": 100,
-        "lcpMs": 4003
+        "lcpMs": 3925
       },
       "axe": {
         "rules": 1,
@@ -660,7 +660,7 @@
       "kind": "government, accessibility-first",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 45,
+        "seconds": 43,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -681,7 +681,7 @@
           "overall": 97,
           "security": 100,
           "accessibility": 99,
-          "speed": 91,
+          "speed": 92,
           "privacy": 100,
           "search": 96
         },
@@ -692,7 +692,7 @@
             "Heading levels skipped (-0.1)"
           ],
           "speed": [
-            "Layout jumps while loading (-8.7)"
+            "Layout jumps while loading (-7.9)"
           ],
           "privacy": [],
           "search": [
@@ -703,26 +703,26 @@
         "technologies": [
           "Server: nginx"
         ],
-        "peakRssMb": 1989,
+        "peakRssMb": 2059,
         "lastLog": [
           "[  15] 200  https://www.gov.uk/employment-tribunal-decisions/mr-s-caplin-v-royal-mail-group-ltd-1801649-2015  (884805 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 43s: 15 pages, 35 assets, 3 files, 0 API responses.",
+          "Done in 42s: 15 pages, 35 assets, 3 files, 0 API responses.",
           "884805 URLs were still queued (page limit reached or stopped). Resume to continue.",
           "1 URLs skipped because robots.txt disallows them."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 99,
+        "performance": 77,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "lcpMs": 1700
+        "lcpMs": 1678
       },
       "axe": {
-        "error": "page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'script-src 'self' www.google-analytics.com ssl.google-analytics.com stats.g.doubleclick.net www.googletagmanager.com www.region1.google-analytics.com region1.google-analytics.com www.google.co.uk analytics.google.com *.analytics.google.com www.google.com www.gstatic.com *.ytimg.com www.youtube.com www.youtube-nocookie.com 'nonce-G2z8Tc1keIKwtLiSOf7VtQ==''. Either the 'unsafe-inline' keyword, a hash ('sha256-h2IXB6eQho27Dj+vz4OaTmk347w8QkPSVHmwbg9vOi8='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        "error": "page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'script-src 'self' www.google-analytics.com ssl.google-analytics.com stats.g.doubleclick.net www.googletagmanager.com www.region1.google-analytics.com region1.google-analytics.com www.google.co.uk analytics.google.com *.analytics.google.com www.google.com www.gstatic.com *.ytimg.com www.youtube.com www.youtube-nocookie.com 'nonce-gJzCyRC8cdUK4j4IenWosg==''. Either the 'unsafe-inline' keyword, a hash ('sha256-h2IXB6eQho27Dj+vz4OaTmk347w8QkPSVHmwbg9vOi8='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
       },
       "observatory": {
         "grade": "A+",
@@ -736,13 +736,13 @@
       "kind": "French news, cookie wall",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 46,
+        "seconds": 41,
         "hung": false,
         "crashed": false,
         "error": null,
         "pages": 15,
         "okPages": 15,
-        "words": 1584,
+        "words": 1567,
         "emptyPages": 0,
         "statuses": "200:15",
         "needSignIn": 0,
@@ -750,7 +750,7 @@
         "selfCheck": {
           "checked": 1,
           "agree": 1,
-          "coverage": 99.2,
+          "coverage": 98.9,
           "differing": []
         },
         "scores": {
@@ -783,23 +783,23 @@
           ]
         },
         "technologies": [],
-        "peakRssMb": 2029,
+        "peakRssMb": 2085,
         "lastLog": [
-          "[  14] 200  https://www.lemonde.fr/international/article/2026/12/30/gaza-toujours-interdite-d-acces-a-la-presse-etrangere-par-les-autorites-israeliennes_6826630_3210.html  (38036 queued)",
-          "[  15] 200  https://www.lemonde.fr/pixels/article/2026/12/30/snapchat-les-adolescents-ne-pourront-pas-passer-plus-de-quatre-vingt-dix-minutes-par-jour-sur-l-application-dans-une-grande-partie-des-etats-unis_6826629_4408996.html  (38036 queued)",
+          "[  14] 200  https://www.lemonde.fr/economie/article/2026/12/30/presse-la-bataille-des-personnalites-preferees_6826632_3234.html  (38036 queued)",
+          "[  15] 200  https://www.lemonde.fr/international/article/2026/12/30/gaza-toujours-interdite-d-acces-a-la-presse-etrangere-par-les-autorites-israeliennes_6826630_3210.html  (38036 queued)",
           "Checking accuracy: re-reading 1 page slowly and comparing.",
-          "Accuracy check: 1 of 1 sampled pages match their slow re-read (average coverage 99.2%).",
-          "Done in 44s: 15 pages, 275 assets, 2 files, 80 API responses.",
+          "Accuracy check: 1 of 1 sampled pages match their slow re-read (average coverage 98.9%).",
+          "Done in 40s: 15 pages, 275 assets, 2 files, 80 API responses.",
           "38036 URLs were still queued (page limit reached or stopped). Resume to continue."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 69,
+        "performance": 66,
         "accessibility": 96,
         "bestPractices": 96,
         "seo": 92,
-        "lcpMs": 7095
+        "lcpMs": 7562
       },
       "axe": {
         "rules": 7,

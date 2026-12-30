@@ -1,0 +1,22 @@
+20:49:43 [1/10] http://info.cern.ch/ (the first website, plain http)
+20:50:03    DeepScrape: 15 pages in 20s, overall 81
+20:50:38    Lighthouse a11y null perf null | axe 90 | Observatory F 10
+20:50:38 [2/10] https://danluu.com/ (text-heavy blog, long pages)
+20:51:10    DeepScrape: 15 pages in 32s, overall 73
+20:51:22    Lighthouse a11y 70 perf 100 | axe 79 | Observatory D- 25
+20:51:22 [3/10] https://books.toscrape.com/ (shop sandbox, pagination)
+20:51:45    DeepScrape: 15 pages in 22s, overall 83
+20:51:58    Lighthouse a11y 87 perf 99 | axe 75 | Observatory F 0
+20:51:58 [4/10] https://www.w3.org/WAI/demos/bad/after/home.html (the same demo, fixed)
+20:52:31    DeepScrape: 15 pages in 33s, overall 81
+20:52:44    Lighthouse a11y 93 perf 67 | axe 94 | Observatory B+ 80
+20:52:44 [5/10] https://docs.python.org/3/ (large documentation site)
+20:53:21    DeepScrape: 15 pages in 37s, overall 89
+20:53:33    Lighthouse a11y 96 perf 100 | axe 87 | Observatory C 50
+20:53:33 [6/10] https://react.dev/ (React single-page app)
+20:54:44    DeepScrape: 15 pages in 71s, overall 70
+20:55:00    Lighthouse a11y 94 perf 85 | axe 85 | Observatory C- 45
+20:55:00 [7/10] https://tailwindcss.com/ (heavy design system)
+20:56:48    DeepScrape: 15 pages in 108s, overall 69
+20:57:08    Lighthouse a11y 85 perf 72 | axe 40 | Observatory C 50
+20:57:08 [8/10] https://www.gov.za/ (South African government)
