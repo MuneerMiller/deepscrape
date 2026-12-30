@@ -8,8 +8,13 @@ text, documents, images and background data behind it are saved. When it finishe
 of security, design, accessibility, speed and privacy, a library of 1,860 lenses to read the site
 through, and exports to Excel, Word, PDF and more.
 
-> **Status:** early release. It runs on my own PC and passes its own test suite against a built-in
-> practice site, but it has not been tested widely on real websites yet. Expect rough edges.
+**[Download for Windows](https://github.com/MuneerMiller/deepscrape/releases/latest/download/DeepScrape-Setup.exe)** ·
+**[Try it live in your browser](https://muneermiller.github.io/deepscrape/)** ·
+[Release notes](https://github.com/MuneerMiller/deepscrape/releases/latest)
+
+> **Status:** version 2.3. Every change is tested on Linux and on a real Windows install, and every week
+> DeepScrape reads 40 varied real websites and has its scores compared with Lighthouse, axe and Mozilla
+> Observatory (see [Real-world test run](#real-world-test-run)). It is still a young project: expect some rough edges.
 
 ## What it does
 
@@ -22,6 +27,8 @@ through, and exports to Excel, Word, PDF and more.
 - **Your own AI:** connect Claude, ChatGPT, Gemini, Ollama or any OpenAI-compatible service with your own key for written verdicts and questions about a site.
 - **Exports you choose:** pick the data sets, the pages and the format (Excel, ZIP, CSV, JSON, Markdown, Word, PDF, web page).
 - **Changes over time:** compare two scrapes, or repeat one on a schedule.
+- **An API for your own apps and any AI:** API keys, an OpenAPI description for ChatGPT, Gemini and automation tools, MCP over HTTP, and signed webhooks. See [API for your own apps and any AI](#api-for-your-own-apps-and-any-ai).
+- **Claude and Claude Code built in:** a local MCP server lets them run scrapes and read the results.
 
 | Finished scrape | Lens library |
 | --- | --- |
@@ -45,7 +52,8 @@ and privacy law (POPIA in South Africa, GDPR in Europe) still apply to what you 
 
 ## Start
 
-**Windows app:** run `DeepScrape-Setup-<version>.exe`. It installs for your
+**Windows app:** [download the installer](https://github.com/MuneerMiller/deepscrape/releases/latest/download/DeepScrape-Setup.exe)
+(always the newest version) and run it. It installs for your
 Windows account only (no administrator rights), adds DeepScrape to the Start menu
 and the desktop, and opens the dashboard in its own window. Node.js is not needed.
 Scrapes are saved in `Documents\DeepScrape\data`. The installer is not code-signed,
@@ -290,10 +298,12 @@ The bridge talks to the DeepScrape app on the same computer and starts it in the
 background if it is not open, so these scrapes appear in the dashboard and sign-in
 windows still open for you. It has no access beyond what the app itself does.
 
-**Scripts and other programs.** Everything the dashboard does goes through a local
-API at `http://localhost:4780/api` (only reachable from this computer), for example
-`GET /jobs`, `POST /jobs {"url": "..."}`, `GET /jobs/ID/export?topic=security&format=json`.
-The command line (`node scrape.js --help`) does the same without the dashboard.
+**AI assistants elsewhere, ChatGPT and Gemini** connect through the public API below: MCP over HTTP at
+`/v1/mcp`, or an OpenAPI import of `/v1/openapi.json`, with an API key.
+
+**Scripts and other programs.** Use the public API below; it is stable and documented. The dashboard's own
+internal addresses at `http://localhost:4780/api` (this computer only, no key) and the command line
+(`node scrape.js --help`) also work, but may change between versions.
 
 ## API for your own apps and any AI
 
@@ -481,7 +491,12 @@ node scrape.js --help
 ## Limits worth knowing
 
 - The page limit is off by default, so a very large site keeps going until you
-  press Stop. Set a limit under Options for a quick look.
+  press Stop. Set a limit under Options for a quick look. Images, PDFs and other
+  files linked directly are saved but don't count toward the limit.
+- On very long pages (taller than 16,000 pixels), screenshots show the top 16,000
+  pixels; the report says so, and all of the page's text is still read.
+- Speed is measured on your own connection, without the slowed-down phone network
+  Lighthouse imitates, so a page can score higher here than in Lighthouse.
 - It records what a browser can reach. Data that only exists on the site's
   servers (other users' records, unpublished content, the database itself) is
   not reachable by any scraper.
@@ -504,13 +519,26 @@ hangs, crashes, empty results and failed accuracy checks. Each site is also meas
 Mozilla Observatory, and the report shows how closely DeepScrape's scores agree with them. A 3,000-page stress test
 checks that big sites finish with bounded memory. Results land on the `test-results` branch.
 
+The latest run (30 December 2026): 37 of the 40 sites read cleanly, with no hangs and no crashes. Of the other three,
+one needed a human check, one was down, and on lemonde.fr the accuracy check found 93.5% of the text (a sign-up box
+that appears late). On the other sites with an accuracy check, the slow re-read matched at 98% or better. The 3,000-page
+stress test read all 3,001 pages, 214 a minute, with memory flat. How closely the scores agree with the standard tools
+(Spearman rank correlation, where 1 means the same order):
+
+| DeepScrape score | Compared with | Agreement |
+| --- | --- | --- |
+| Security | Mozilla Observatory | 0.71 |
+| Speed | Lighthouse performance | 0.66 |
+| Accessibility | Lighthouse accessibility / axe-core | 0.53 / 0.53 |
+| Search | Lighthouse SEO | 0.51 |
+
 Run it yourself: `npm i --no-save lighthouse axe-core`, then `node tools/realworld/run.js` and
 `node tools/realworld/report.js realworld-results`.
 
 ## Tests
 
-`npm test` runs every test: the desktop app's seven end-to-end suites and the live version's end-to-end test (`npm run test:live`: the relay's safety rules, then the page in a real browser against five fixture websites with known problems, checking every score, finding, design token, export, tab, the page limit, the stop button and the phone layout). GitHub runs them all on every push (`.github/workflows/test.yml`). The seven desktop suites (`npm run test:app`) run against a built-in local test site: the
-crawler (108 checks), the sign-in flow, the dashboard, several websites at once, a slow-starting site, speed against content, and the MCP bridge. On Linux without a
+`npm test` runs every test: the desktop app's ten end-to-end suites and the live version's end-to-end test (`npm run test:live`: the relay's safety rules, then the page in a real browser against five fixture websites with known problems, checking every score, finding, design token, export, tab, the page limit, the stop button and the phone layout). GitHub runs them all on every push (`.github/workflows/test.yml`), on Linux and on Windows, where it also builds the installer, installs it silently, starts the app and checks it answers. The ten desktop suites (`npm run test:app`) run against built-in local test sites: accessibility counting, very long pages, the
+crawler (108 checks), the sign-in flow, the dashboard, several websites at once, a slow-starting site, speed against content, the MCP bridge, and the public API (keys, scrapes, reports, MCP over HTTP, webhooks and who may call what). On Linux without a
 screen, run it under `xvfb-run`. `npm run test:desktop` checks the desktop app window.
 
 ## Licence
