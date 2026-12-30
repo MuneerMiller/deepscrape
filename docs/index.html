@@ -33,6 +33,7 @@ header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
 .brand{display:flex;align-items:center;gap:10px;font:700 20px Outfit,sans-serif;margin-bottom:18px}
 header.top h1{font-size:clamp(32px,4.4vw,48px);margin-bottom:12px}
 header.top p{margin:0;max-width:56ch;opacity:.92}
+header.top p.demo-tag{display:inline-block;margin:0 0 12px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.16);font-size:14px;font-weight:600;opacity:1}
 form.scan{background:rgba(255,255,255,.12);border-radius:14px;padding:16px;display:grid;gap:10px}
 form.scan label{font-weight:600}
 .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -49,6 +50,7 @@ form.scan .btn.primary{background:var(--hot);border-color:var(--hot)}
   <div>
     <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#fff" opacity=".18"/><g fill="#fff"><rect x="6" y="6" width="5" height="5" rx="1"/><rect x="12.5" y="6" width="5" height="5" rx="1" opacity=".75"/><rect x="19" y="6" width="5" height="5" rx="1" opacity=".5"/><rect x="6" y="12.5" width="5" height="5" rx="1" opacity=".75"/><rect x="12.5" y="12.5" width="5" height="5" rx="1" opacity=".5"/><rect x="6" y="19" width="5" height="5" rx="1" opacity=".5"/></g></svg>DeepScrape Live</div>
     <h1>Look inside any small website in a minute</h1>
+    <p class="demo-tag">A showcase of the DeepScrape app</p>
     <p>Paste an address. DeepScrape reads up to 50 pages and scores the site out of 100 for security, accessibility, speed, privacy and search, with every point lost explained, plus its design tokens and every issue, page by page.</p>
   </div>
   <form class="scan" id="scanform" novalidate>
@@ -69,6 +71,17 @@ form.scan .btn.primary{background:var(--hot);border-color:var(--hot)}
 .bar{flex:1 1 220px;height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent2);transition:width .3s}
 #ptext{font-size:14px;color:var(--muted);flex:1 1 300px}
 </style>
+<style>
+.showcase{background:light-dark(#fff4ea,#2a1c10);border-bottom:1px solid light-dark(#ffd2ad,#5a3a1d)}
+.showcase .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.showcase p{margin:0;max-width:92ch}.showcase strong{color:light-dark(#a24a00,#ffb27a)}
+.showcase a.btn{text-decoration:none;flex:none}
+</style>
+<section class="showcase" aria-label="About this live version"><div class="wrap">
+  <p><strong>This live version only showcases what DeepScrape can do</strong>, on small websites of up to 50 pages. The DeepScrape app itself handles much larger sites, with no page limit, and goes further: it runs each page's scripts in a real browser, signs in where you have an account, saves screenshots and documents, reviews every site through 1,860 lenses and works with Claude.</p>
+  <a class="btn" href="https://github.com/MuneerMiller/deepscrape/releases/latest">Get the app</a>
+</div></section>
+
 <div id="progress" aria-live="polite"><div class="wrap"><div class="bar"><i id="pbar"></i></div><div id="ptext">Starting</div><button class="btn" id="stop" type="button">Stop and show results</button></div></div>
 
 <style>
@@ -113,7 +126,7 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--muted)}
 <style>
 footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:14px}
 </style>
-<footer><div class="wrap">DeepScrape Live is the in-browser version of <a href="https://github.com/MuneerMiller/deepscrape">DeepScrape</a>. It reads pages as they arrive from the server, without running their scripts, so sites built entirely in JavaScript show little; for those, for signed-in pages, screenshots and whole sites, use the desktop app. Scores are a passive look at what any visitor can see, not a security test.</div></footer>
+<footer><div class="wrap">DeepScrape Live exists only to showcase the functions of <a href="https://github.com/MuneerMiller/deepscrape">DeepScrape</a>; the app itself scrapes much larger sites. It reads pages as they arrive from the server, without running their scripts, so sites built entirely in JavaScript show little; for those, for signed-in pages, screenshots and whole sites, use the desktop app. Scores are a passive look at what any visitor can see, not a security test.</div></footer>
 
 <script>
 {
@@ -447,7 +460,7 @@ const VIEWS = {
     const top = Object.values(A.areas).flatMap((a) => a.basis.map((b) => ({ ...b, area: a.label }))).sort((x, y) => y.points - x.points).slice(0, 6);
     return `<div class="facts"><div><b>${j.pages.length}</b><small>pages read</small></div><div><b>${j.pages.reduce((s, p) => s + p.words, 0).toLocaleString()}</b><small>words</small></div><div><b>${j.pages.reduce((s, p) => s + p.images.length, 0)}</b><small>images referenced</small></div><div><b>${A.find.length}</b><small>security findings</small></div><div><b>${A.broken.length}</b><small>broken internal links</small></div><div><b>${A.trackers.length}</b><small>trackers</small></div></div>
     <div class="grid2"><div class="card"><h3>Fix these first</h3><ul class="ded">${top.map((b) => `<li><strong>${esc(b.what)}</strong> <span class="pts">-${b.points}</span> <span class="dim">${esc(b.area)}</span><br><span class="dim">${esc(b.fix)}</span></li>`).join('') || '<li>Nothing cost points.</li>'}</ul></div>
-    <div class="card"><h3>About this scrape</h3><ul class="limits"><li>robots.txt: ${j.robotsFound ? 'found and followed' : 'none, so every page was allowed'}${j.skipped.filter((s) => /robots/.test(s.why)).length ? ` (${j.skipped.filter((s) => /robots/.test(s.why)).length} page${j.skipped.filter((s) => /robots/.test(s.why)).length === 1 ? '' : 's'} skipped as it asks)` : ''}</li><li>Pages are read as the server sends them, without running their scripts.</li><li>Scores use the same method as the DeepScrape desktop app where this version can see the same things.</li>${j.failed.length ? `<li class="bad">${j.failed.length} address${j.failed.length === 1 ? '' : 'es'} could not be read: ${esc(j.failed[0].error)}</li>` : ''}</ul></div></div>`;
+    <div class="card"><h3>About this scrape</h3><ul class="limits"><li>robots.txt: ${j.robotsFound ? 'found and followed' : 'none, so every page was allowed'}${j.skipped.filter((s) => /robots/.test(s.why)).length ? ` (${j.skipped.filter((s) => /robots/.test(s.why)).length} page${j.skipped.filter((s) => /robots/.test(s.why)).length === 1 ? '' : 's'} skipped as it asks)` : ''}</li><li>This live version only showcases the app, so it stops at 50 pages. The <a href="https://github.com/MuneerMiller/deepscrape/releases/latest">DeepScrape app</a> scrapes whole sites, however large.</li><li>Pages are read as the server sends them, without running their scripts.</li><li>Scores use the same method as the DeepScrape desktop app where this version can see the same things.</li>${j.failed.length ? `<li class="bad">${j.failed.length} address${j.failed.length === 1 ? '' : 'es'} could not be read: ${esc(j.failed[0].error)}</li>` : ''}</ul></div></div>`;
   },
   security: (j, A) => `<div class="grid2">${deductions(A.areas.security)}<div class="card"><h3>Every finding</h3>${tableOf(['Severity', 'Finding', 'Pages', 'How to fix'], A.find.map((f) => [`<span class="sev ${f.sev}">${f.sev}</span>`, esc(f.title), f.pages, esc(f.fix)]), 'No findings.')}</div></div>
     <h3 style="margin:20px 0 8px">Protective headers, page by page</h3>${tableOf(['Page', ...HEADERS.map(([, n]) => n), 'Cookies'], j.pages.map((p) => [link(p.url), ...HEADERS.map(([k]) => (p.headers[k] ? `<span class="ok" title="${esc(p.headers[k])}">sent</span>` : (k === 'content-security-policy' && p.metaCsp) ? '<span class="ok">meta tag</span>' : '<span class="bad">missing</span>')), p.cookies.length]))}
@@ -480,7 +493,7 @@ const EXPORTS = {
   json: (j, A) => save(fileBase(j) + '.json', JSON.stringify({ site: j.start, scrapedAt: new Date(j.finished).toISOString(), scores: { overall: A.overall, grade: A.grade, areas: A.areas }, findings: A.find, issues: Object.fromEntries(Object.entries(A.issues).map(([k, l]) => [k, l.map((p) => p.url)])), design: j.design, pages: j.pages.map(({ inlineCss, ...p }) => p), skipped: j.skipped, failed: j.failed }, null, 2), 'application/json'),
   csv: (j) => { const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`; const cols = ['url', 'status', 'title', 'description', 'words', 'h1', 'links', 'images', 'imagesWithoutAlt', 'answerMs', 'htmlKB', ...HEADERS.map(([, n]) => n)]; save(fileBase(j) + '-pages.csv', '\ufeff' + [cols.join(','), ...j.pages.map((p) => [p.url, p.status, p.title, p.description, p.words, p.h1, p.links.length, p.images.length, p.a11y.imagesWithoutAlt, p.ms, Math.round(p.bytes / 1024), ...HEADERS.map(([k]) => (p.headers[k] ? 'sent' : 'missing'))].map(q).join(','))].join('\r\n'), 'text/csv'); },
   md: (j, A) => {
-    const L = [`# ${j.host}: DeepScrape Live report`, '', `${j.start} · ${j.pages.length} pages read on ${new Date(j.finished).toLocaleString()}`, '', `## Scores: ${A.overall} out of 100 overall (${A.grade})`, '', '| Area | Score | Grade |', '| --- | --- | --- |', ...Object.values(A.areas).map((a) => `| ${a.label} | ${a.score} | ${a.grade} |`), '', 'Each area starts at 100 and loses points per problem found. Security is a passive check of what any visitor can see, not a penetration test.', ''];
+    const L = [`# ${j.host}: DeepScrape Live report`, '', `${j.start} · ${j.pages.length} pages read on ${new Date(j.finished).toLocaleString()}`, '', '> Made with DeepScrape Live, which only showcases what the DeepScrape app can do, on up to 50 pages. The app itself scrapes much larger sites: https://github.com/MuneerMiller/deepscrape', '', `## Scores: ${A.overall} out of 100 overall (${A.grade})`, '', '| Area | Score | Grade |', '| --- | --- | --- |', ...Object.values(A.areas).map((a) => `| ${a.label} | ${a.score} | ${a.grade} |`), '', 'Each area starts at 100 and loses points per problem found. Security is a passive check of what any visitor can see, not a penetration test.', ''];
     for (const a of Object.values(A.areas)) { L.push(`## ${a.label}: ${a.score} (${a.grade})`, '', a.limits, ''); if (!a.basis.length) L.push('Nothing cost points.', ''); for (const b of a.basis) L.push(`- **${b.what}** (-${b.points}): ${b.why}. ${b.fix}`); L.push(''); }
     L.push('## Security headers, page by page', '', `| Page | ${HEADERS.map(([, n]) => n).join(' | ')} |`, `| --- |${HEADERS.map(() => ' --- |').join('')}`, ...j.pages.map((p) => `| ${p.url} | ${HEADERS.map(([k]) => (p.headers[k] ? 'sent' : 'missing')).join(' | ')} |`), '');
     L.push('## Design', '', `- Text colours: ${j.design.text.map((c) => c.value).join(', ') || 'none found'}`, `- Background colours: ${j.design.background.map((c) => c.value).join(', ') || 'none found'}`, `- Fonts: ${j.design.fonts.map((c) => c.value).join(', ') || 'none found'}`, `- Type sizes: ${j.design.sizes.map((c) => c.value).join(', ') || 'none found'}`, `- Corner radii: ${j.design.radii.map((c) => c.value).join(', ') || 'none found'}`, '');

@@ -56,6 +56,7 @@ const check = (name, ok, extra = '') => { if (ok) passed++; else failed++; conso
 
   await page.goto(open);
   check('page: loads with eight example websites to try', (await page.locator('#examples button').count()) === 8);
+  check('page: says it only showcases the app, which handles much larger sites', /only showcases what DeepScrape can do/.test(await page.textContent('.showcase')) && /much larger sites/.test(await page.textContent('.showcase')) && /showcase/.test(await page.textContent('footer')));
   await page.fill('#url', 'not a website'); await page.click('#go');
   check('page: explains a wrong address instead of scraping', await page.isVisible('#formerr') && /full website address/.test(await page.textContent('#formerr')));
 
@@ -98,7 +99,7 @@ const check = (name, ok, extra = '') => { if (ok) passed++; else failed++; conso
   // exports from the design scrape
   await page.click('[data-tab=export]');
   const dl = async (x) => { const [file] = await Promise.all([page.waitForEvent('download'), page.click(`[data-x=${x}]`)]); const p = path.join(os.tmpdir(), file.suggestedFilename()); await file.saveAs(p); return { name: file.suggestedFilename(), text: fs.readFileSync(p, 'utf8') }; };
-  const md = await dl('md'); check('export: Markdown report with scores, deductions, headers, design and pages', /^# 127\.0\.0\.1: DeepScrape Live report/.test(md.text) && /## Scores: \d+ out of 100/.test(md.text) && /## Security headers, page by page/.test(md.text) && /Fonts: .*Outfit/.test(md.text), md.text.slice(0, 300));
+  const md = await dl('md'); check('export: Markdown report with the showcase note, scores, deductions, headers, design and pages', /^# 127\.0\.0\.1: DeepScrape Live report/.test(md.text) && /only showcases what the DeepScrape app can do/.test(md.text) && /## Scores: \d+ out of 100/.test(md.text) && /## Security headers, page by page/.test(md.text) && /Fonts: .*Outfit/.test(md.text), md.text.slice(0, 300));
   const csv = await dl('csv'); check('export: CSV page list opens in Excel (BOM, header row, one row per page)', csv.text.charCodeAt(0) === 0xfeff && csv.text.split('\r\n').length === d.pages.length + 1 && /"HSTS"|HSTS/.test(csv.text.split('\r\n')[0]));
   const js = await dl('json'); const data = JSON.parse(js.text); check('export: JSON with scores, findings, design and pages', data.scores.overall === d.A.overall && data.pages.length === d.pages.length && data.design.vars['--brand'] === '#0b7a75');
   const css = await dl('css'); check('export: design tokens CSS', /--color-text-1: /.test(css.text) && /--font-1: Outfit;/.test(css.text) && /--brand: #0b7a75;/.test(css.text), css.text.slice(0, 300));
