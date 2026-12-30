@@ -1,5 +1,5 @@
 
-> deepscrape@2.2.1 test:desktop
+> deepscrape@2.3.0 test:desktop
 > node test/desktop-test.js
 
 Downloading Electron binary...

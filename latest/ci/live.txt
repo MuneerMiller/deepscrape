@@ -1,5 +1,5 @@
 
-> deepscrape@2.2.1 test:live
+> deepscrape@2.3.0 test:live
 > node test/live/live-test.js
 
 PASS  relay: fetches a page with its status and headers

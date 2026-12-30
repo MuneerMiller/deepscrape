@@ -1,0 +1,5 @@
+Installer: DeepScrape-Setup-2.3.0.exe 143 MB
+Installed: True
+Start menu shortcut: True
+Scraper answering after launch: True version 2.3.0
+Jobs list reachable: True

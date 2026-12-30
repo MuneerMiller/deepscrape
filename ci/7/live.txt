@@ -1,0 +1,79 @@
+
+> deepscrape@2.3.0 test:live
+> node test/live/live-test.js
+
+PASS  relay: fetches a page with its status and headers
+PASS  relay: passes on a 404 as x-status
+PASS  relay: refuses to pass on images and other files
+PASS  relay: reports cookie flags without the cookie values
+PASS  relay: serves no other website than DeepScrape Live
+PASS  relay: GET only
+PASS  relay: answers the browser preflight and exposes its headers
+PASS  relay: refuses other protocols
+PASS  relay: refuses user names in the address
+PASS  relay: refuses garbage
+PASS  relay: refuses other ports
+PASS  relay: refuses the private address http://127.0.0.1/
+PASS  relay: refuses the private address http://localhost:80/
+PASS  relay: refuses the private address http://10.0.0.1/
+PASS  relay: refuses the private address http://192.168.1.1/
+PASS  relay: refuses the private address http://169.254.169.254/latest/meta-data/
+PASS  relay: refuses the private address http://[::1]/
+PASS  relay: refuses the private address http://router.local/
+PASS  page: loads with eight example websites to try
+PASS  page: says it only showcases the app, which handles much larger sites
+PASS  page: offers the desktop app download
+PASS  page: explains a wrong address instead of scraping
+PASS  good site: all four pages read
+PASS  good site: no security findings except the missing HTTPS of a local test site
+PASS  good site: accessibility 100
+PASS  good site: privacy 100 (policy found, no trackers)
+PASS  good site: search 100
+PASS  good site: contact details found
+PASS  bad site: robots.txt rule followed
+PASS  bad site: finds "Page can be framed by other sites"
+PASS  bad site: finds "No X-Content-Type-Options: nosniff"
+PASS  bad site: finds "No Referrer-Policy"
+PASS  bad site: finds "Forms that send data over plain http"
+PASS  bad site: finds "Scripts from other sites without an integrity check"
+PASS  bad site: finds "Links opening new tabs without rel="noopener""
+PASS  bad site: finds "Cookies without Secure or HttpOnly"
+PASS  bad site: finds "Server software version shown"
+PASS  bad site: images without alt counted
+PASS  bad site: link with only an image and no alt counted as a link without text
+PASS  bad site: empty button, missing language, skipped headings and blocked zoom found
+PASS  bad site: unlabelled form fields found
+PASS  bad site: trackers found with no cookie notice
+PASS  bad site: broken internal link found
+PASS  bad site: duplicate titles, missing descriptions, several h1s and thin pages found
+PASS  bad site: technology shown from headers
+PASS  bad site scores far below the good site
+PASS  design: text colours from the stylesheet and inline styles
+PASS  design: background colours
+PASS  design: fonts
+PASS  design: type sizes, radii and breakpoints
+PASS  design: the site's own variables
+PASS  design: a missing robots.txt allows everything
+PASS  design: broken privacy link reported
+PASS  export: Markdown report with the showcase note, scores, deductions, headers, design and pages
+PASS  export: CSV page list opens in Excel (BOM, header row, one row per page)
+PASS  export: JSON with scores, findings, design and pages
+PASS  export: design tokens CSS
+PASS  export: security header settings for nginx and Apache
+PASS  tab draws: overview
+PASS  tab draws: security
+PASS  tab draws: design
+PASS  tab draws: accessibility
+PASS  tab draws: search
+PASS  tab draws: speed
+PASS  tab draws: privacy
+PASS  tab draws: pages
+PASS  tab draws: tech
+PASS  tab draws: export
+PASS  page limit: stops at 10 pages and reports what is left
+PASS  stop: the stop button ends a scrape
+PASS  relay down: the page says so instead of hanging
+PASS  phone width: nothing is wider than the screen
+PASS  no script errors on the page
+
+73 passed, 0 failed
