@@ -1,0 +1,31 @@
+20:59:08 [1/10] https://example.com/ (one tiny page)
+20:59:12    DeepScrape: 1 pages in 4s, overall 84
+20:59:23    Lighthouse a11y 100 perf 100 | axe 92 | Observatory F 10
+20:59:23 [2/10] https://paulgraham.com/ (old table layout, many essays)
+20:59:44    DeepScrape: 15 pages in 20s, overall 74
+20:59:56    Lighthouse a11y 76 perf 95 | axe 46 | Observatory D 30
+20:59:56 [3/10] https://quotes.toscrape.com/scroll (infinite scroll)
+21:00:19    DeepScrape: 15 pages in 22s, overall 79
+21:00:30    Lighthouse a11y 77 perf 94 | axe 77 | Observatory F 20
+21:00:30 [4/10] https://www.w3.org/WAI/demos/bad/before/home.html (deliberately inaccessible demo)
+21:01:04    DeepScrape: 15 pages in 33s, overall 77
+21:01:16    Lighthouse a11y 93 perf 73 | axe 37 | Observatory B+ 80
+21:01:16 [5/10] https://www.mozilla.org/en-US/ (strict security headers)
+21:02:12    DeepScrape: 15 pages in 56s, overall 92
+21:02:27    Lighthouse a11y 100 perf 82 | axe 95 | Observatory B+ 80
+21:02:27 [6/10] https://www.rust-lang.org/ (language site, many languages)
+21:02:51    DeepScrape: 15 pages in 25s, overall 86
+21:03:03    Lighthouse a11y 87 perf 98 | axe 95 | Observatory D- 25
+21:03:03 [7/10] https://nextjs.org/ (Next.js site)
+21:04:33    DeepScrape: 15 pages in 90s, overall 90
+21:04:52    Lighthouse a11y 100 perf 68 | axe 95 | Observatory B 75
+21:04:52 [8/10] https://www.gov.uk/ (government, accessibility-first)
+21:06:12    DeepScrape: 15 pages in 80s, overall 98
+21:06:24    Lighthouse a11y 100 perf 99 | axe - | Observatory A+ 120
+21:06:24 [9/10] https://www.lemonde.fr/ (French news, cookie wall)
+21:07:18    DeepScrape: 15 pages in 55s, overall 81, FLAGS: accuracy check 93.5%
+21:07:34    Lighthouse a11y 96 perf 70 | axe 76 | Observatory F 20
+21:07:34 [10/10] https://www.cloudflare.com/ (behind Cloudflare itself)
+21:09:11    DeepScrape: 15 pages in 97s, overall 70
+21:09:35    Lighthouse a11y 96 perf 58 | axe 89 | Observatory B 75
+21:09:35 Done: 10 sites, 1 flagged.

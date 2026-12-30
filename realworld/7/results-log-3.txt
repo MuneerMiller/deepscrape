@@ -1,0 +1,31 @@
+21:04:54 [1/10] https://www.berkshirehathaway.com/ (1990s HTML, frames-era markup)
+21:05:17    DeepScrape: 15 pages in 23s, overall 74
+21:05:30    Lighthouse a11y 85 perf 96 | axe 83 | Observatory C 55
+21:05:30 [2/10] https://quotes.toscrape.com/ (scraping sandbox)
+21:05:53    DeepScrape: 15 pages in 24s, overall 80
+21:06:06    Lighthouse a11y 83 perf 97 | axe 75 | Observatory F 20
+21:06:06 [3/10] https://www.scrapethissite.com/ (sandbox with forms and AJAX)
+21:06:28    DeepScrape: 15 pages in 23s, overall 66
+21:06:42    Lighthouse a11y 81 perf 83 | axe 77 | Observatory F 0
+21:06:42 [4/10] https://badssl.com/ (TLS test site)
+21:06:53    DeepScrape: 3 pages in 10s, overall 80
+21:07:05    Lighthouse a11y 75 perf 100 | axe 75 | Observatory D 30
+21:07:05 [5/10] https://nodejs.org/en (framework-built docs)
+21:08:21    DeepScrape: 15 pages in 76s, overall 86
+21:08:35    Lighthouse a11y 99 perf 87 | axe 91 | Observatory C 50
+21:08:35 [6/10] https://vuejs.org/ (Vue site)
+21:09:33    DeepScrape: 15 pages in 58s, overall 82
+21:09:47    Lighthouse a11y 91 perf 95 | axe 76 | Observatory B 70
+21:09:47 [7/10] https://stripe.com/ (polished marketing site, heavy scripts)
+21:11:27    DeepScrape: 15 pages in 100s, overall 74
+21:11:56    Lighthouse a11y 97 perf 32 | axe - | Observatory A+ 115
+21:11:56 [8/10] https://www.sanparks.org/ (South African organisation)
+21:12:03    DeepScrape: 0 pages in 7s, overall null, FLAGS: no pages read
+21:12:18    Lighthouse a11y 93 perf 70 | axe - | Observatory D+ 40
+21:12:18 [9/10] https://www.allbirds.com/ (Shopify shop)
+21:17:06    DeepScrape: 16 pages in 288s, overall 68
+21:18:22    Lighthouse a11y 100 perf 28 | axe 84 | Observatory F 0
+21:18:22 [10/10] https://confessionsza.com/ (owner's app, long-held connections)
+21:21:07    DeepScrape: 16 pages in 165s, overall 71
+21:22:17    Lighthouse a11y 100 perf 49 | axe 98 | Observatory C- 45
+21:22:17 Done: 10 sites, 1 flagged.
