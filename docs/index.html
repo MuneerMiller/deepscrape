@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepScrape Live</title>
+<meta name="description" content="Scrape a small website in your browser and get scores and reports on its security, design, accessibility, speed, privacy and search basics.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='7' fill='%230B7A75'/%3E%3Cg fill='%23fff'%3E%3Crect x='6' y='6' width='5' height='5' rx='1'/%3E%3Crect x='12.5' y='6' width='5' height='5' rx='1' opacity='.75'/%3E%3Crect x='19' y='6' width='5' height='5' rx='1' opacity='.5'/%3E%3Crect x='6' y='12.5' width='5' height='5' rx='1' opacity='.75'/%3E%3Crect x='12.5' y='12.5' width='5' height='5' rx='1' opacity='.5'/%3E%3Crect x='6' y='19' width='5' height='5' rx='1' opacity='.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8f9,#0c171d);--panel:light-dark(#fff,#13222a);--ink:light-dark(#10223a,#e3edf2);--muted:light-dark(#566a7c,#93a7b4);--line:light-dark(#d6e1e7,#24363f);--accent:#0b7a75;--accent2:light-dark(#0b7a75,#3cc3b9);--hot:#ff7a1a;--bad:light-dark(#c4361d,#ff7b63);--ok:light-dark(#1f7a3a,#5fd38a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0}
+a{color:var(--accent2)}
+button,input,select{font:inherit;font-size:16px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:9px 14px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--accent2)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--accent);color:#fff}
+header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding-top:26px;padding-bottom:30px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px Outfit,sans-serif;margin-bottom:18px}
+header.top h1{font-size:clamp(32px,4.4vw,48px);margin-bottom:12px}
+header.top p{margin:0;max-width:56ch;opacity:.92}
+form.scan{background:rgba(255,255,255,.12);border-radius:14px;padding:16px;display:grid;gap:10px}
+form.scan label{font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+form.scan input[type=url]{flex:1 1 240px;border:0;border-radius:9px;padding:10px 12px;min-height:46px;background:#fff;color:#10223a}
+form.scan select{border:0;border-radius:9px;padding:0 10px;min-height:46px;background:#fff;color:#10223a}
+form.scan .btn.primary{background:var(--hot);border-color:var(--hot)}
+.examples{display:flex;flex-wrap:wrap;gap:6px}
+.examples button{flex:none;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.examples button:hover{background:rgba(255,255,255,.15)}
+.note{font-size:13px;opacity:.85}
+@media(max-width:820px){header.top .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top"><div class="wrap">
+  <div>
+    <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#fff" opacity=".18"/><g fill="#fff"><rect x="6" y="6" width="5" height="5" rx="1"/><rect x="12.5" y="6" width="5" height="5" rx="1" opacity=".75"/><rect x="19" y="6" width="5" height="5" rx="1" opacity=".5"/><rect x="6" y="12.5" width="5" height="5" rx="1" opacity=".75"/><rect x="12.5" y="12.5" width="5" height="5" rx="1" opacity=".5"/><rect x="6" y="19" width="5" height="5" rx="1" opacity=".5"/></g></svg>DeepScrape Live</div>
+    <h1>Look inside any small website in a minute</h1>
+    <p>Paste an address. DeepScrape reads up to 50 pages and scores the site out of 100 for security, accessibility, speed, privacy and search, with every point lost explained, plus its design tokens and every issue, page by page.</p>
+  </div>
+  <form class="scan" id="scanform" novalidate>
+    <label for="url">Website address</label>
+    <div class="row"><input type="url" id="url" placeholder="https://example.com" autocomplete="url" required>
+      <select id="limit" aria-label="Most pages to read"><option value="10">10 pages</option><option value="25" selected>25 pages</option><option value="50">50 pages</option></select>
+      <button class="btn primary" id="go" type="submit">Scrape</button></div>
+    <div id="formerr" role="alert" class="note" hidden></div>
+    <div class="note">Small websites to try:</div>
+    <div class="examples" id="examples"></div>
+    <div class="note">Respects robots.txt, reads only public pages, never fills in forms. Runs in your browser; addresses are fetched through the DeepScrape relay.</div>
+  </form>
+</div></header>
+
+<style>
+#progress{display:none;background:var(--panel);border-bottom:1px solid var(--line)}#progress.on{display:block}
+#progress .wrap{display:flex;gap:14px;align-items:center;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.bar{flex:1 1 220px;height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent2);transition:width .3s}
+#ptext{font-size:14px;color:var(--muted);flex:1 1 300px}
+</style>
+<div id="progress" aria-live="polite"><div class="wrap"><div class="bar"><i id="pbar"></i></div><div id="ptext">Starting</div><button class="btn" id="stop" type="button">Stop and show results</button></div></div>
+
+<style>
+main{padding:26px 0 50px}
+#empty{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:18px;margin-bottom:6px}.card p{margin:0;color:var(--muted)}
+.lead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.lead h2{font-size:clamp(26px,3.2vw,36px)}.lead .meta{color:var(--muted);font-size:14px}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.sc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.sc .n{font:700 34px Outfit,sans-serif}.sc b{color:var(--accent2);margin-left:6px;font-size:18px}.sc small{display:block;color:var(--muted)}
+.sc.main{background:var(--accent);border-color:var(--accent);color:#fff}.sc.main b,.sc.main small{color:#fff}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tabs button{flex:none;border:0;background:none;color:var(--muted);padding:10px 12px;min-height:44px;cursor:pointer;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--hot)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.ded li{margin:4px 0}.ded .pts{color:var(--bad);font-weight:600}
+.sev{display:inline-block;font-size:12px;border-radius:6px;padding:1px 7px;font-weight:600;color:#fff}
+.sev.high{background:#c4361d}.sev.medium{background:#d9831e}.sev.low{background:#5b6b7d}.sev.info{background:#2a7fb0}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.sw div{border:1px solid var(--line);border-radius:9px;overflow:hidden;font-size:12px}.sw span{display:block;height:46px}.sw p{margin:0;padding:5px 7px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.dim{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.facts div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}.facts b{display:block;font:700 24px Outfit,sans-serif}.facts small{color:var(--muted)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--muted)}
+.exports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.exports .card button{margin-top:10px}
+.limits li{margin:4px 0}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+<main><div class="wrap">
+  <section id="empty">
+    <div class="card"><h3>Scores you can check</h3><p>Five areas out of 100, the same method for every site, and every point lost listed with how to fix it.</p></div>
+    <div class="card"><h3>The design, as tokens</h3><p>Colours, fonts, type sizes, corner radii and breakpoints, ready to download as CSS.</p></div>
+    <div class="card"><h3>Security headers, page by page</h3><p>Which protective headers each page sends, cookie flags, forms, mixed content and third-party code.</p></div>
+    <div class="card"><h3>Reports to keep</h3><p>Markdown report, page list for Excel, full JSON, design tokens and server header settings.</p></div>
+  </section>
+  <section id="result" hidden></section>
+</div></main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:14px}
+</style>
+<footer><div class="wrap">DeepScrape Live is the in-browser version of <a href="https://github.com/MuneerMiller/deepscrape">DeepScrape</a>. It reads pages as they arrive from the server, without running their scripts, so sites built entirely in JavaScript show little; for those, for signed-in pages, screenshots and whole sites, use the desktop app. Scores are a passive look at what any visitor can see, not a security test.</div></footer>
+
+<script>
+{
+// ---------- settings ----------
+const params = new URLSearchParams(location.search);
+// The relay's address. Set once it is deployed; ?relay= overrides it for testing.
+const DEFAULT_RELAY = 'https://deepscrape-relay.muneermilleror.workers.dev';
+const RELAY = (params.get('relay') || DEFAULT_RELAY).replace(/\/$/, '');
+const EXAMPLES = [
+  ['example.com', 'https://example.com/'],
+  ['The first website (CERN)', 'https://info.cern.ch/'],
+  ['Quotes to Scrape', 'https://quotes.toscrape.com/'],
+  ['Books to Scrape', 'https://books.toscrape.com/'],
+  ['Scrape This Site', 'https://www.scrapethissite.com/'],
+  ['Berkshire Hathaway', 'https://www.berkshirehathaway.com/'],
+  ['Web design in 4 minutes', 'https://jgthms.com/web-design-in-4-minutes/'],
+  ['Muneer\u2019s portfolio', 'https://muneermiller.github.io/'],
+];
+const CONCURRENCY = 3, GAP_MS = 250;
+
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const pct = (a, b) => (b ? a / b : 0);
+const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+const round1 = (n) => Math.round(n * 10) / 10;
+
+$('#examples').innerHTML = EXAMPLES.map(([n, u]) => `<button type="button" data-u="${esc(u)}">${esc(n)}</button>`).join('');
+$('#examples').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $('#url').value = b.dataset.u; start(); });
+$('#scanform').addEventListener('submit', (e) => { e.preventDefault(); start(); });
+
+// ---------- fetching through the relay ----------
+async function grab(url, signal) {
+  const t0 = performance.now();
+  const r = await fetch(`${RELAY}/?url=${encodeURIComponent(url)}`, { signal });
+  if (!r.ok) { let m = `Relay answered ${r.status}`; try { m = (await r.json()).error || m; } catch {} throw new Error(m); }
+  const text = await r.text();
+  let headers = {}; try { headers = JSON.parse(decodeURIComponent(r.headers.get('x-headers') || '%7B%7D')); } catch {}
+  return { status: Number(r.headers.get('x-status')) || 0, finalUrl: r.headers.get('x-final-url') || url, headers, text, ms: Math.round(performance.now() - t0), truncated: r.headers.get('x-truncated') || '' };
+}
+
+// ---------- robots.txt ----------
+function robotsRules(txt) {
+  const groups = []; let cur = null, lastWasAgent = false;
+  for (const raw of txt.split(/\r?\n/)) {
+    const line = raw.replace(/#.*/, '').trim(); const m = line.match(/^([a-z-]+)\s*:\s*(.*)$/i); if (!m) continue;
+    const k = m[1].toLowerCase(), v = m[2].trim();
+    if (k === 'user-agent') { if (!lastWasAgent) { cur = { agents: [], rules: [] }; groups.push(cur); } cur.agents.push(v.toLowerCase()); lastWasAgent = true; continue; }
+    lastWasAgent = false; if (!cur) continue;
+    if (k === 'allow' || k === 'disallow') cur.rules.push({ allow: k === 'allow', path: v });
+  }
+  const mine = groups.find((g) => g.agents.some((a) => a.includes('deepscrape'))) || groups.find((g) => g.agents.includes('*'));
+  return (mine ? mine.rules : []).filter((r) => r.path);
+}
+function robotsAllows(rules, path) {
+  let best = null;
+  for (const r of rules) {
+    const re = new RegExp('^' + r.path.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\\$$/, '$'));
+    if (re.test(path) && (!best || r.path.length > best.path.length || (r.path.length === best.path.length && r.allow))) best = r;
+  }
+  return !best || best.allow;
+}
+
+// ---------- reading one page ----------
+const TRACKERS = [['google-analytics.com', 'Google Analytics'], ['googletagmanager.com', 'Google Tag Manager'], ['doubleclick.net', 'Google Ads'], ['connect.facebook.net', 'Meta Pixel'], ['hotjar.com', 'Hotjar'], ['clarity.ms', 'Microsoft Clarity'], ['analytics.tiktok.com', 'TikTok Pixel'], ['snap.licdn.com', 'LinkedIn Insight'], ['segment.com', 'Segment'], ['mixpanel.com', 'Mixpanel'], ['plausible.io', 'Plausible'], ['cdn.amplitude.com', 'Amplitude'], ['static.ads-twitter.com', 'X Ads'], ['js.hs-scripts.com', 'HubSpot']];
+const TECH = [[/wp-content|wp-includes/i, 'WordPress'], [/cdn\.shopify\.com|Shopify\.theme/i, 'Shopify'], [/static\.wixstatic\.com|wix\.com/i, 'Wix'], [/squarespace/i, 'Squarespace'], [/__next|_next\/static/i, 'Next.js'], [/react(-dom)?(\.production)?(\.min)?\.js|data-reactroot/i, 'React'], [/vue(\.min)?\.js|data-v-/i, 'Vue'], [/jquery[.-]/i, 'jQuery'], [/bootstrap(\.min)?\.(css|js)/i, 'Bootstrap'], [/tailwind/i, 'Tailwind CSS'], [/fonts\.googleapis\.com/i, 'Google Fonts'], [/font-?awesome/i, 'Font Awesome'], [/gatsby/i, 'Gatsby'], [/webflow/i, 'Webflow'], [/framer/i, 'Framer'], [/cloudflare/i, 'Cloudflare']];
+
+function sameSite(a, b) { const s = (h) => h.replace(/^www\./, ''); return s(a) === s(b); }
+function textOf(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
+
+function readPage(res, url) {
+  const doc = new DOMParser().parseFromString(res.text, 'text/html');
+  const base = new URL(res.finalUrl || url); const H = res.headers || {};
+  const abs = (u) => { try { return new URL(u, base).href.split('#')[0]; } catch { return null; } };
+  const clean = doc.body ? doc.body.cloneNode(true) : null; if (clean) clean.querySelectorAll('script,style,noscript,template').forEach((x) => x.remove());
+  const text = clean ? textOf(clean) : '';
+  const words = text ? text.split(' ').filter((w) => /[\p{L}\p{N}]/u.test(w)).length : 0;
+  const meta = (n) => (doc.querySelector(`meta[name="${n}" i],meta[property="${n}" i]`) || {}).content || '';
+  const heads = [...doc.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => ({ level: Number(h.tagName[1]), text: textOf(h).slice(0, 140) }));
+  const links = [...doc.querySelectorAll('a[href]')].map((a) => ({ href: abs(a.getAttribute('href')), text: textOf(a) || a.getAttribute('aria-label') || (a.querySelector('img[alt]') || {}).alt || '', blank: a.target === '_blank', rel: (a.rel || '').toLowerCase(), raw: a.getAttribute('href') })).filter((l) => l.href);
+  const images = [...doc.querySelectorAll('img')].map((i) => ({ src: abs(i.getAttribute('src') || i.getAttribute('data-src') || ''), alt: i.getAttribute('alt'), lazy: i.loading === 'lazy' }));
+  const scripts = [...doc.querySelectorAll('script')].map((s) => ({ src: s.getAttribute('src') ? abs(s.getAttribute('src')) : null, integrity: !!s.integrity, type: s.type || '' }));
+  const styleLinks = [...doc.querySelectorAll('link[rel~="stylesheet" i][href]')].map((l) => ({ href: abs(l.getAttribute('href')), integrity: !!l.integrity }));
+  const inlineCss = [...doc.querySelectorAll('style')].map((s) => s.textContent).join('\n') + '\n' + [...doc.querySelectorAll('[style]')].map((e) => `x{${e.getAttribute('style')}}`).join('\n');
+  const forms = [...doc.querySelectorAll('form')].map((f) => { const action = abs(f.getAttribute('action') || base.href); return { action, method: (f.method || 'get').toLowerCase(), passwords: f.querySelectorAll('input[type=password]').length, external: action ? !sameSite(new URL(action).hostname, base.hostname) : false, insecure: action ? action.startsWith('http:') && (base.protocol === 'https:' || !sameSite(new URL(action).hostname, base.hostname)) : false }; });
+  const jsonld = [...doc.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => { try { const j = JSON.parse(s.textContent); return [].concat(j['@graph'] || j).map((x) => x && x['@type']).flat().filter(Boolean); } catch { return ['(unreadable)']; } });
+  const emails = [...new Set([...doc.querySelectorAll('a[href^="mailto:" i]')].map((a) => a.getAttribute('href').slice(7).split('?')[0]).concat((text.match(/[\w.+-]+@[\w-]+\.[\w.-]+\w/g) || [])).map((e) => e.toLowerCase()))].slice(0, 30);
+  const phones = [...new Set([...doc.querySelectorAll('a[href^="tel:" i]')].map((a) => a.getAttribute('href').slice(4)))].slice(0, 20);
+  const https = base.protocol === 'https:';
+  const mixed = https ? [...doc.querySelectorAll('img[src^="http:"],script[src^="http:"],link[href^="http:"][rel~=stylesheet],iframe[src^="http:"],audio[src^="http:"],video[src^="http:"],source[src^="http:"]')].map((e) => e.getAttribute('src') || e.getAttribute('href')) : [];
+
+  // accessibility
+  const labelled = (el) => el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.getAttribute('title') || (el.id && doc.querySelector(`label[for="${CSS.escape(el.id)}"]`)) || el.closest('label');
+  const fields = [...doc.querySelectorAll('input,select,textarea')].filter((e) => !/^(hidden|submit|button|reset|image)$/i.test(e.type || ''));
+  let skipped = 0; heads.forEach((h, i) => { if (i && h.level > heads[i - 1].level + 1) skipped++; });
+  const vp = [...doc.querySelectorAll('meta[name="viewport" i]')].map((m) => m.content || '').join(', ');
+  const a11y = {
+    lang: doc.documentElement.getAttribute('lang') || '',
+    imagesWithoutAlt: images.filter((i) => i.alt === null).length,
+    linksWithoutText: links.filter((l) => !l.text.trim()).length,
+    buttonsWithoutName: [...doc.querySelectorAll('button,[role=button]')].filter((b) => !textOf(b) && !b.getAttribute('aria-label') && !b.getAttribute('title') && !b.querySelector('img[alt]:not([alt=""])')).length,
+    fieldsWithoutLabel: fields.filter((f) => !labelled(f)).length,
+    headingSkips: skipped,
+    main: !!doc.querySelector('main,[role=main]'),
+    zoomBlocked: /user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*1(\.0)?(\D|$)/i.test(vp),
+    framesWithoutTitle: [...doc.querySelectorAll('iframe')].filter((f) => !f.title).length,
+    positiveTabindex: doc.querySelectorAll('[tabindex]:not([tabindex="0"]):not([tabindex^="-"])').length,
+    autoplay: doc.querySelectorAll('video[autoplay]:not([muted]),audio[autoplay]').length,
+  };
+
+  // technology
+  const hay = res.text.slice(0, 400000);
+  const tech = new Set(TECH.filter(([re]) => re.test(hay)).map(([, n]) => n));
+  const gen = meta('generator'); if (gen) tech.add(gen.split(/\s+\d/)[0]);
+  if (H.server) tech.add('Server: ' + H.server); if (H['x-powered-by']) tech.add('Powered by: ' + H['x-powered-by']);
+  const hosts = [...new Set([...scripts.map((s) => s.src), ...styleLinks.map((s) => s.href), ...images.map((i) => i.src), ...[...doc.querySelectorAll('iframe[src]')].map((f) => abs(f.getAttribute('src')))].filter(Boolean).map((u) => { try { return new URL(u).hostname; } catch { return ''; } }).filter((h) => h && !sameSite(h, base.hostname)))];
+  const trackers = [...new Set(TRACKERS.filter(([h]) => hosts.some((x) => x.endsWith(h)) || hay.includes(h)).map(([, n]) => n))];
+  const consent = /cookie (consent|settings|preferences|policy)|we use cookies|accept (all )?cookies|onetrust|cookiebot|cookieyes|termly/i.test(hay);
+  const privacyLink = links.find((l) => /privacy|privaatheid|datenschutz|popia/i.test(l.text + ' ' + l.href));
+
+  return {
+    url, finalUrl: res.finalUrl, status: res.status, ms: res.ms, bytes: res.text.length, truncated: res.truncated,
+    contentType: H['content-type'] || '', headers: H, cookies: (() => { try { return JSON.parse(H['x-cookies'] || '[]'); } catch { return []; } })(),
+    title: textOf(doc.querySelector('title') || {}) , description: meta('description'), canonical: (doc.querySelector('link[rel=canonical]') || {}).href ? abs(doc.querySelector('link[rel=canonical]').getAttribute('href')) : '',
+    robotsMeta: meta('robots'), viewport: vp, ogTitle: meta('og:title'), ogImage: meta('og:image'), headings: heads, h1: heads.filter((h) => h.level === 1).length,
+    words, text: text.slice(0, 20000), links, images, scripts, styleLinks, inlineCss, forms, jsonld: [...new Set(jsonld)], emails, phones, https, mixed,
+    metaCsp: (doc.querySelector('meta[http-equiv="content-security-policy" i]') || {}).content || '',
+    a11y, tech: [...tech], hosts, trackers, consent, privacyLink: privacyLink ? privacyLink.href : '',
+    blankNoOpener: links.filter((l) => l.blank && !/noopener|noreferrer/.test(l.rel)).length,
+  };
+}
+
+// ---------- design from CSS ----------
+function designFrom(cssTexts) {
+  const css = cssTexts.join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+  const tally = (arr) => { const m = new Map(); for (const v of arr) m.set(v, (m.get(v) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1]).map(([value, count]) => ({ value, count })); };
+  const norm = (c) => { c = c.toLowerCase(); if (/^#[0-9a-f]{3}$/.test(c)) c = '#' + [...c.slice(1)].map((x) => x + x).join(''); return c.replace(/\s+/g, ''); };
+  const colorRe = /#[0-9a-f]{6}\b|#[0-9a-f]{3}\b|rgba?\([^)]*\)|hsla?\([^)]*\)/gi;
+  const decls = [...css.matchAll(/([a-z-]+)\s*:\s*([^;{}]+)/gi)].map((m) => [m[1].toLowerCase(), m[2].trim()]);
+  const pick = (props) => decls.filter(([p]) => props.includes(p)).map(([, v]) => v);
+  const colorsIn = (vals) => vals.flatMap((v) => (v.match(colorRe) || []).map(norm));
+  const vars = {}; for (const [p, v] of decls) if (p.startsWith('--') && Object.keys(vars).length < 80) vars[p] = v.slice(0, 120);
+  return {
+    text: tally(colorsIn(pick(['color']))).slice(0, 12),
+    background: tally(colorsIn(pick(['background', 'background-color']))).slice(0, 12),
+    border: tally(colorsIn(pick(['border', 'border-color', 'border-top', 'border-bottom', 'outline', 'outline-color']))).slice(0, 8),
+    fonts: tally(pick(['font-family']).map((v) => v.split(',')[0].replace(/["']/g, '').trim()).filter((v) => v && !/^(inherit|initial|var\()/i.test(v))).slice(0, 10),
+    sizes: tally(pick(['font-size']).filter((v) => /^[\d.]+(px|rem|em|pt|%)$|^clamp/i.test(v))).slice(0, 14),
+    radii: tally(pick(['border-radius']).filter((v) => !/^0(px)?$/.test(v))).slice(0, 10),
+    shadows: tally(pick(['box-shadow']).filter((v) => v !== 'none')).slice(0, 6),
+    breakpoints: tally([...css.matchAll(/@media[^{]*\((?:min|max)-width\s*:\s*([\d.]+(?:px|em|rem))\)/gi)].map((m) => m[1])).slice(0, 10),
+    vars,
+  };
+}
+
+// ---------- the crawl ----------
+let job = null;
+async function start() {
+  const err = $('#formerr'); err.hidden = true;
+  let raw = $('#url').value.trim(); if (raw && !/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
+  let startUrl; try { startUrl = new URL(raw); if (!/^https?:$/.test(startUrl.protocol) || !/^([a-z0-9-]+\.)+[a-z0-9-]+$|^\[[0-9a-f:]+\]$/i.test(startUrl.hostname) || /\s|%20/.test(raw.split(/[/?#]/)[2] || '')) throw 0; } catch { err.textContent = 'Enter a full website address, for example https://example.com'; err.hidden = false; $('#url').focus(); return; }
+  if (job) job.ctrl.abort();
+  const ctrl = new AbortController(); const limit = Number($('#limit').value) || 25;
+  job = { ctrl, start: startUrl.href, host: startUrl.hostname, limit, pages: [], failed: [], skipped: [], queue: [startUrl.href], seen: new Set([startUrl.href]), linksTo: new Map(), started: Date.now(), css: new Map(), robots: null };
+  const j = job; $('#go').disabled = true; $('#progress').classList.add('on'); $('#empty').hidden = true; $('#result').hidden = true;
+  const say = (t) => { $('#ptext').textContent = t; $('#pbar').style.width = Math.min(100, Math.round(100 * j.pages.length / j.limit)) + '%'; };
+  say('Reading robots.txt');
+  try { const r = await grab(new URL('/robots.txt', startUrl).href, ctrl.signal); j.robots = r.status < 400 ? robotsRules(r.text) : []; j.robotsFound = r.status < 400 && /user-agent/i.test(r.text); j.sitemapLine = /sitemap:/i.test(r.text); } catch (e) { if (ctrl.signal.aborted) return finish(j); if (/relay/i.test(e.message) || e instanceof TypeError) { j.robots = []; j.relayError = e.message; } else j.robots = []; }
+  if (j.relayError && /Failed to fetch|NetworkError|Load failed/i.test(j.relayError)) { say('The DeepScrape relay could not be reached.'); err.textContent = 'The DeepScrape relay could not be reached, so nothing could be read. Try again in a minute.'; err.hidden = false; $('#go').disabled = false; $('#progress').classList.remove('on'); $('#empty').hidden = false; return; }
+  let nextAt = 0; let active = 0;
+  const pace = async () => { const now = Date.now(), at = Math.max(now, nextAt); nextAt = at + GAP_MS; if (at > now) await sleep(at - now); };
+  async function worker() {
+    while (!ctrl.signal.aborted && j.pages.length + active < j.limit) {
+      const url = j.queue.shift(); if (!url) { if (!active) return; await sleep(80); continue; }
+      const u = new URL(url);
+      if (!robotsAllows(j.robots, u.pathname + u.search)) { j.skipped.push({ url, why: 'robots.txt asks not to' }); continue; }
+      active++;
+      try {
+        await pace(); say(`Reading ${u.pathname}${u.search} (${j.pages.length + 1} of up to ${j.limit})`);
+        const res = await grab(url, ctrl.signal);
+        const ct = (res.headers['content-type'] || '').toLowerCase();
+        if (res.truncated === 'not-text' || (ct && !/html|xml/.test(ct))) { j.skipped.push({ url, why: 'not a web page' }); continue; }
+        const p = readPage(res, url); p.id = j.pages.length + 1; j.pages.push(p);
+        const fin = new URL(p.finalUrl); if (fin.href !== url) j.seen.add(fin.href.split('#')[0]);
+        if (p.status < 400 && sameSite(fin.hostname, j.host)) {
+          for (const l of p.links) {
+            let lu; try { lu = new URL(l.href); } catch { continue; }
+            if (!/^https?:$/.test(lu.protocol) || !sameSite(lu.hostname, j.host)) continue;
+            if (/\.(pdf|jpe?g|png|gif|webp|svg|zip|mp4|mp3|docx?|xlsx?|pptx?|exe|dmg|ico|woff2?)$/i.test(lu.pathname) || /logout|sign-?out|delete|remove|\/cart|add-to-cart/i.test(lu.href)) continue;
+            lu.hash = ''; const k = lu.href;
+            if (!j.linksTo.has(k)) j.linksTo.set(k, new Set()); j.linksTo.get(k).add(p.url);
+            if (!j.seen.has(k) && j.seen.size < 2000) { j.seen.add(k); j.queue.push(k); }
+          }
+          for (const s of p.styleLinks) if (s.href && j.css.size < 10 && !j.css.has(s.href)) j.css.set(s.href, null);
+        }
+      } catch (e) { if (ctrl.signal.aborted) break; j.failed.push({ url, error: e.message }); }
+      finally { active--; }
+    }
+  }
+  $('#stop').onclick = () => { ctrl.abort(); };
+  await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+  if (!ctrl.signal.aborted) {
+    say('Reading stylesheets');
+    for (const href of j.css.keys()) { try { const r = await grab(href, ctrl.signal); j.css.set(href, r.status < 400 ? r.text : ''); } catch { j.css.set(href, ''); } if (ctrl.signal.aborted) break; }
+  }
+  finish(j);
+}
+
+function finish(j) {
+  if (j !== job) return;
+  j.finished = Date.now(); $('#go').disabled = false; $('#progress').classList.remove('on');
+  if (!j.pages.length) { $('#empty').hidden = false; const err = $('#formerr'); err.textContent = j.failed.length ? `No page could be read: ${j.failed[0].error}` : 'No page could be read.'; err.hidden = false; return; }
+  j.design = designFrom([...j.pages.slice(0, 8).map((p) => p.inlineCss), ...[...j.css.values()].filter(Boolean)]);
+  j.analysis = analyse(j); render(j);
+  $('#result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+
+// ---------- findings and scores (same idea as the desktop app's lib/scores.js) ----------
+const W = { high: 25, medium: 10, low: 4, info: 0 };
+function analyse(j) {
+  const pages = j.pages.filter((p) => p.status < 400); const n = pages.length || 1;
+  const host = j.host; const find = []; const add = (sev, title, list, fix, detail) => { if (list.length) find.push({ sev, title, pages: list.length, urls: list.map((p) => p.url || p), fix, detail }); };
+  const hdr = (p, k) => (p.headers || {})[k];
+  add('high', 'Pages served without HTTPS', pages.filter((p) => !p.https), 'Serve every page over HTTPS and redirect http to https.');
+  add('high', 'Password fields on pages without HTTPS', pages.filter((p) => !p.https && p.forms.some((f) => f.passwords)), 'Never ask for passwords over plain http.');
+  add('medium', 'Forms that send data over plain http', pages.filter((p) => p.forms.some((f) => f.insecure)), 'Point every form at an https address.');
+  add('medium', 'Insecure (http) files on secure pages', pages.filter((p) => p.mixed.length), 'Load every image, script and stylesheet over https.', 'Browsers block or warn about these.');
+  add('medium', 'No Content Security Policy', pages.filter((p) => p.https && !hdr(p, 'content-security-policy') && !p.metaCsp), 'Send a Content-Security-Policy header listing where scripts and styles may come from.');
+  add('medium', 'Page can be framed by other sites', pages.filter((p) => !hdr(p, 'x-frame-options') && !/frame-ancestors/i.test(hdr(p, 'content-security-policy') || '')), 'Send X-Frame-Options: SAMEORIGIN or a CSP frame-ancestors rule.', 'Lets another site show this page inside its own (clickjacking).');
+  add('medium', 'No HSTS (Strict-Transport-Security)', pages.filter((p) => p.https && !hdr(p, 'strict-transport-security')), 'Send Strict-Transport-Security: max-age=31536000; includeSubDomains.');
+  add('low', 'No X-Content-Type-Options: nosniff', pages.filter((p) => !/nosniff/i.test(hdr(p, 'x-content-type-options') || '')), 'Send X-Content-Type-Options: nosniff.');
+  add('low', 'No Referrer-Policy', pages.filter((p) => !hdr(p, 'referrer-policy')), 'Send Referrer-Policy: strict-origin-when-cross-origin.');
+  add('low', 'Scripts from other sites without an integrity check', pages.filter((p) => p.scripts.some((s) => s.src && !s.integrity && !sameSite(new URL(s.src).hostname, host))), 'Add integrity (SRI) attributes to scripts loaded from other hosts.');
+  add('low', 'Links opening new tabs without rel="noopener"', pages.filter((p) => p.blankNoOpener), 'Add rel="noopener" to links with target="_blank".');
+  add('low', 'Cookies without Secure or HttpOnly', pages.filter((p) => p.cookies.some((c) => !c.secure || !c.httpOnly)), 'Set Secure and HttpOnly on cookies that do not need to be read by scripts.');
+  add('info', 'Server software version shown', pages.filter((p) => /\d/.test(hdr(p, 'server') || '') || hdr(p, 'x-powered-by')), 'Hide version numbers in the Server and X-Powered-By headers.');
+  const security = area('Security', find.map((f) => ({ what: f.title, sev: f.sev, points: (W[f.sev] || 0) * (0.5 + 0.5 * clamp(f.pages / n, 0, 1)), why: `${f.pages} of ${n} pages`, fix: f.fix })), 'A passive look at what any visitor is sent: headers, cookies, forms, visible code. Nothing was attacked or probed.');
+
+  const sum = (k) => pages.reduce((a, p) => a + (typeof p.a11y[k] === 'boolean' ? Number(p.a11y[k]) : p.a11y[k] || 0), 0);
+  const per = (k) => sum(k) / n;
+  const a = [
+    ['Pages without a stated language', pages.filter((p) => !p.a11y.lang).length / n * 10, `${pages.filter((p) => !p.a11y.lang).length} of ${n} pages`, 'WCAG 3.1.1', 'Set the lang attribute on the html element.'],
+    ['Images without alt text', Math.min(15, 3 * per('imagesWithoutAlt')), `${sum('imagesWithoutAlt')} images`, 'WCAG 1.1.1', 'Give meaningful images alt text; mark decorative ones alt="".'],
+    ['Links without text', Math.min(10, 3 * per('linksWithoutText')), `${sum('linksWithoutText')} links`, 'WCAG 2.4.4', 'Give every link text or an aria-label.'],
+    ['Buttons without a name', Math.min(10, 3 * per('buttonsWithoutName')), `${sum('buttonsWithoutName')} buttons`, 'WCAG 4.1.2', 'Give every button text or an aria-label.'],
+    ['Form fields without a label', Math.min(15, 5 * per('fieldsWithoutLabel')), `${sum('fieldsWithoutLabel')} fields`, 'WCAG 1.3.1, 3.3.2', 'Connect a label element to each field.'],
+    ['Heading levels skipped', Math.min(5, 2 * per('headingSkips')), `${sum('headingSkips')} times`, 'WCAG 1.3.1', 'Keep headings in order: h2 after h1, h3 after h2.'],
+    ['Pages without a main landmark', pages.filter((p) => !p.a11y.main).length / n * 5, `${pages.filter((p) => !p.a11y.main).length} of ${n} pages`, 'WCAG 1.3.1', 'Wrap the main content in a main element.'],
+    ['Pages that block zooming', pages.filter((p) => p.a11y.zoomBlocked).length / n * 10, `${pages.filter((p) => p.a11y.zoomBlocked).length} of ${n} pages`, 'WCAG 1.4.4', 'Remove user-scalable=no and maximum-scale from the viewport tag.'],
+    ['Frames without a title', Math.min(5, 2 * per('framesWithoutTitle')), `${sum('framesWithoutTitle')} frames`, 'WCAG 4.1.2', 'Give every iframe a title.'],
+    ['Positive tabindex values', Math.min(5, per('positiveTabindex')), `${sum('positiveTabindex')} elements`, 'WCAG 2.4.3', 'Use tabindex="0" or none, so tab order follows the page.'],
+  ];
+  const accessibility = area('Accessibility', a.map(([what, points, why, std, fix]) => ({ what, points, why, std, fix })), 'Automated checks find roughly a third of accessibility problems. Contrast needs the page drawn, which this version does not do; the desktop app checks it.');
+
+  const avg = (f) => pages.reduce((s, p) => s + f(p), 0) / n;
+  const kb = avg((p) => p.bytes) / 1024, ms = avg((p) => p.ms), reqs = avg((p) => p.scripts.filter((s) => s.src).length + p.styleLinks.length + p.images.length);
+  const slope = (v, fine, bad, most) => clamp((v - fine) / (bad - fine), 0, 1) * most;
+  const speed = area('Speed', [
+    { what: 'Slow server answers', points: slope(ms, 800, 3000, 30), why: `average ${Math.round(ms)} ms through the relay (good is under 800)`, fix: 'Cache pages, use a CDN, or speed up the server.' },
+    { what: 'Heavy HTML', points: slope(kb, 100, 500, 20), why: `average ${Math.round(kb)} KB of HTML a page (good is under 100)`, fix: 'Trim inline scripts, styles and markup.' },
+    { what: 'Many files per page', points: slope(reqs, 40, 120, 15), why: `average ${Math.round(reqs)} scripts, stylesheets and images (good is under 40)`, fix: 'Bundle files and drop ones that are not needed.' },
+    { what: 'Images not loaded lazily', points: slope(avg((p) => p.images.filter((i) => !i.lazy).length), 8, 30, 10), why: `average ${Math.round(avg((p) => p.images.filter((i) => !i.lazy).length))} images a page load at once`, fix: 'Add loading="lazy" to images below the first screen.' },
+    { what: 'Responses not compressed', points: pages.filter((p) => !p.headers['content-encoding'] && p.bytes > 20000).length / n * 10, why: `${pages.filter((p) => !p.headers['content-encoding'] && p.bytes > 20000).length} larger pages sent without compression`, fix: 'Turn on gzip or Brotli on the server.' },
+  ], 'Timings include the relay, so compare pages with each other. Images, scripts and paint times are not loaded or measured here; the desktop app measures them in a real browser.');
+
+  const trackers = [...new Set(pages.flatMap((p) => p.trackers))]; const third = [...new Set(pages.flatMap((p) => p.hosts))];
+  const cookies = pages.reduce((s, p) => s + p.cookies.length, 0); const consent = pages.some((p) => p.consent); const policy = pages.find((p) => p.privacyLink);
+  const privacy = area('Privacy', [
+    { what: 'Trackers', points: Math.min(40, trackers.length * 8), why: trackers.length ? trackers.join(', ') : 'none found', fix: 'Remove trackers you do not need; load the rest only after consent.' },
+    { what: 'Many other companies contacted', points: Math.min(15, Math.max(0, third.length - 5)), why: `${third.length} other hosts referenced`, fix: 'Host fonts, scripts and images yourself where you can.' },
+    { what: 'Tracking with no consent notice seen', points: trackers.length && !consent ? 15 : 0, why: 'trackers load but no cookie notice wording was found', fix: 'Ask before loading trackers.' },
+    { what: 'No privacy policy found', points: policy ? 0 : 15, why: policy ? '' : 'no link to a privacy policy', fix: 'Publish a privacy policy and link it from every page.' },
+  ], 'Based on what pages reference. Scripts are not run here, so trackers added later by other scripts are missed.');
+
+  const titles = new Map(); pages.forEach((p) => { if (p.title) titles.set(p.title, (titles.get(p.title) || 0) + 1); });
+  const broken = j.pages.filter((p) => p.status >= 400 && j.linksTo.has(p.url.split('#')[0]));
+  const issues = {
+    'Missing title': pages.filter((p) => !p.title), 'Missing description': pages.filter((p) => !p.description), 'No main heading (h1)': pages.filter((p) => !p.h1),
+    'Several main headings': pages.filter((p) => p.h1 > 1), 'Title shared with another page': pages.filter((p) => p.title && titles.get(p.title) > 1),
+    'Very little text (under 150 words)': pages.filter((p) => p.words < 150), 'Pages that return an error': j.pages.filter((p) => p.status >= 400),
+    'Title too long (over 65 characters)': pages.filter((p) => p.title.length > 65), 'No social preview (og:title)': pages.filter((p) => !p.ogTitle),
+  };
+  const sh = (k) => issues[k].length / n;
+  const search = area('Search and content', [
+    { what: 'Pages without a title', points: sh('Missing title') * 20, why: `${issues['Missing title'].length} of ${n} pages`, fix: 'Give every page its own title.' },
+    { what: 'Pages without a description', points: sh('Missing description') * 10, why: `${issues['Missing description'].length} of ${n} pages`, fix: 'Write a one or two sentence meta description for each page.' },
+    { what: 'Pages without a main heading', points: sh('No main heading (h1)') * 10, why: `${issues['No main heading (h1)'].length} of ${n} pages`, fix: 'Give every page one h1.' },
+    { what: 'Pages with several main headings', points: sh('Several main headings') * 5, why: `${issues['Several main headings'].length} of ${n} pages`, fix: 'Keep one h1 per page.' },
+    { what: 'Pages sharing a title', points: sh('Title shared with another page') * 10, why: `${issues['Title shared with another page'].length} of ${n} pages`, fix: 'Make each title unique.' },
+    { what: 'Broken links inside the site', points: Math.min(15, 15 * broken.length / n), why: `${broken.length} linked pages answer with an error`, fix: 'Fix or remove each broken link.' },
+    { what: 'Pages with very little text', points: sh('Very little text (under 150 words)') * 10, why: `${issues['Very little text (under 150 words)'].length} of ${n} pages`, fix: 'Expand, merge or remove thin pages.' },
+  ], 'On-page basics only. Rankings also depend on other sites linking in and on what people search for.');
+
+  const areas = { security, accessibility, speed, privacy, search };
+  const overall = Math.round(Object.values(areas).reduce((s, x) => s + x.score, 0) / 5);
+  return { find, areas, overall, grade: grade(overall), issues, broken, trackers, third, cookies, consent, policy: policy ? policy.privacyLink : '' };
+}
+function grade(s) { return s >= 95 ? 'A+' : s >= 90 ? 'A' : s >= 80 ? 'B' : s >= 70 ? 'C' : s >= 60 ? 'D' : s >= 50 ? 'E' : 'F'; }
+function area(label, basis, limits) {
+  const kept = basis.filter((b) => b.points > 0.04).map((b) => ({ ...b, points: round1(b.points) })).sort((x, y) => y.points - x.points);
+  const score = Math.round(clamp(100 - kept.reduce((s, b) => s + b.points, 0), 0, 100));
+  return { label, score, grade: grade(score), basis: kept, limits };
+}
+
+// ---------- showing the results ----------
+let tab = 'overview';
+function render(j) {
+  const A = j.analysis; const el = $('#result'); el.hidden = false;
+  const secs = Math.round((j.finished - j.started) / 1000);
+  const tabs = [['overview', 'Overview'], ['security', 'Security'], ['design', 'Design'], ['accessibility', 'Accessibility'], ['search', 'Search and content'], ['speed', 'Speed'], ['privacy', 'Privacy'], ['pages', `Pages (${j.pages.length})`], ['tech', 'Contacts and tech'], ['export', 'Export']];
+  el.innerHTML = `<div class="lead"><div><h2>${esc(j.host)} scores ${A.overall} (${A.grade})</h2><div class="meta">${j.pages.length} page${j.pages.length === 1 ? '' : 's'} read in ${secs}s${j.skipped.length ? `, ${j.skipped.length} skipped` : ''}${j.failed.length ? `, ${j.failed.length} could not be read` : ''}${j.queue.length && j.pages.length >= j.limit ? `. ${j.queue.length} more pages found beyond the ${j.limit}-page limit` : ''}.</div></div>
+    <button class="btn" type="button" id="again">Scrape again</button></div>
+    <div class="scores"><div class="sc main"><span class="n">${A.overall}</span><b>${A.grade}</b><small>Overall</small></div>${Object.entries(A.areas).map(([k, a]) => `<button class="sc" type="button" data-tab="${k}"><span class="n">${a.score}</span><b>${a.grade}</b><small>${esc(a.label)}</small></button>`).join('')}</div>
+    <div class="tabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" type="button" data-tab="${k}" aria-selected="${k === tab}">${esc(n)}</button>`).join('')}</div>
+    <div id="panel"></div>`;
+  el.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; render(j); }));
+  $('#again').onclick = () => start();
+  $('#panel').innerHTML = (VIEWS[tab] || VIEWS.overview)(j, A);
+  const ex = $('#panel').querySelector('.exports'); if (ex) ex.addEventListener('click', (e) => { const b = e.target.closest('[data-x]'); if (b) EXPORTS[b.dataset.x](j, A); });
+}
+const deductions = (a) => `<div class="card"><h3>${esc(a.label)}: ${a.score} out of 100 (${a.grade})</h3><p>${a.basis.length ? 'Points lost, biggest first. This is also the order to fix them in.' : 'Nothing cost points.'}</p>
+  <ul class="ded">${a.basis.map((b) => `<li>${b.sev ? `<span class="sev ${b.sev}">${b.sev}</span> ` : ''}<strong>${esc(b.what)}</strong> <span class="pts">-${b.points}</span><br><span class="dim">${esc(b.why)}${b.std ? ' · ' + esc(b.std) : ''}. ${esc(b.fix)}</span></li>`).join('')}</ul>
+  <details><summary>What this covers and what it cannot</summary><p>${esc(a.limits)}</p></details></div>`;
+const tableOf = (cols, rows, empty = 'Nothing found.') => rows.length ? `<div class="scroll"><table><thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<p class="dim">${esc(empty)}</p>`;
+const link = (u) => /^https?:/i.test(u) ? `<a href="${esc(u)}" rel="noopener" target="_blank">${esc(u.replace(/^https?:\/\//, ''))}</a>` : esc(u);
+const yes = (v) => (v ? '<span class="ok">yes</span>' : '<span class="bad">no</span>');
+const HEADERS = [['strict-transport-security', 'HSTS'], ['content-security-policy', 'CSP'], ['x-frame-options', 'X-Frame-Options'], ['x-content-type-options', 'nosniff'], ['referrer-policy', 'Referrer-Policy'], ['permissions-policy', 'Permissions-Policy']];
+
+const VIEWS = {
+  overview: (j, A) => {
+    const top = Object.values(A.areas).flatMap((a) => a.basis.map((b) => ({ ...b, area: a.label }))).sort((x, y) => y.points - x.points).slice(0, 6);
+    return `<div class="facts"><div><b>${j.pages.length}</b><small>pages read</small></div><div><b>${j.pages.reduce((s, p) => s + p.words, 0).toLocaleString()}</b><small>words</small></div><div><b>${j.pages.reduce((s, p) => s + p.images.length, 0)}</b><small>images referenced</small></div><div><b>${A.find.length}</b><small>security findings</small></div><div><b>${A.broken.length}</b><small>broken internal links</small></div><div><b>${A.trackers.length}</b><small>trackers</small></div></div>
+    <div class="grid2"><div class="card"><h3>Fix these first</h3><ul class="ded">${top.map((b) => `<li><strong>${esc(b.what)}</strong> <span class="pts">-${b.points}</span> <span class="dim">${esc(b.area)}</span><br><span class="dim">${esc(b.fix)}</span></li>`).join('') || '<li>Nothing cost points.</li>'}</ul></div>
+    <div class="card"><h3>About this scrape</h3><ul class="limits"><li>robots.txt: ${j.robotsFound ? 'found and followed' : 'none, so every page was allowed'}${j.skipped.filter((s) => /robots/.test(s.why)).length ? ` (${j.skipped.filter((s) => /robots/.test(s.why)).length} page${j.skipped.filter((s) => /robots/.test(s.why)).length === 1 ? '' : 's'} skipped as it asks)` : ''}</li><li>Pages are read as the server sends them, without running their scripts.</li><li>Scores use the same method as the DeepScrape desktop app where this version can see the same things.</li>${j.failed.length ? `<li class="bad">${j.failed.length} address${j.failed.length === 1 ? '' : 'es'} could not be read: ${esc(j.failed[0].error)}</li>` : ''}</ul></div></div>`;
+  },
+  security: (j, A) => `<div class="grid2">${deductions(A.areas.security)}<div class="card"><h3>Every finding</h3>${tableOf(['Severity', 'Finding', 'Pages', 'How to fix'], A.find.map((f) => [`<span class="sev ${f.sev}">${f.sev}</span>`, esc(f.title), f.pages, esc(f.fix)]), 'No findings.')}</div></div>
+    <h3 style="margin:20px 0 8px">Protective headers, page by page</h3>${tableOf(['Page', ...HEADERS.map(([, n]) => n), 'Cookies'], j.pages.map((p) => [link(p.url), ...HEADERS.map(([k]) => (p.headers[k] ? `<span class="ok" title="${esc(p.headers[k])}">sent</span>` : (k === 'content-security-policy' && p.metaCsp) ? '<span class="ok">meta tag</span>' : '<span class="bad">missing</span>')), p.cookies.length]))}
+    <h3 style="margin:20px 0 8px">Code from other sites</h3>${tableOf(['Address', 'Integrity check'], [...new Map(j.pages.flatMap((p) => p.scripts.filter((s) => s.src && !sameSite(new URL(s.src).hostname, j.host)).map((s) => [s.src, s]))).values()].map((s) => [link(s.src), yes(s.integrity)]), 'No scripts are loaded from other sites.')}`,
+  design: (j) => {
+    const d = j.design; const sw = (list) => list.length ? `<div class="sw">${list.map((c) => `<div><span style="background:${esc(c.value)}"></span><p><b>${esc(c.value)}</b><br>${c.count} uses</p></div>`).join('')}</div>` : '<p class="dim">None found.</p>';
+    const vals = (list) => list.length ? list.map((x) => `<code>${esc(x.value)}</code> <span class="dim">×${x.count}</span>`).join(' · ') : '<span class="dim">None found.</span>';
+    return `<p class="dim">Read from ${j.css.size} stylesheet${j.css.size === 1 ? '' : 's'} and the pages' own styles. Most used first.</p>
+    <div class="grid2"><div class="card"><h3>Text colours</h3>${sw(d.text)}</div><div class="card"><h3>Background colours</h3>${sw(d.background)}</div></div>
+    <div class="grid2" style="margin-top:14px"><div class="card"><h3>Fonts</h3><p>${vals(d.fonts)}</p><h3 style="margin-top:14px">Type sizes</h3><p>${vals(d.sizes)}</p></div><div class="card"><h3>Corner radii</h3><p>${vals(d.radii)}</p><h3 style="margin-top:14px">Breakpoints</h3><p>${vals(d.breakpoints)}</p><h3 style="margin-top:14px">Border colours</h3>${sw(d.border)}</div></div>
+    <div class="card" style="margin-top:14px"><h3>The site's own variables (${Object.keys(d.vars).length})</h3>${Object.keys(d.vars).length ? `<pre>${esc(Object.entries(d.vars).map(([k, v]) => `${k}: ${v};`).join('\n'))}</pre>` : '<p class="dim">The site declares no CSS variables.</p>'}</div>
+    <p class="dim">Colours, sizes and layout ideas are free to learn from. Logos, images, wording and many fonts belong to their owners.</p>`;
+  },
+  accessibility: (j, A) => `<div class="grid2">${deductions(A.areas.accessibility)}<div class="card"><h3>Worst pages</h3>${tableOf(['Page', 'Problems'], j.pages.filter((p) => p.status < 400).map((p) => [p, Object.entries(p.a11y).reduce((s, [k, v]) => s + (k === 'lang' ? (v ? 0 : 1) : k === 'main' ? (v ? 0 : 1) : typeof v === 'boolean' ? Number(v) : v), 0)]).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([p, c]) => [link(p.url), c]))}</div></div>
+    <h3 style="margin:20px 0 8px">Every page</h3>${tableOf(['Page', 'Language', 'Images without alt', 'Links without text', 'Buttons without name', 'Fields without label', 'Heading skips', 'Main', 'Zoom blocked'], j.pages.filter((p) => p.status < 400).map((p) => [link(p.url), esc(p.a11y.lang || '—'), p.a11y.imagesWithoutAlt, p.a11y.linksWithoutText, p.a11y.buttonsWithoutName, p.a11y.fieldsWithoutLabel, p.a11y.headingSkips, yes(p.a11y.main), p.a11y.zoomBlocked ? '<span class="bad">yes</span>' : 'no']))}`,
+  search: (j, A) => `<div class="grid2">${deductions(A.areas.search)}<div class="card"><h3>Issues</h3>${tableOf(['Issue', 'Pages'], Object.entries(A.issues).filter(([, l]) => l.length).map(([k, l]) => [esc(k), l.length]), 'No issues found.')}</div></div>
+    <h3 style="margin:20px 0 8px">Broken links inside the site</h3>${tableOf(['Page', 'Status', 'Linked from'], A.broken.map((p) => [link(p.url), p.status, [...(j.linksTo.get(p.url) || [])].slice(0, 3).map(link).join('<br>')]), 'No broken internal links among the pages read.')}
+    <h3 style="margin:20px 0 8px">Titles and descriptions</h3>${tableOf(['Page', 'Title', 'Description', 'Words'], j.pages.map((p) => [link(p.url), esc(p.title || '—'), esc((p.description || '—').slice(0, 160)), p.words]))}`,
+  speed: (j, A) => `<div class="grid2">${deductions(A.areas.speed)}<div class="card"><h3>Slowest and heaviest</h3>${tableOf(['Page', 'Answer (ms)', 'HTML (KB)', 'Files'], [...j.pages].sort((a, b) => b.ms - a.ms).slice(0, 12).map((p) => [link(p.url), p.ms, Math.round(p.bytes / 1024), p.scripts.filter((s) => s.src).length + p.styleLinks.length + p.images.length]))}</div></div>`,
+  privacy: (j, A) => `<div class="grid2">${deductions(A.areas.privacy)}<div class="card"><h3>What was found</h3><ul class="limits"><li>Trackers: ${A.trackers.length ? esc(A.trackers.join(', ')) : 'none found'}</li><li>Cookie notice wording: ${A.consent ? 'seen' : 'not seen'}</li><li>Privacy policy: ${A.policy ? link(A.policy) : 'not found'}</li><li>Cookies set by the pages' own server: ${A.cookies}</li></ul><h3 style="margin-top:14px">Other hosts referenced (${A.third.length})</h3><p>${A.third.map(esc).join(', ') || '<span class="dim">None.</span>'}</p></div></div>`,
+  pages: (j) => tableOf(['#', 'Page', 'Status', 'Title', 'Words', 'Links', 'Images'], j.pages.map((p) => [p.id, link(p.url), p.status >= 400 ? `<span class="bad">${p.status}</span>` : p.status, esc(p.title || '—'), p.words, p.links.length, p.images.length])),
+  tech: (j) => { const all = (k) => [...new Set(j.pages.flatMap((p) => p[k]))]; return `<div class="grid2"><div class="card"><h3>Built with</h3><p>${all('tech').map(esc).join(', ') || '<span class="dim">Nothing that announces itself.</span>'}</p><h3 style="margin-top:14px">Structured data</h3><p>${all('jsonld').map(esc).join(', ') || '<span class="dim">None.</span>'}</p></div><div class="card"><h3>Email addresses</h3><p>${all('emails').map(esc).join('<br>') || '<span class="dim">None found.</span>'}</p><h3 style="margin-top:14px">Phone numbers</h3><p>${all('phones').map(esc).join('<br>') || '<span class="dim">None found.</span>'}</p></div></div>`; },
+  export: () => `<div class="exports">${[['md', 'Full report', 'Every score, deduction, finding and issue in one Markdown file.'], ['csv', 'Page list for Excel', 'One row per page: status, title, description, words, links, images, headers.'], ['json', 'All the data', 'Everything this scrape read, as JSON for scripts and other tools.'], ['css', 'Design tokens', 'The colours, fonts, sizes and radii as CSS variables.'], ['nginx', 'Security header settings', 'The headers the site sends and the ones it should, for nginx and Apache.']].map(([k, t, d]) => `<div class="card"><h3>${t}</h3><p>${d}</p><button class="btn primary" type="button" data-x="${k}">Download</button></div>`).join('')}</div>`,
+};
+
+// ---------- exports ----------
+function save(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+const fileBase = (j) => `${j.host.replace(/[^a-z0-9.-]/gi, '')}-deepscrape`;
+const EXPORTS = {
+  json: (j, A) => save(fileBase(j) + '.json', JSON.stringify({ site: j.start, scrapedAt: new Date(j.finished).toISOString(), scores: { overall: A.overall, grade: A.grade, areas: A.areas }, findings: A.find, issues: Object.fromEntries(Object.entries(A.issues).map(([k, l]) => [k, l.map((p) => p.url)])), design: j.design, pages: j.pages.map(({ inlineCss, ...p }) => p), skipped: j.skipped, failed: j.failed }, null, 2), 'application/json'),
+  csv: (j) => { const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`; const cols = ['url', 'status', 'title', 'description', 'words', 'h1', 'links', 'images', 'imagesWithoutAlt', 'answerMs', 'htmlKB', ...HEADERS.map(([, n]) => n)]; save(fileBase(j) + '-pages.csv', '\ufeff' + [cols.join(','), ...j.pages.map((p) => [p.url, p.status, p.title, p.description, p.words, p.h1, p.links.length, p.images.length, p.a11y.imagesWithoutAlt, p.ms, Math.round(p.bytes / 1024), ...HEADERS.map(([k]) => (p.headers[k] ? 'sent' : 'missing'))].map(q).join(','))].join('\r\n'), 'text/csv'); },
+  md: (j, A) => {
+    const L = [`# ${j.host}: DeepScrape Live report`, '', `${j.start} · ${j.pages.length} pages read on ${new Date(j.finished).toLocaleString()}`, '', `## Scores: ${A.overall} out of 100 overall (${A.grade})`, '', '| Area | Score | Grade |', '| --- | --- | --- |', ...Object.values(A.areas).map((a) => `| ${a.label} | ${a.score} | ${a.grade} |`), '', 'Each area starts at 100 and loses points per problem found. Security is a passive check of what any visitor can see, not a penetration test.', ''];
+    for (const a of Object.values(A.areas)) { L.push(`## ${a.label}: ${a.score} (${a.grade})`, '', a.limits, ''); if (!a.basis.length) L.push('Nothing cost points.', ''); for (const b of a.basis) L.push(`- **${b.what}** (-${b.points}): ${b.why}. ${b.fix}`); L.push(''); }
+    L.push('## Security headers, page by page', '', `| Page | ${HEADERS.map(([, n]) => n).join(' | ')} |`, `| --- |${HEADERS.map(() => ' --- |').join('')}`, ...j.pages.map((p) => `| ${p.url} | ${HEADERS.map(([k]) => (p.headers[k] ? 'sent' : 'missing')).join(' | ')} |`), '');
+    L.push('## Design', '', `- Text colours: ${j.design.text.map((c) => c.value).join(', ') || 'none found'}`, `- Background colours: ${j.design.background.map((c) => c.value).join(', ') || 'none found'}`, `- Fonts: ${j.design.fonts.map((c) => c.value).join(', ') || 'none found'}`, `- Type sizes: ${j.design.sizes.map((c) => c.value).join(', ') || 'none found'}`, `- Corner radii: ${j.design.radii.map((c) => c.value).join(', ') || 'none found'}`, '');
+    L.push('## Issues', ''); for (const [k, l] of Object.entries(A.issues)) if (l.length) L.push(`### ${k} (${l.length})`, '', ...l.slice(0, 50).map((p) => `- ${p.url}`), '');
+    L.push('## Pages', '', '| # | Page | Status | Title | Words |', '| --- | --- | --- | --- | --- |', ...j.pages.map((p) => `| ${p.id} | ${p.url} | ${p.status} | ${(p.title || '').replace(/\|/g, '/')} | ${p.words} |`), '');
+    save(fileBase(j) + '-report.md', L.join('\n'), 'text/markdown');
+  },
+  css: (j) => { const d = j.design; const L = [`/* Design tokens read from ${j.start} by DeepScrape Live. Most used first. */`, ':root {']; for (const [n, list] of [['color-text', d.text], ['color-background', d.background], ['color-border', d.border], ['font-size', d.sizes], ['radius', d.radii], ['shadow', d.shadows]]) list.forEach((x, i) => L.push(`  --${n}-${i + 1}: ${x.value}; /* used ${x.count} times */`)); d.fonts.forEach((f, i) => L.push(`  --font-${i + 1}: ${/[^a-z0-9-]/i.test(f.value) ? JSON.stringify(f.value) : f.value};`)); L.push('}'); if (Object.keys(d.vars).length) L.push('', "/* The site's own variables, as it declares them */", ':root {', ...Object.entries(d.vars).map(([k, v]) => `  ${k}: ${v};`), '}'); save(fileBase(j) + '-design-tokens.css', L.join('\n') + '\n', 'text/css'); },
+  nginx: (j) => { const h = j.pages[0].headers; const rec = { 'strict-transport-security': 'max-age=31536000; includeSubDomains', 'content-security-policy': "default-src 'self'", 'x-frame-options': 'SAMEORIGIN', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin', 'permissions-policy': 'camera=(), microphone=(), geolocation=()' }; const name = (k) => k.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join('-'); const sent = HEADERS.filter(([k]) => h[k]).map(([k]) => [name(k), h[k]]); const miss = Object.keys(rec).filter((k) => !h[k]).map((k) => [name(k), rec[k]]); const block = (f, c) => [`${c} Sent by ${j.host}:`, ...(sent.length ? sent.map(([n, v]) => f(n, v)) : [`${c} (none of the protective headers)`]), '', `${c} Not sent by ${j.host}. Recommended starting values, commented out: test before switching on.`, ...miss.map(([n, v]) => `${c} ${f(n, v)}`)].join('\n'); save(fileBase(j) + '-security-headers.txt', ['# nginx (inside a server block)', block((n, v) => `add_header ${n} "${v.replace(/"/g, '\\"')}" always;`, '#'), '', '# Apache (.htaccess, needs mod_headers)', block((n, v) => `Header always set ${n} "${v.replace(/"/g, '\\"')}"`, '#'), ''].join('\n'), 'text/plain'); },
+};
+
+// Let tests (and curious people) see the last result.
+window.deepscrapeLive = { get job() { return job; }, start };
+if (params.get('url')) { $('#url').value = params.get('url'); if (params.get('limit')) $('#limit').value = params.get('limit'); start(); }
+}
+</script>
+</body>
+</html>

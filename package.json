@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node server.js",
     "scrape": "node scrape.js",
-    "test": "node test/run-test.js && node test/login-test.js && node test/dashboard-test.js && node test/batch-test.js && node test/slow-start-test.js && node test/speed-test.js && node test/mcp-test.js",
+    "test": "npm run test:app && npm run test:live",
     "app": "electron electron/main.js",
     "icon": "node tools/make-icon.js",
     "build:win": "node tools/build-win.js",
@@ -17,7 +17,11 @@
     "dist:win": "npm run build:win && npm run build:installer",
     "test:desktop": "node test/desktop-test.js",
     "benchmark": "node tools/benchmark.js",
-    "mcp": "node mcp.js"
+    "mcp": "node mcp.js",
+    "test:app": "node test/run-test.js && node test/login-test.js && node test/dashboard-test.js && node test/batch-test.js && node test/slow-start-test.js && node test/speed-test.js && node test/mcp-test.js",
+    "test:live": "node test/live/live-test.js",
+    "live": "node test/live/relay-local.js",
+    "live:sites": "node test/live/sites.js"
   },
   "engines": {
     "node": ">=18"

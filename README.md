@@ -238,6 +238,20 @@ There are also focused reviews: **Security** (graded findings with fixes),
 sends to any visitor and never sends attacks, guesses passwords or probes for
 hidden files.
 
+## Try it live
+
+**DeepScrape Live** at <https://muneermiller.github.io/deepscrape/> runs in the browser with nothing to install. Paste a
+small website's address and it reads up to 50 pages, then scores the site for security, accessibility, speed, privacy
+and search, shows the design tokens and every issue page by page, and exports a Markdown report, a CSV page list, JSON,
+design tokens as CSS and security header settings.
+
+Small websites to try: example.com, info.cern.ch (the first website), quotes.toscrape.com and books.toscrape.com
+(made for scraping practice), scrapethissite.com, berkshirehathaway.com, and jgthms.com/web-design-in-4-minutes.
+
+The live version reads pages as the server sends them, without running their scripts, so sites built entirely in
+JavaScript show little; it has no sign-in, screenshots, document reading or AI. For those and for whole sites, use the
+desktop app. Pages are fetched through a small relay (`relay/`), because browsers may not read other websites directly.
+
 ## Use it from Claude, Claude Code and other tools
 
 DeepScrape is also a tool other programs can drive. **Connect** in the sidebar shows
@@ -452,7 +466,7 @@ node scrape.js --help
 
 ## Tests
 
-`npm test` runs seven end-to-end tests against a built-in local test site: the
+`npm test` runs every test: the desktop app's seven end-to-end suites and the live version's end-to-end test (`npm run test:live`: the relay's safety rules, then the page in a real browser against five fixture websites with known problems, checking every score, finding, design token, export, tab, the page limit, the stop button and the phone layout). GitHub runs them all on every push (`.github/workflows/test.yml`). The seven desktop suites (`npm run test:app`) run against a built-in local test site: the
 crawler (108 checks), the sign-in flow, the dashboard, several websites at once, a slow-starting site, speed against content, and the MCP bridge. On Linux without a
 screen, run it under `xvfb-run`. `npm run test:desktop` checks the desktop app window.
 

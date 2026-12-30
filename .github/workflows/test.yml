@@ -1,0 +1,40 @@
+# Runs every test on each push and pull request: the live web version (relay + page, against fixture websites)
+# and the desktop app's suites (crawler, sign-in flow, dashboard, batches, speed, MCP bridge, desktop window).
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  live:
+    name: Live web version
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:live
+
+  desktop:
+    name: Desktop app
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y xvfb
+      - name: Crawler, sign-in, dashboard, batches, speed and MCP suites
+        run: xvfb-run -a npm run test:app
+        env: { NO_PROXY: '127.0.0.1,localhost' }
+      - name: Desktop window
+        run: xvfb-run -a npm run test:desktop
+        env: { NO_PROXY: '127.0.0.1,localhost' }
