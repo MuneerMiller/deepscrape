@@ -1,4 +1,4 @@
 live: success
 linux: success
-windows: failure
-commit: 099950f82e84add3e6ec6d4c014aa5458a0836c2
+windows: success
+commit: a43ed0b5c3de0d1cc795d9a199840f13f00dfd3a
