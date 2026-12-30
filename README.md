@@ -295,6 +295,37 @@ API at `http://localhost:4780/api` (only reachable from this computer), for exam
 `GET /jobs`, `POST /jobs {"url": "..."}`, `GET /jobs/ID/export?topic=security&format=json`.
 The command line (`node scrape.js --help`) does the same without the dashboard.
 
+## API for your own apps and any AI
+
+DeepScrape has a public API, so your own apps, scripts, automation tools (n8n, Make, Zapier) and any AI (ChatGPT, Gemini, Claude, or models in your own code) can start scrapes and read the results.
+
+1. In the dashboard, open **Connect**, then **Your own apps**, and make a key. It's shown once; only a hash of it is stored.
+2. Send it with every call: `Authorization: Bearer ds_...`
+3. The full guide, with examples in curl, JavaScript and Python, is at `http://localhost:4780/v1/docs` while DeepScrape is open.
+
+```bash
+curl -X POST http://localhost:4780/v1/scrapes -H "Authorization: Bearer ds_your_key" \
+  -H "content-type: application/json" -d '{"url": "https://example.com", "maxPages": 25}'
+curl http://localhost:4780/v1/scrapes/SCRAPE_ID -H "Authorization: Bearer ds_your_key"
+```
+
+| Address | What it does |
+| --- | --- |
+| `POST /v1/scrapes` | Start a scrape: `url`, and optionally `scope` (site, section, page), `maxPages`, `speed`, `webhook` |
+| `GET /v1/scrapes`, `GET /v1/scrapes/{id}` | List scrapes; progress, then scores, stats and technologies |
+| `POST /v1/scrapes/{id}/stop`, `DELETE /v1/scrapes/{id}` | Stop or delete a scrape |
+| `GET /v1/scrapes/{id}/pages`, `/pages/{page}` | The pages, and one page as Markdown or its details, design, security or accessibility |
+| `GET /v1/scrapes/{id}/search?q=` | Find text across every page |
+| `GET /v1/scrapes/{id}/report?topic=&format=` | A report as Markdown, HTML, PDF, Word, Excel, JSON, CSV or a ZIP pack |
+| `POST /v1/mcp` | MCP over HTTP, for AI assistants that connect to remote MCP servers |
+| `GET /v1/openapi.json` | The OpenAPI description, to import into ChatGPT custom GPT actions, Gemini, n8n, Postman and code generators |
+
+**Webhooks.** Add `"webhook": "https://your.app/hook"` when starting a scrape, and DeepScrape POSTs the results there when it ends. The `X-DeepScrape-Signature` header is `sha256=` plus the HMAC-SHA256 of the body with your key's webhook secret, so you can check it came from DeepScrape.
+
+**From other devices and the internet.** The API answers only on this computer unless you turn on *Let other devices use the API* in the Connect window (from the next start). Even then, other devices reach only `/v1` addresses, and only with a key; the dashboard stays private. To reach it from the internet, for example from ChatGPT, put a tunnel such as Cloudflare Tunnel or ngrok in front of it.
+
+Each key can make 300 calls a minute. Removing a key stops it at once. Over HTTP, MCP has every tool except saving files to the computer running DeepScrape; use `/report` to download files instead.
+
 ## Speed and accuracy
 
 DeepScrape does not wait on fixed timers. It watches each page's own network requests

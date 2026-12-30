@@ -419,10 +419,28 @@ $('#connectbtn').onclick = async () => {
     <h4>Claude desktop app</h4><p>Open Settings, Developer, Edit Config (the file is <code>${esc(c.desktopConfigFile)}</code>), add this, then restart Claude. If the file already has an <code>mcpServers</code> part, add only the <code>deepscrape</code> entry inside it.</p>${block('c-desktop', c.desktopConfig)}
     <h4>Cursor, VS Code and other MCP programs</h4><p>Add a stdio server with this command${Object.keys(c.env).length ? ' and the environment value ELECTRON_RUN_AS_NODE=1' : ''}:</p>${block('c-any', `${c.command.includes(' ') ? '"' + c.command + '"' : c.command} "${c.args[0]}"`)}
     <h4>What they can do</h4><ul>${c.tools.map((t) => `<li><code>${esc(t.name)}</code> ${esc(t.description)}</li>`).join('')}</ul>
-    <h4>Scripts and other programs</h4><p>Everything in this dashboard is also available at <code>${esc(c.api)}</code> while DeepScrape is open (for example <code>/jobs</code>, <code>/jobs/ID/export?topic=security&amp;format=json</code>), and from the command line with <code>scrape.js</code>. Both are described in the guide on GitHub.</p>
+    <h4>Your own apps (API)</h4><p>Connect your own apps, scripts, automation tools (n8n, Make, Zapier) and any AI, such as ChatGPT, Gemini or your own code, with an API key. They can start scrapes, read pages and scores, and download reports. The guide shows every address, with examples: <a href="/v1/docs" target="_blank" rel="noopener">API guide</a>.</p>
+    <div id="c-keys"></div>
+    <div class="tools" style="margin:8px 0 0;gap:8px"><input type="text" id="c-keyname" placeholder="Name, for example My website" style="border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:6px 9px;min-width:16em"><button class="btn sm" id="c-newkey">Make a key</button></div>
+    <div id="c-newkeyout"></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px"><input type="checkbox" id="c-network" style="margin-top:4px"><span>Let other devices use the API. Other computers and phones on your network can then connect with a key. This takes effect when DeepScrape is next started. Only the API, with a key, is open to them; the dashboard stays on this computer.</span></label>
+    <h4>Scripts on this computer</h4><p>The dashboard's own addresses at <code>${esc(c.api)}</code> and the command line tool <code>scrape.js</code> also work, without a key, on this computer only. Both are described in the guide on GitHub.</p>
     <div class="askrow"><button class="btn primary" id="c-close">Done</button></div>`;
   document.body.appendChild(d);
   d.onclick = async (e) => { const b = e.target.closest('[data-copy]'); if (b) { try { await navigator.clipboard.writeText($('#' + b.dataset.copy).textContent); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; } setTimeout(() => { b.textContent = 'Copy'; }, 1500); } if (e.target.id === 'c-close') d.close(); };
+  // API keys: listed with their webhook secret; a new key is shown once.
+  const drawKeys = async () => {
+    const k = await api('/api/keys'); $('#c-network').checked = k.network;
+    $('#c-keys').innerHTML = k.keys.length ? `<div class="scroll" style="max-height:none"><table><thead><tr><th>Name</th><th>Key</th><th>Last used</th><th>Webhook secret</th><th></th></tr></thead><tbody>${k.keys.map((x) => `<tr><td>${esc(x.name)}</td><td><code>${esc(x.start)}</code></td><td>${x.lastUsedAt ? esc(new Date(x.lastUsedAt).toLocaleString()) : 'Not yet'}</td><td><code style="font-size:12px">${esc(x.webhookSecret)}</code></td><td><button class="btn sm" data-revoke="${esc(x.id)}">Remove</button></td></tr>`).join('')}</tbody></table></div>` : '<p style="color:var(--muted)">No keys yet.</p>';
+  };
+  drawKeys().catch(() => {});
+  $('#c-newkey').onclick = async () => {
+    const made = await api('/api/keys', { method: 'POST', body: JSON.stringify({ name: $('#c-keyname').value }) }); $('#c-keyname').value = '';
+    $('#c-newkeyout').innerHTML = `<p style="margin:10px 0 4px"><b>Your new key.</b> Copy it now: it won't be shown again.</p><div class="copybox"><pre id="c-newkeyval">${esc(made.key)}</pre><button class="btn sm" data-copy="c-newkeyval">Copy</button></div>`;
+    drawKeys();
+  };
+  $('#c-network').onchange = async (e) => { const r = await api('/api/keys/network', { method: 'POST', body: JSON.stringify({ on: e.target.checked }) }); if (r.restartNeeded) e.target.parentElement.querySelector('span').insertAdjacentHTML('beforeend', ' <b>Restart DeepScrape to apply this.</b>'); };
+  d.addEventListener('click', async (e) => { const id = e.target.dataset && e.target.dataset.revoke; if (id && confirm('Remove this key? Apps using it will stop working at once.')) { await api('/api/keys/' + id, { method: 'DELETE' }); drawKeys(); } });
   d.addEventListener('close', () => d.remove()); d.showModal();
 };
 $('#aibtn').onclick = () => { const v = $('#aiview'); v.hidden = !v.hidden; if (!v.hidden) { renderAiSettings(v); v.scrollIntoView({ block: 'start' }); } };

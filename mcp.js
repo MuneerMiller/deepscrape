@@ -17,7 +17,7 @@ const readline = require('readline');
 
 const VERSION = require('./package.json').version;
 const PORT = Number(process.env.DEEPSCRAPE_PORT || 4780);
-const BASE = `http://127.0.0.1:${PORT}`;
+let BASE = `http://127.0.0.1:${PORT}`;
 const TEXT_LIMIT = 60000;   // characters returned to the assistant in one answer; longer results are cut with a note
 const log = (...a) => process.stderr.write('[deepscrape] ' + a.join(' ') + '\n');
 
@@ -132,23 +132,29 @@ const TOOLS = [
 // ---- protocol -------------------------------------------------------------------------------------------------------
 const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const send = (msg) => process.stdout.write(JSON.stringify(msg) + '\n');
-async function handle(msg) {
-  const { id, method, params = {} } = msg; const reply = (result) => id !== undefined && send({ jsonrpc: '2.0', id, result }); const fail = (code, message) => id !== undefined && send({ jsonrpc: '2.0', id, error: { code, message } });
+const INSTRUCTIONS = 'DeepScrape scrapes whole websites on this computer and reports on them. Typical flow: scrape_website, then get_scrape for scores, then get_report for depth or get_page / search_scrape for content. Scores and security findings come from a passive look at what any visitor can see; say so when reporting them.';
+// One JSON-RPC message in, its answer out (null for notifications). Used by the stdio server below and by /v1/mcp.
+// Remote callers (over HTTP) don't get export_scrape: it writes files on the computer running DeepScrape.
+const toolsFor = (remote) => (remote ? TOOLS.filter((t) => t.name !== 'export_scrape') : TOOLS);
+async function respond(msg, { remote = false } = {}) {
+  const { id, method, params = {} } = msg || {}; const reply = (result) => (id !== undefined ? { jsonrpc: '2.0', id, result } : null); const fail = (code, message) => (id !== undefined ? { jsonrpc: '2.0', id, error: { code, message } } : null);
   try {
-    if (method === 'initialize') return reply({ protocolVersion: PROTOCOLS.includes(params.protocolVersion) ? params.protocolVersion : PROTOCOLS[0], capabilities: { tools: {} }, serverInfo: { name: 'deepscrape', title: 'DeepScrape', version: VERSION }, instructions: 'DeepScrape scrapes whole websites on this computer and reports on them. Typical flow: scrape_website, then get_scrape for scores, then get_report for depth or get_page / search_scrape for content. Scores and security findings come from a passive look at what any visitor can see; say so when reporting them.' });
+    if (!msg || msg.jsonrpc !== '2.0' || typeof method !== 'string') return { jsonrpc: '2.0', id: id ?? null, error: { code: -32600, message: 'Invalid request' } };
+    if (method === 'initialize') return reply({ protocolVersion: PROTOCOLS.includes(params.protocolVersion) ? params.protocolVersion : PROTOCOLS[0], capabilities: { tools: {} }, serverInfo: { name: 'deepscrape', title: 'DeepScrape', version: VERSION }, instructions: INSTRUCTIONS });
     if (method === 'ping') return reply({});
-    if (method === 'tools/list') return reply({ tools: TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })) });
+    if (method === 'tools/list') return reply({ tools: toolsFor(remote).map(({ name, description, inputSchema }) => ({ name, description, inputSchema })) });
     if (method === 'tools/call') {
-      const tool = TOOLS.find((t) => t.name === params.name); if (!tool) return fail(-32602, `Unknown tool: ${params.name}`);
-      try { await ensureApp(); const text = await tool.run(params.arguments || {}); return reply({ content: [{ type: 'text', text: String(text) }] }); }
+      const tool = toolsFor(remote).find((t) => t.name === params.name); if (!tool) return fail(-32602, `Unknown tool: ${params.name}`);
+      try { if (!remote) await ensureApp(); const text = await tool.run(params.arguments || {}); return reply({ content: [{ type: 'text', text: String(text) }] }); }
       catch (e) { return reply({ content: [{ type: 'text', text: e.message }], isError: true }); }
     }
     if (method === 'resources/list') return reply({ resources: [] });
     if (method === 'prompts/list') return reply({ prompts: [] });
-    if (id === undefined) return;   // a notification we do not need to act on
+    if (id === undefined) return null;   // a notification we do not need to act on
     return fail(-32601, `Method not found: ${method}`);
-  } catch (e) { fail(-32603, e.message); }
+  } catch (e) { return fail(-32603, e.message); }
 }
+async function handle(msg) { const out = await respond(msg); if (out) send(out); }
 if (require.main === module) {
   const rl = readline.createInterface({ input: process.stdin });
   let busy = 0, closed = false; const finish = () => { if (closed && !busy) process.exit(0); };
@@ -156,4 +162,6 @@ if (require.main === module) {
   rl.on('close', () => { closed = true; finish(); });   // answer what is already asked before leaving
   log(`DeepScrape MCP server ${VERSION} ready`);
 }
-module.exports = { TOOLS };
+// The port can be set by the server that loads this file (it may not be 4780).
+const setPort = (p) => { BASE = `http://127.0.0.1:${p}`; };
+module.exports = { TOOLS, TOPICS, respond, setPort };

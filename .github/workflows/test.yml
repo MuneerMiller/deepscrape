@@ -93,6 +93,7 @@ jobs:
           for ($i = 0; $i -lt 60; $i++) { Start-Sleep 2; try { $h = Invoke-RestMethod http://127.0.0.1:4780/api/health -TimeoutSec 3; if ($h.app -eq 'deepscrape') { $ok = $true; break } } catch {} }
           "Scraper answering after launch: $ok $(if ($ok) { 'version ' + $h.version })" | Tee-Object $log -Append
           if ($ok) { $j = Invoke-RestMethod http://127.0.0.1:4780/api/jobs -TimeoutSec 5; "Jobs list reachable: $($j -is [array] -or $j.Count -ge 0)" | Tee-Object $log -Append }
+          if ($ok) { $v = Invoke-RestMethod http://127.0.0.1:4780/v1 -TimeoutSec 5; "Public API answering: $($v.name -eq 'DeepScrape API')" | Tee-Object $log -Append; if ($v.name -ne 'DeepScrape API') { $ok = $false } }
           Get-Process DeepScrape -ErrorAction SilentlyContinue | Stop-Process -Force
           if (-not $ok) { exit 1 }
       - if: always()

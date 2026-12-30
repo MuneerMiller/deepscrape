@@ -31,6 +31,10 @@ const SETTINGS_FILE = path.join(DATA, 'settings.json');
 const settings = { sitesAtOnce: 2, ais: [], activeAi: null };   // ais: the owner's own AI connections, keys included, kept only in data/settings.json on this computer   // how many websites are scraped side by side
 try { Object.assign(settings, JSON.parse(fs.readFileSync(SETTINGS_FILE, 'utf8'))); } catch { /* defaults */ }
 const saveSettings = () => fsp.writeFile(SETTINGS_FILE, JSON.stringify(settings, null, 2));
+// The public API for other apps and AI assistants (/v1). It calls this server's own /api, so it needs the port.
+const mcpBridge = require('./mcp'); mcpBridge.setPort(PORT);
+const apiV1 = require('./lib/api-v1').createApiV1({ port: PORT, version: require('./package.json').version, settings, saveSettings, mcp: mcpBridge });
+const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
 const publicAi = (c) => ({ id: c.id, name: c.name, provider: c.provider, baseUrl: c.baseUrl, model: c.model, hasKey: !!c.apiKey, active: c.id === settings.activeAi });
 const pickAi = (id) => settings.ais.find((c) => c.id === id) || settings.ais.find((c) => c.id === settings.activeAi) || settings.ais[0] || null;
 const TEST_LOGIN = process.env.DEEPSCRAPE_TEST_LOGIN === '1';   // automated tests only: a script signs in to the local test site
@@ -111,7 +115,7 @@ function startJob(job, resume) {
   crawl.run()
     .then((summary) => { meta.stats = { ...crawl.snapshot(), ...summary.stats }; meta.finishedAt = Date.now(); meta.durationSeconds = summary.durationSeconds; })
     .catch((e) => { meta.status = 'failed'; meta.error = e.message.split('\n')[0]; addLog(job, 'Failed: ' + meta.error); })
-    .finally(async () => { job.crawl = null; meta.human = null; saveMeta(job); if (meta.status === 'done' || meta.status === 'partial') await noteChanges(job); broadcast(job, 'status', { status: meta.status, error: meta.error }); pump(); });
+    .finally(async () => { job.crawl = null; meta.human = null; saveMeta(job); apiV1.finished(meta.id); if (meta.status === 'done' || meta.status === 'partial') await noteChanges(job); broadcast(job, 'status', { status: meta.status, error: meta.error }); pump(); });
 }
 
 async function loadSite(job) {
@@ -186,7 +190,9 @@ const server = http.createServer(async (req, res) => {
   try {
     // Only this computer may talk to the dashboard (blocks other websites from poking it).
     const host = (req.headers.host || '').replace(/:\d+$/, '');
-    if (!['localhost', '127.0.0.1', '[::1]'].includes(host)) return send(res, 403, { error: 'local only' });
+    // The public API answers anyone who has a key, here or (when allowed) from other devices and tunnels. It needs no origin check: a key is required.
+    if (/^\/v1(\/|$)/.test(req.url)) return apiV1.handle(req, res, new URL(req.url, 'http://localhost'), { remote: !LOCAL_HOSTS.includes(host) });
+    if (!LOCAL_HOSTS.includes(host)) return send(res, 403, { error: 'local only' });
     if (req.method !== 'GET') {
       const origin = req.headers.origin;
       if (origin && !/^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(origin)) return send(res, 403, { error: 'cross-site request refused' });
@@ -224,6 +230,11 @@ const server = http.createServer(async (req, res) => {
         api: `http://localhost:${PORT}/api`, tools: require('./mcp').TOOLS.map((t) => ({ name: t.name, description: t.description.split('. ')[0] + '.' })),
       });
     }
+    // API keys for the public API: made, listed and removed only from this computer's dashboard.
+    if (p === '/api/keys' && req.method === 'GET') return send(res, 200, { keys: apiV1.keys.list(), network: !!settings.apiNetwork, docs: `http://localhost:${PORT}/v1/docs` });
+    if (p === '/api/keys' && req.method === 'POST') { const b = await readBody(req); return send(res, 200, await apiV1.keys.create(b.name)); }
+    if ((m = p.match(/^\/api\/keys\/([\w-]+)$/)) && req.method === 'DELETE') return send(res, (await apiV1.keys.revoke(m[1])) ? 200 : 404, { ok: true });
+    if (p === '/api/keys/network' && req.method === 'POST') { const b = await readBody(req); settings.apiNetwork = !!b.on; await saveSettings(); return send(res, 200, { network: settings.apiNetwork, restartNeeded: settings.apiNetwork !== LISTEN_NETWORK }); }
     if (p === '/api/health') return send(res, 200, { app: 'deepscrape', version: require('./package.json').version, running: [...jobs.values()].filter(isLive).length, data: DATA });
     if (p === '/api/export-options') return send(res, 200, exporter.options());
     if (p === '/api/lenses') return send(res, 200, { families: lensLib.families(), total: lensLib.totalLenses, formats: Object.entries(FORMATS).map(([id, f]) => ({ id, label: f.label })), detail: DETAIL });
@@ -507,7 +518,9 @@ server.on('error', (e) => {
   if (e.code === 'EADDRINUSE') { console.error(`Port ${PORT} is busy - DeepScrape may already be running. Open http://localhost:${PORT} or start with --port <other>.`); if (process.send) process.send({ busy: true, port: PORT }); process.exit(1); }
   throw e;
 });
-server.listen(PORT, '127.0.0.1', () => {
+// Other devices can reach the public API only when the owner has turned that on (Connect → Your own apps), from the next start.
+const LISTEN_NETWORK = !!settings.apiNetwork;
+server.listen(PORT, LISTEN_NETWORK ? '0.0.0.0' : '127.0.0.1', () => {
   const url = `http://localhost:${PORT}`;
   console.log(`DeepScrape dashboard: ${url}\nResults folder:       ${DATA}\nLeave this window open while scraping. Ctrl+C to quit.`);
   if (process.send) process.send({ ready: true, port: PORT, data: DATA });
