@@ -24,6 +24,8 @@ jobs:
       - name: Check the tag matches package.json
         run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
       - run: npm run dist:win
+      - name: Also name the installer without its version, so one link always gets the newest
+        run: cp dist/DeepScrape-Setup-*.exe dist/DeepScrape-Setup.exe
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -38,7 +40,7 @@ jobs:
           sed -i "s/\${VERSION}/${GITHUB_REF_NAME#v}/" notes.md
           # The release may already exist (created on the website, which also creates the tag); then only add the installer.
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" dist/DeepScrape-Setup-*.exe --clobber
+            gh release upload "$GITHUB_REF_NAME" dist/DeepScrape-Setup-*.exe dist/DeepScrape-Setup.exe --clobber
           else
-            gh release create "$GITHUB_REF_NAME" dist/DeepScrape-Setup-*.exe --title "DeepScrape ${GITHUB_REF_NAME#v}" --notes-file notes.md
+            gh release create "$GITHUB_REF_NAME" dist/DeepScrape-Setup-*.exe dist/DeepScrape-Setup.exe --title "DeepScrape ${GITHUB_REF_NAME#v}" --notes-file notes.md
           fi

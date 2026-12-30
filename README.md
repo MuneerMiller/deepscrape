@@ -464,6 +464,18 @@ node scrape.js --help
 - Scrapes made while signed in contain whatever your account can see. Treat the
   results folder with the same care as the account.
 
+## Real-world test run
+
+`.github/workflows/realworld.yml` runs every Monday (and on demand): DeepScrape reads 40 varied real websites
+(`tools/realworld/sites.json`: old HTML, JavaScript apps, infinite scroll, shops, government, Japanese and French text,
+bot protection, strict security headers, deliberately inaccessible demos), 15 pages each at the gentle pace, and flags
+hangs, crashes, empty results and failed accuracy checks. Each site is also measured with Lighthouse, axe-core and
+Mozilla Observatory, and the report shows how closely DeepScrape's scores agree with them. A 3,000-page stress test
+checks that big sites finish with bounded memory. Results land on the `test-results` branch.
+
+Run it yourself: `npm i --no-save lighthouse axe-core`, then `node tools/realworld/run.js` and
+`node tools/realworld/report.js realworld-results`.
+
 ## Tests
 
 `npm test` runs every test: the desktop app's seven end-to-end suites and the live version's end-to-end test (`npm run test:live`: the relay's safety rules, then the page in a real browser against five fixture websites with known problems, checking every score, finding, design token, export, tab, the page limit, the stop button and the phone layout). GitHub runs them all on every push (`.github/workflows/test.yml`). The seven desktop suites (`npm run test:app`) run against a built-in local test site: the

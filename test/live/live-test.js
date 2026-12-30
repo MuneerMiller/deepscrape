@@ -57,6 +57,7 @@ const check = (name, ok, extra = '') => { if (ok) passed++; else failed++; conso
   await page.goto(open);
   check('page: loads with eight example websites to try', (await page.locator('#examples button').count()) === 8);
   check('page: says it only showcases the app, which handles much larger sites', /only showcases what DeepScrape can do/.test(await page.textContent('.showcase')) && /much larger sites/.test(await page.textContent('.showcase')) && /showcase/.test(await page.textContent('footer')));
+  check('page: offers the desktop app download', (await page.getAttribute('#get-the-app a.dl', 'href')) === 'https://github.com/MuneerMiller/deepscrape/releases/latest/download/DeepScrape-Setup.exe' && /Windows protected your PC/.test(await page.textContent('#get-the-app')));
   await page.fill('#url', 'not a website'); await page.click('#go');
   check('page: explains a wrong address instead of scraping', await page.isVisible('#formerr') && /full website address/.test(await page.textContent('#formerr')));
 

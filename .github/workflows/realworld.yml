@@ -1,0 +1,78 @@
+# Real-world test run: DeepScrape against ~40 varied real websites, each also measured with Lighthouse, axe-core and
+# Mozilla Observatory to calibrate the scores, plus a 3,000-page stress test. Results go to the test-results branch
+# (realworld/) and the run summary.
+name: Real-world test run
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * 1'   # Mondays 03:17 in South Africa
+  push:
+    branches: [main]
+    paths: ['tools/realworld/**', 'tools/stress.js', '.github/workflows/realworld.yml', 'lib/**']
+
+permissions:
+  contents: write
+
+concurrency: { group: realworld, cancel-in-progress: true }
+
+jobs:
+  sites:
+    name: Real sites (part ${{ matrix.shard }} of 4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: { shard: [1, 2, 3, 4] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm i --no-save lighthouse@12 axe-core@4
+      - name: Scrape and measure
+        run: node tools/realworld/run.js --shard ${{ matrix.shard }}/4 --pages 15 --out results 2>&1 | tee results-log-${{ matrix.shard }}.txt
+        env: { CHROME_PATH: /usr/bin/google-chrome }
+      - if: always()
+        run: mkdir -p results && cp results-log-*.txt results/ || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: shard-${{ matrix.shard }}, path: results }
+
+  stress:
+    name: 3,000-page stress test
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: mkdir -p stress && node tools/stress.js --pages 3000 --out stress/stress-result.json 2>&1 | tee stress/stress-log.txt
+        env: { NO_PROXY: '127.0.0.1,localhost' }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: stress, path: stress }
+
+  report:
+    name: Report
+    needs: [sites, stress]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts }
+      - name: Join the results
+        run: |
+          mkdir -p out && cp artifacts/shard-*/*.json out/ 2>/dev/null || true
+          node tools/realworld/report.js out out/report.md > /dev/null
+          cp artifacts/shard-*/results-log-*.txt out/ 2>/dev/null || true
+          cp -r artifacts/stress out/stress 2>/dev/null || true
+          cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f out/stress/stress-result.json ]; then printf '\n## 3,000-page stress test\n\n```json\n' >> "$GITHUB_STEP_SUMMARY"; node -e "const r=require('./out/stress/stress-result.json');delete r.memoryTrail;console.log(JSON.stringify(r,null,2))" >> "$GITHUB_STEP_SUMMARY"; printf '```\n' >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Publish to the test-results branch
+        run: .github/scripts/publish-results.sh out "realworld/${{ github.run_number }}" "Real-world run ${{ github.run_number }} (${{ github.sha }})"
+        env: { GITHUB_TOKEN: '${{ github.token }}' }

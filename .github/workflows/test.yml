@@ -1,5 +1,6 @@
-# Runs every test on each push and pull request: the live web version (relay + page, against fixture websites)
-# and the desktop app's suites (crawler, sign-in flow, dashboard, batches, speed, MCP bridge, desktop window).
+# Runs every test on each push and pull request: the live web version (relay + page, against fixture websites), the
+# desktop app's suites on Linux and on Windows, and on Windows the installer itself: built, installed silently and
+# launched. Logs go to the test-results branch (ci/) as well as the run page.
 name: Tests
 
 on:
@@ -7,6 +8,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   live:
@@ -19,10 +23,13 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:live
+      - run: set -o pipefail; mkdir -p logs; npm run test:live 2>&1 | tee logs/live.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: logs-live, path: logs }
 
   desktop:
-    name: Desktop app
+    name: Desktop app (Linux)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -33,8 +40,76 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: sudo apt-get install -y xvfb
       - name: Crawler, sign-in, dashboard, batches, speed and MCP suites
-        run: xvfb-run -a npm run test:app
+        run: set -o pipefail; mkdir -p logs; xvfb-run -a npm run test:app 2>&1 | tee logs/linux-app.txt
         env: { NO_PROXY: '127.0.0.1,localhost' }
       - name: Desktop window
-        run: xvfb-run -a npm run test:desktop
+        if: always()
+        run: set -o pipefail; mkdir -p logs; xvfb-run -a npm run test:desktop 2>&1 | tee logs/linux-desktop.txt
         env: { NO_PROXY: '127.0.0.1,localhost' }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: logs-linux, path: logs }
+
+  windows:
+    name: Desktop app and installer (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install chromium
+      - name: Crawler, sign-in, dashboard, batches, speed and MCP suites
+        run: set -o pipefail; mkdir -p logs; npm run test:app 2>&1 | tee logs/windows-app.txt
+        env: { NO_PROXY: '127.0.0.1,localhost' }
+      - name: Desktop window
+        if: always()
+        run: set -o pipefail; mkdir -p logs; npm run test:desktop 2>&1 | tee logs/windows-desktop.txt
+        env: { NO_PROXY: '127.0.0.1,localhost' }
+      - name: Build the installer
+        if: always()
+        run: |
+          set -o pipefail; mkdir -p logs
+          command -v makensis || choco install nsis -y --no-progress
+          export PATH="$PATH:/c/Program Files (x86)/NSIS"
+          npm run dist:win 2>&1 | tail -40 | tee logs/windows-build.txt
+      - name: Install it silently, launch it and check the scraper answers
+        if: always()
+        shell: pwsh
+        run: |
+          $log = "logs/windows-install.txt"; New-Item -ItemType Directory -Force logs | Out-Null
+          $setup = Get-ChildItem dist/DeepScrape-Setup-*.exe | Select-Object -First 1
+          if (-not $setup) { "No installer was built" | Tee-Object $log; exit 1 }
+          "Installer: $($setup.Name) $([math]::Round($setup.Length/1MB)) MB" | Tee-Object $log
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          $exe = "$env:LOCALAPPDATA\Programs\DeepScrape\DeepScrape.exe"
+          "Installed: $(Test-Path $exe)" | Tee-Object $log -Append
+          "Start menu shortcut: $(Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\DeepScrape.lnk")" | Tee-Object $log -Append
+          $env:DEEPSCRAPE_DATA = "$env:RUNNER_TEMP\ds-data"
+          $p = Start-Process $exe -PassThru
+          $ok = $false
+          for ($i = 0; $i -lt 60; $i++) { Start-Sleep 2; try { $h = Invoke-RestMethod http://127.0.0.1:4780/api/health -TimeoutSec 3; if ($h.app -eq 'deepscrape') { $ok = $true; break } } catch {} }
+          "Scraper answering after launch: $ok $(if ($ok) { 'version ' + $h.version })" | Tee-Object $log -Append
+          if ($ok) { $j = Invoke-RestMethod http://127.0.0.1:4780/api/jobs -TimeoutSec 5; "Jobs list reachable: $($j -is [array] -or $j.Count -ge 0)" | Tee-Object $log -Append }
+          Get-Process DeepScrape -ErrorAction SilentlyContinue | Stop-Process -Force
+          if (-not $ok) { exit 1 }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: logs-windows, path: logs }
+
+  publish:
+    name: Publish logs
+    needs: [live, desktop, windows]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts }
+      - run: |
+          mkdir -p out && cp artifacts/*/*.txt out/ 2>/dev/null || true
+          printf 'live: %s\nlinux: %s\nwindows: %s\ncommit: %s\n' "${{ needs.live.result }}" "${{ needs.desktop.result }}" "${{ needs.windows.result }}" "${{ github.sha }}" > out/RESULT.txt
+          .github/scripts/publish-results.sh out "ci/${{ github.run_number }}" "CI run ${{ github.run_number }}: live ${{ needs.live.result }}, linux ${{ needs.desktop.result }}, windows ${{ needs.windows.result }}"
+        env: { GITHUB_TOKEN: '${{ github.token }}' }
