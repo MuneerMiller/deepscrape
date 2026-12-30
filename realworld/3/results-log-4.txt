@@ -1,0 +1,31 @@
+16:23:20 [1/10] https://jgthms.com/web-design-in-4-minutes/ (one long designed page)
+16:23:48    DeepScrape: 15 pages in 28s, overall 63
+16:24:01    Lighthouse a11y 89 perf 100 | axe 93 | Observatory D- 25
+16:24:01 [2/10] https://quotes.toscrape.com/js/ (content written by JavaScript)
+16:24:20    DeepScrape: 15 pages in 20s, overall 79
+16:24:32    Lighthouse a11y 83 perf 91 | axe 76 | Observatory F 20
+16:24:32 [3/10] https://webscraper.io/test-sites/e-commerce/allinone (shop sandbox, tabs and menus)
+16:26:43    DeepScrape: 15 pages in 131s, overall 78
+16:26:55    Lighthouse a11y 96 perf 79 | axe 84 | Observatory A+ 120
+16:26:55 [4/10] https://securityheaders.com/ (security-minded site)
+16:27:11    DeepScrape: 7 pages in 16s, overall 80
+16:27:24    Lighthouse a11y 86 perf 87 | axe - | Observatory A+ 115
+16:27:24 [5/10] https://go.dev/ (language site)
+16:28:32    DeepScrape: 15 pages in 68s, overall 76
+16:28:46    Lighthouse a11y 88 perf 89 | axe - | Observatory A+ 105
+16:28:46 [6/10] https://svelte.dev/ (Svelte site)
+16:29:32    DeepScrape: 15 pages in 46s, overall 83, FLAGS: 9 of 14 pages without text
+16:29:45    Lighthouse a11y 100 perf 96 | axe 98 | Observatory C 50
+16:29:45 [7/10] https://linear.app/ (animated single-page app)
+16:37:00    DeepScrape: 15 pages in 435s, overall 79, FLAGS: hang
+16:37:20    Lighthouse a11y 93 perf 52 | axe 98 | Observatory B+ 80
+16:37:20 [8/10] https://ja.wikipedia.org/wiki/ (Japanese text)
+16:38:42    DeepScrape: 15 pages in 81s, overall 76
+16:38:57    Lighthouse a11y 88 perf 89 | axe 80 | Observatory C 55
+16:38:57 [9/10] https://www.nike.com/ (bot-protected shop)
+16:46:13    DeepScrape: 15 pages in 435s, overall 57, FLAGS: hang
+16:46:47    Lighthouse a11y 79 perf 25 | axe 25 | Observatory C- 45
+16:46:47 [10/10] https://httpstat.us/ (status-code test service)
+16:46:54    DeepScrape: 1 pages in 8s, overall 96, FLAGS: no pages read
+16:47:01    Lighthouse a11y null perf null | axe - | Observatory -
+16:47:01 Done: 10 sites, 4 flagged.
