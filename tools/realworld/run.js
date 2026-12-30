@@ -39,7 +39,7 @@ async function deepscrape(site) {
   try { pages = fs.readFileSync(path.join(out, 'pages.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)); } catch { /* none */ }
   const s = site_ || summary || {};
   const words = pages.reduce((a, p) => a + (p.wordCount || 0), 0);
-  const okPages = pages.filter((p) => !p.error && p.status && p.status < 400);
+  const okPages = pages.filter((p) => !p.error && p.kind !== 'file' && p.status && p.status < 400);   // files opened directly (images, PDFs) have no words to count
   const r = {
     seconds: Math.round((Date.now() - t0) / 1000), hung, crashed: !!error && !hung, error: error ? String(error.message || error).split('\n')[0] : null,
     pages: pages.length, okPages: okPages.length, words, emptyPages: okPages.filter((p) => !p.wordCount).length,

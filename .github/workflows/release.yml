@@ -38,6 +38,8 @@ jobs:
           Scrapes are saved in `Documents\DeepScrape\data` and are kept when you update or uninstall.
           NOTES
           sed -i "s/\${VERSION}/${GITHUB_REF_NAME#v}/" notes.md
+          # What changed in this version, when release-notes/<tag>.md exists, goes above the install steps.
+          if [ -f "release-notes/$GITHUB_REF_NAME.md" ]; then { cat "release-notes/$GITHUB_REF_NAME.md"; echo; cat notes.md; } > notes-full.md && mv notes-full.md notes.md; fi
           # The release may already exist (created on the website, which also creates the tag); then only add the installer.
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" dist/DeepScrape-Setup-*.exe dist/DeepScrape-Setup.exe --clobber
