@@ -3,51 +3,51 @@
 > node test/run-test.js && node test/login-test.js && node test/dashboard-test.js && node test/batch-test.js && node test/slow-start-test.js && node test/speed-test.js && node test/mcp-test.js
 
 Sitemap: 3 URLs listed, 1 added to the queue.
-  read  XML, 1 words: http://127.0.0.1:46401/feed.xml
-  read  Text, 8 words: http://127.0.0.1:46401/humans.txt
+  read  XML, 1 words: http://127.0.0.1:37517/feed.xml
+  read  Text, 8 words: http://127.0.0.1:37517/humans.txt
 Also found: /feed.xml, /humans.txt
-Scraping http://127.0.0.1:46401/
-Output: /tmp/deepscrape-test-N48bp0
-[   1] 200  http://127.0.0.1:46401/feed-only  (7 queued)
-[   2] 200  http://127.0.0.1:46401/orphan  (6 queued)
+Scraping http://127.0.0.1:37517/
+Output: /tmp/deepscrape-test-CX42dJ
+[   1] 200  http://127.0.0.1:37517/feed-only  (7 queued)
+[   2] 200  http://127.0.0.1:37517/orphan  (6 queued)
   searching the site for 2 of your words
-[   3] 200  http://127.0.0.1:46401/  (15 queued)
-[   4] 200  http://127.0.0.1:46401/table  (14 queued)
-[   5] 200  http://127.0.0.1:46401/lazy  (14 queued)
-[   6] 200  http://127.0.0.1:46401/spa  (20 queued)
-[   7] 200  http://127.0.0.1:46401/form  (19 queued)
-  needs sign-in  http://127.0.0.1:46401/members
-  redirect  http://127.0.0.1:46401/old -> http://127.0.0.1:46401/table
-  read  PDF, 11 words: http://127.0.0.1:46401/docs/fees.pdf
-  file  http://127.0.0.1:46401/docs/fees.pdf
-  read  Word, 5 words: http://127.0.0.1:46401/docs/policy.docx
-  file  http://127.0.0.1:46401/docs/policy.docx
-  read  Excel, 8 words: http://127.0.0.1:46401/docs/stock.xlsx
-  file  http://127.0.0.1:46401/docs/stock.xlsx
-[   8] 200  http://127.0.0.1:46401/shadow  (14 queued)
-  needs sign-in  http://127.0.0.1:46401/members/reports
-  file  http://127.0.0.1:46401/docs/guide.pdf
-[   9] 200  http://127.0.0.1:46401/frame  (12 queued)
-[  10] 404  http://127.0.0.1:46401/missing  (11 queued)
-[  11] 200  http://127.0.0.1:46401/find?q=uniform  (10 queued)
-[  12] 200  http://127.0.0.1:46401/find?q=fees  (9 queued)
-[  13] 200  http://127.0.0.1:46401/deep  (8 queued)
-[  14] 200  http://127.0.0.1:46401/product/11  (7 queued)
-[  15] 200  http://127.0.0.1:46401/tabs  (6 queued)
-[  16] 200  http://127.0.0.1:46401/product/12  (5 queued)
-[  17] 200  http://127.0.0.1:46401/product/21  (4 queued)
-[  18] 200  http://127.0.0.1:46401/product/22  (3 queued)
-[  19] 200  http://127.0.0.1:46401/product/31  (2 queued)
-[  20] 200  http://127.0.0.1:46401/product/32  (1 queued)
-[  21] 200  http://127.0.0.1:46401/hidden-from-api  (0 queued)
-[  22] 200  http://127.0.0.1:46401/from-shadow  (0 queued)
-[  23] 200  http://127.0.0.1:46401/inner  (0 queued)
+[   3] 200  http://127.0.0.1:37517/  (15 queued)
+[   4] 200  http://127.0.0.1:37517/table  (14 queued)
+[   5] 200  http://127.0.0.1:37517/lazy  (14 queued)
+[   6] 200  http://127.0.0.1:37517/spa  (20 queued)
+[   7] 200  http://127.0.0.1:37517/form  (19 queued)
+  needs sign-in  http://127.0.0.1:37517/members
+  redirect  http://127.0.0.1:37517/old -> http://127.0.0.1:37517/table
+  read  PDF, 11 words: http://127.0.0.1:37517/docs/fees.pdf
+  file  http://127.0.0.1:37517/docs/fees.pdf
+  read  Word, 5 words: http://127.0.0.1:37517/docs/policy.docx
+  file  http://127.0.0.1:37517/docs/policy.docx
+  read  Excel, 8 words: http://127.0.0.1:37517/docs/stock.xlsx
+  file  http://127.0.0.1:37517/docs/stock.xlsx
+[   8] 200  http://127.0.0.1:37517/shadow  (14 queued)
+  needs sign-in  http://127.0.0.1:37517/members/reports
+  file  http://127.0.0.1:37517/docs/guide.pdf
+[   9] 200  http://127.0.0.1:37517/frame  (12 queued)
+[  10] 404  http://127.0.0.1:37517/missing  (11 queued)
+[  11] 200  http://127.0.0.1:37517/find?q=uniform  (10 queued)
+[  12] 200  http://127.0.0.1:37517/find?q=fees  (9 queued)
+[  13] 200  http://127.0.0.1:37517/deep  (8 queued)
+[  14] 200  http://127.0.0.1:37517/product/11  (7 queued)
+[  15] 200  http://127.0.0.1:37517/tabs  (6 queued)
+[  16] 200  http://127.0.0.1:37517/product/12  (5 queued)
+[  17] 200  http://127.0.0.1:37517/product/21  (4 queued)
+[  18] 200  http://127.0.0.1:37517/product/22  (3 queued)
+[  19] 200  http://127.0.0.1:37517/product/31  (2 queued)
+[  20] 200  http://127.0.0.1:37517/product/32  (1 queued)
+[  21] 200  http://127.0.0.1:37517/hidden-from-api  (0 queued)
+[  22] 200  http://127.0.0.1:37517/from-shadow  (0 queued)
+[  23] 200  http://127.0.0.1:37517/inner  (0 queued)
 Checking accuracy: re-reading 3 pages slowly and comparing.
 Accuracy check: 2 of 3 sampled pages match their slow re-read (average coverage 96.2%). See the overview for the pages that differ.
 Done in 10s: 23 pages, 8 assets, 6 files, 9 API responses.
 2 pages need a sign-in or human check and were not scraped (listed in site.json).
 1 URLs skipped because robots.txt disallows them.
-Open: /tmp/deepscrape-test-N48bp0
+Open: /tmp/deepscrape-test-CX42dJ
 
 PASS  exit code 0
 PASS  crawl complete
@@ -158,49 +158,49 @@ PASS  nothing ticked is refused plainly
 PASS  report.md + perspectives.json written
 PASS  pages.csv / links.csv / all-content.md
 
-108 passed, 0 failed.  Output kept at /tmp/deepscrape-test-N48bp0
+108 passed, 0 failed.  Output kept at /tmp/deepscrape-test-CX42dJ
 Sitemap: 3 URLs listed, 1 added to the queue.
-  read  XML, 1 words: http://127.0.0.1:35375/feed.xml
-  read  Text, 8 words: http://127.0.0.1:35375/humans.txt
+  read  XML, 1 words: http://127.0.0.1:45615/feed.xml
+  read  Text, 8 words: http://127.0.0.1:45615/humans.txt
 Also found: /feed.xml, /humans.txt
-Scraping http://127.0.0.1:35375/
-Output: /tmp/deepscrape-login-tCaHPM
-[   1] 200  http://127.0.0.1:35375/feed-only  (7 queued)
-[   2] 200  http://127.0.0.1:35375/orphan  (14 queued)
-[   3] 200  http://127.0.0.1:35375/  (13 queued)
-[   4] 200  http://127.0.0.1:35375/table  (12 queued)
-[   5] 200  http://127.0.0.1:35375/form  (11 queued)
-[   6] 200  http://127.0.0.1:35375/spa  (17 queued)
-[   7] 200  http://127.0.0.1:35375/lazy  (17 queued)
+Scraping http://127.0.0.1:45615/
+Output: /tmp/deepscrape-login-GL32AP
+[   1] 200  http://127.0.0.1:45615/orphan  (7 queued)
+[   2] 200  http://127.0.0.1:45615/feed-only  (14 queued)
+[   3] 200  http://127.0.0.1:45615/  (13 queued)
+[   4] 200  http://127.0.0.1:45615/table  (12 queued)
+[   5] 200  http://127.0.0.1:45615/form  (11 queued)
+[   6] 200  http://127.0.0.1:45615/spa  (17 queued)
+[   7] 200  http://127.0.0.1:45615/lazy  (17 queued)
 127.0.0.1 needs a sign-in. A browser window is open - sign in there, or close it to skip this site.
-[   8] 200  http://127.0.0.1:35375/shadow  (17 queued)
-[   9] 200  http://127.0.0.1:35375/frame  (18 queued)
+[   8] 200  http://127.0.0.1:45615/shadow  (17 queued)
+[   9] 200  http://127.0.0.1:45615/frame  (18 queued)
 Signed in to 127.0.0.1. Carrying on with your session.
-  read  PDF, 11 words: http://127.0.0.1:35375/docs/fees.pdf
-  file  http://127.0.0.1:35375/docs/fees.pdf
-  read  Word, 5 words: http://127.0.0.1:35375/docs/policy.docx
-  file  http://127.0.0.1:35375/docs/policy.docx
-  redirect  http://127.0.0.1:35375/old -> http://127.0.0.1:35375/table
-  read  Excel, 8 words: http://127.0.0.1:35375/docs/stock.xlsx
-  file  http://127.0.0.1:35375/docs/stock.xlsx
-[  10] 200  http://127.0.0.1:35375/members  (12 queued)
-  file  http://127.0.0.1:35375/docs/guide.pdf
-[  11] 200  http://127.0.0.1:35375/members/reports  (10 queued)
-[  12] 404  http://127.0.0.1:35375/missing  (9 queued)
-[  13] 200  http://127.0.0.1:35375/product/11  (8 queued)
-[  14] 200  http://127.0.0.1:35375/product/12  (7 queued)
-[  15] 200  http://127.0.0.1:35375/product/21  (6 queued)
-[  16] 200  http://127.0.0.1:35375/product/22  (5 queued)
-[  17] 200  http://127.0.0.1:35375/product/31  (4 queued)
-[  18] 200  http://127.0.0.1:35375/product/32  (3 queued)
-[  19] 200  http://127.0.0.1:35375/tabs  (2 queued)
-[  20] 200  http://127.0.0.1:35375/hidden-from-api  (1 queued)
-[  21] 200  http://127.0.0.1:35375/deep  (0 queued)
-[  22] 200  http://127.0.0.1:35375/from-shadow  (0 queued)
-[  23] 200  http://127.0.0.1:35375/inner  (0 queued)
+  redirect  http://127.0.0.1:45615/old -> http://127.0.0.1:45615/table
+  read  PDF, 11 words: http://127.0.0.1:45615/docs/fees.pdf
+  file  http://127.0.0.1:45615/docs/fees.pdf
+  read  Word, 5 words: http://127.0.0.1:45615/docs/policy.docx
+  file  http://127.0.0.1:45615/docs/policy.docx
+  read  Excel, 8 words: http://127.0.0.1:45615/docs/stock.xlsx
+  file  http://127.0.0.1:45615/docs/stock.xlsx
+[  10] 200  http://127.0.0.1:45615/members  (12 queued)
+  file  http://127.0.0.1:45615/docs/guide.pdf
+[  11] 200  http://127.0.0.1:45615/members/reports  (10 queued)
+[  12] 404  http://127.0.0.1:45615/missing  (9 queued)
+[  13] 200  http://127.0.0.1:45615/product/11  (8 queued)
+[  14] 200  http://127.0.0.1:45615/product/12  (7 queued)
+[  15] 200  http://127.0.0.1:45615/product/21  (6 queued)
+[  16] 200  http://127.0.0.1:45615/product/22  (5 queued)
+[  17] 200  http://127.0.0.1:45615/product/31  (4 queued)
+[  18] 200  http://127.0.0.1:45615/product/32  (3 queued)
+[  19] 200  http://127.0.0.1:45615/tabs  (2 queued)
+[  20] 200  http://127.0.0.1:45615/hidden-from-api  (1 queued)
+[  21] 200  http://127.0.0.1:45615/deep  (0 queued)
+[  22] 200  http://127.0.0.1:45615/from-shadow  (0 queued)
+[  23] 200  http://127.0.0.1:45615/inner  (0 queued)
 Checking accuracy: re-reading 3 pages slowly and comparing.
 Accuracy check: 2 of 3 sampled pages match their slow re-read (average coverage 96.2%). See the overview for the pages that differ.
-Done in 15s: 23 pages, 8 assets, 6 files, 9 API responses.
+Done in 20s: 23 pages, 8 assets, 6 files, 9 API responses.
 1 URLs skipped because robots.txt disallows them.
 PASS  sign-in window opened once and finished by itself
 PASS  members page scraped after sign-in
@@ -214,8 +214,8 @@ PASS  closed window: both member pages listed as waiting, site marked as skipped
 PASS  the rest of the site was still scraped
 
 All sign-in checks passed
-DeepScrape dashboard: http://localhost:4912
-Results folder:       /tmp/deepscrape-dash-A8dYgw
+DeepScrape dashboard: http://localhost:4913
+Results folder:       /tmp/deepscrape-dash-Qzy0Ye
 Leave this window open while scraping. Ctrl+C to quit.
 PASS  job finished
 PASS  sign-in banner was shown
