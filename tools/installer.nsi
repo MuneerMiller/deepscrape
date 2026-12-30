@@ -9,14 +9,18 @@ RequestExecutionLevel user
 !ifndef VERSION
   !define VERSION "0.0.0"
 !endif
+; Path separator: "\" for Windows makensis, "/" elsewhere (set by build-installer.js).
+!ifndef S
+  !define S "\"
+!endif
 !ifndef ROOT
   !define ROOT ".."
 !endif
 !ifndef SRC
-  !define SRC "${ROOT}/dist/DeepScrape-win32-x64"
+  !define SRC "${ROOT}${S}dist${S}DeepScrape-win32-x64"
 !endif
 !ifndef OUT
-  !define OUT "${ROOT}/dist/DeepScrape-Setup-${VERSION}.exe"
+  !define OUT "${ROOT}${S}dist${S}DeepScrape-Setup-${VERSION}.exe"
 !endif
 !ifndef SIZE_KB
   !define SIZE_KB 560000
@@ -41,15 +45,15 @@ VIAddVersionKey "LegalCopyright" "Copyright (c) ${PUBLISHER}"
 
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
-!define MUI_ICON "${ROOT}/build/icon.ico"
-!define MUI_UNICON "${ROOT}/build/icon.ico"
+!define MUI_ICON "${ROOT}${S}build${S}icon.ico"
+!define MUI_UNICON "${ROOT}${S}build${S}icon.ico"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TEXT "DeepScrape scrapes a whole website on your own computer and lets you review and export what it finds.$\r$\n$\r$\nSetup installs it for your Windows account only. Your scrapes are saved in Documents\DeepScrape\data."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${APP}.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "Open DeepScrape"
 
 !insertmacro MUI_PAGE_WELCOME
-!insertmacro MUI_PAGE_LICENSE "${ROOT}/LICENSE.md"
+!insertmacro MUI_PAGE_LICENSE "${ROOT}${S}LICENSE.md"
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
@@ -93,7 +97,7 @@ Section "Install"
   !insertmacro WaitUntilClosed
   !insertmacro RemoveAppFiles
   SetOutPath "$INSTDIR"
-  File /r "${SRC}/*.*"
+  File /r "${SRC}${S}*.*"
   WriteUninstaller "$INSTDIR\Uninstall ${APP}.exe"
 
   CreateShortcut "$SMPROGRAMS\${APP}.lnk" "$INSTDIR\${APP}.exe"
