@@ -3,3 +3,4 @@ Installed: True
 Start menu shortcut: True
 Scraper answering after launch: True version 2.3.0
 Jobs list reachable: True
+Public API answering: True

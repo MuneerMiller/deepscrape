@@ -8,7 +8,7 @@
 
 npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
-added 132 packages in 5s
+added 132 packages in 2s
 Packaging app for platform win32 x64 using electron v45.5.0
 Built D:\a\deepscrape\deepscrape\dist\DeepScrape-win32-x64
 
