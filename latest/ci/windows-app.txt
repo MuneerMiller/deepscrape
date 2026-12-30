@@ -21,51 +21,51 @@ PASS  the text of the whole page was still read
 
 All long-page checks passed
 Sitemap: 3 URLs listed, 1 added to the queue.
-  read  XML, 1 words: http://127.0.0.1:54790/feed.xml
-  read  Text, 8 words: http://127.0.0.1:54790/humans.txt
+  read  XML, 1 words: http://127.0.0.1:51020/feed.xml
+  read  Text, 8 words: http://127.0.0.1:51020/humans.txt
 Also found: /feed.xml, /humans.txt
-Scraping http://127.0.0.1:54790/
-Output: C:\Users\RUNNER~1\AppData\Local\Temp\deepscrape-test-LlCeTe
-[   1] 200  http://127.0.0.1:54790/orphan  (7 queued)
-[   2] 200  http://127.0.0.1:54790/feed-only  (6 queued)
+Scraping http://127.0.0.1:51020/
+Output: C:\Users\RUNNER~1\AppData\Local\Temp\deepscrape-test-pQoay1
+[   1] 200  http://127.0.0.1:51020/feed-only  (7 queued)
+[   2] 200  http://127.0.0.1:51020/orphan  (6 queued)
   searching the site for 2 of your words
-[   3] 200  http://127.0.0.1:54790/  (15 queued)
-[   4] 200  http://127.0.0.1:54790/table  (14 queued)
-[   5] 200  http://127.0.0.1:54790/lazy  (14 queued)
-[   6] 200  http://127.0.0.1:54790/spa  (20 queued)
-[   7] 200  http://127.0.0.1:54790/form  (19 queued)
-  needs sign-in  http://127.0.0.1:54790/members
-  redirect  http://127.0.0.1:54790/old -> http://127.0.0.1:54790/table
-  read  PDF, 11 words: http://127.0.0.1:54790/docs/fees.pdf
-  file  http://127.0.0.1:54790/docs/fees.pdf
-  read  Word, 5 words: http://127.0.0.1:54790/docs/policy.docx
-  file  http://127.0.0.1:54790/docs/policy.docx
-  read  Excel, 8 words: http://127.0.0.1:54790/docs/stock.xlsx
-  file  http://127.0.0.1:54790/docs/stock.xlsx
-[   8] 200  http://127.0.0.1:54790/shadow  (14 queued)
-  needs sign-in  http://127.0.0.1:54790/members/reports
-  file  http://127.0.0.1:54790/docs/guide.pdf
-[   9] 200  http://127.0.0.1:54790/frame  (12 queued)
-[  10] 404  http://127.0.0.1:54790/missing  (11 queued)
-[  11] 200  http://127.0.0.1:54790/find?q=uniform  (10 queued)
-[  12] 200  http://127.0.0.1:54790/find?q=fees  (9 queued)
-[  13] 200  http://127.0.0.1:54790/deep  (8 queued)
-[  14] 200  http://127.0.0.1:54790/tabs  (7 queued)
-[  15] 200  http://127.0.0.1:54790/product/11  (6 queued)
-[  16] 200  http://127.0.0.1:54790/product/12  (5 queued)
-[  17] 200  http://127.0.0.1:54790/product/22  (4 queued)
-[  18] 200  http://127.0.0.1:54790/product/21  (3 queued)
-[  19] 200  http://127.0.0.1:54790/product/31  (2 queued)
-[  20] 200  http://127.0.0.1:54790/product/32  (1 queued)
-[  21] 200  http://127.0.0.1:54790/hidden-from-api  (0 queued)
-[  22] 200  http://127.0.0.1:54790/from-shadow  (0 queued)
-[  23] 200  http://127.0.0.1:54790/inner  (0 queued)
+[   3] 200  http://127.0.0.1:51020/  (15 queued)
+[   4] 200  http://127.0.0.1:51020/table  (14 queued)
+[   5] 200  http://127.0.0.1:51020/lazy  (14 queued)
+[   6] 200  http://127.0.0.1:51020/spa  (20 queued)
+[   7] 200  http://127.0.0.1:51020/form  (19 queued)
+[   8] 200  http://127.0.0.1:51020/shadow  (19 queued)
+  needs sign-in  http://127.0.0.1:51020/members
+  read  PDF, 11 words: http://127.0.0.1:51020/docs/fees.pdf
+  file  http://127.0.0.1:51020/docs/fees.pdf
+  redirect  http://127.0.0.1:51020/old -> http://127.0.0.1:51020/table
+  read  Word, 5 words: http://127.0.0.1:51020/docs/policy.docx
+  file  http://127.0.0.1:51020/docs/policy.docx
+  read  Excel, 8 words: http://127.0.0.1:51020/docs/stock.xlsx
+  file  http://127.0.0.1:51020/docs/stock.xlsx
+[   9] 200  http://127.0.0.1:51020/frame  (14 queued)
+  file  http://127.0.0.1:51020/docs/guide.pdf
+  needs sign-in  http://127.0.0.1:51020/members/reports
+[  10] 404  http://127.0.0.1:51020/missing  (11 queued)
+[  11] 200  http://127.0.0.1:51020/find?q=uniform  (10 queued)
+[  12] 200  http://127.0.0.1:51020/find?q=fees  (9 queued)
+[  13] 200  http://127.0.0.1:51020/deep  (8 queued)
+[  14] 200  http://127.0.0.1:51020/tabs  (7 queued)
+[  15] 200  http://127.0.0.1:51020/product/11  (6 queued)
+[  16] 200  http://127.0.0.1:51020/product/12  (5 queued)
+[  17] 200  http://127.0.0.1:51020/product/21  (4 queued)
+[  18] 200  http://127.0.0.1:51020/product/22  (3 queued)
+[  19] 200  http://127.0.0.1:51020/product/31  (2 queued)
+[  20] 200  http://127.0.0.1:51020/product/32  (1 queued)
+[  21] 200  http://127.0.0.1:51020/hidden-from-api  (0 queued)
+[  22] 200  http://127.0.0.1:51020/from-shadow  (0 queued)
+[  23] 200  http://127.0.0.1:51020/inner  (0 queued)
 Checking accuracy: re-reading 3 pages slowly and comparing.
 Accuracy check: 2 of 3 sampled pages match their slow re-read (average coverage 96.2%). See the overview for the pages that differ.
-Done in 13s: 23 pages, 8 assets, 6 files, 9 API responses.
+Done in 14s: 23 pages, 8 assets, 6 files, 9 API responses.
 2 pages need a sign-in or human check and were not scraped (listed in site.json).
 1 URLs skipped because robots.txt disallows them.
-Open: C:\Users\RUNNER~1\AppData\Local\Temp\deepscrape-test-LlCeTe
+Open: C:\Users\RUNNER~1\AppData\Local\Temp\deepscrape-test-pQoay1
 
 PASS  exit code 0
 PASS  crawl complete
@@ -176,46 +176,46 @@ PASS  nothing ticked is refused plainly
 PASS  report.md + perspectives.json written
 PASS  pages.csv / links.csv / all-content.md
 
-108 passed, 0 failed.  Output kept at C:\Users\RUNNER~1\AppData\Local\Temp\deepscrape-test-LlCeTe
+108 passed, 0 failed.  Output kept at C:\Users\RUNNER~1\AppData\Local\Temp\deepscrape-test-pQoay1
 Sitemap: 3 URLs listed, 1 added to the queue.
-  read  XML, 1 words: http://127.0.0.1:54826/feed.xml
-  read  Text, 8 words: http://127.0.0.1:54826/humans.txt
+  read  XML, 1 words: http://127.0.0.1:51054/feed.xml
+  read  Text, 8 words: http://127.0.0.1:51054/humans.txt
 Also found: /feed.xml, /humans.txt
-Scraping http://127.0.0.1:54826/
-Output: C:\Users\RUNNER~1\AppData\Local\Temp\deepscrape-login-rNHm5F
-[   1] 200  http://127.0.0.1:54826/orphan  (7 queued)
-[   2] 200  http://127.0.0.1:54826/feed-only  (14 queued)
-[   3] 200  http://127.0.0.1:54826/  (13 queued)
-[   4] 200  http://127.0.0.1:54826/table  (12 queued)
-[   5] 200  http://127.0.0.1:54826/form  (11 queued)
-[   6] 200  http://127.0.0.1:54826/spa  (17 queued)
-[   7] 200  http://127.0.0.1:54826/lazy  (17 queued)
+Scraping http://127.0.0.1:51054/
+Output: C:\Users\RUNNER~1\AppData\Local\Temp\deepscrape-login-gC1GLM
+[   1] 200  http://127.0.0.1:51054/feed-only  (7 queued)
+[   2] 200  http://127.0.0.1:51054/orphan  (6 queued)
+[   3] 200  http://127.0.0.1:51054/  (13 queued)
+[   4] 200  http://127.0.0.1:51054/table  (12 queued)
+[   5] 200  http://127.0.0.1:51054/spa  (18 queued)
+[   6] 200  http://127.0.0.1:51054/lazy  (18 queued)
+[   7] 200  http://127.0.0.1:51054/form  (17 queued)
 127.0.0.1 needs a sign-in. A browser window is open - sign in there, or close it to skip this site.
-[   8] 200  http://127.0.0.1:54826/shadow  (17 queued)
-[   9] 200  http://127.0.0.1:54826/frame  (18 queued)
+[   8] 200  http://127.0.0.1:51054/shadow  (17 queued)
+[   9] 200  http://127.0.0.1:51054/frame  (18 queued)
 Signed in to 127.0.0.1. Carrying on with your session.
-  redirect  http://127.0.0.1:54826/old -> http://127.0.0.1:54826/table
-  read  PDF, 11 words: http://127.0.0.1:54826/docs/fees.pdf
-  file  http://127.0.0.1:54826/docs/fees.pdf
-  read  Word, 5 words: http://127.0.0.1:54826/docs/policy.docx
-  file  http://127.0.0.1:54826/docs/policy.docx
-  read  Excel, 8 words: http://127.0.0.1:54826/docs/stock.xlsx
-  file  http://127.0.0.1:54826/docs/stock.xlsx
-[  10] 200  http://127.0.0.1:54826/members  (12 queued)
-  file  http://127.0.0.1:54826/docs/guide.pdf
-[  11] 200  http://127.0.0.1:54826/members/reports  (10 queued)
-[  12] 404  http://127.0.0.1:54826/missing  (9 queued)
-[  13] 200  http://127.0.0.1:54826/product/11  (8 queued)
-[  14] 200  http://127.0.0.1:54826/product/12  (7 queued)
-[  15] 200  http://127.0.0.1:54826/product/21  (6 queued)
-[  16] 200  http://127.0.0.1:54826/product/22  (5 queued)
-[  17] 200  http://127.0.0.1:54826/product/31  (4 queued)
-[  18] 200  http://127.0.0.1:54826/product/32  (3 queued)
-[  19] 200  http://127.0.0.1:54826/tabs  (2 queued)
-[  20] 200  http://127.0.0.1:54826/hidden-from-api  (1 queued)
-[  21] 200  http://127.0.0.1:54826/deep  (0 queued)
-[  22] 200  http://127.0.0.1:54826/from-shadow  (0 queued)
-[  23] 200  http://127.0.0.1:54826/inner  (0 queued)
+  read  PDF, 11 words: http://127.0.0.1:51054/docs/fees.pdf
+  file  http://127.0.0.1:51054/docs/fees.pdf
+  redirect  http://127.0.0.1:51054/old -> http://127.0.0.1:51054/table
+  read  Word, 5 words: http://127.0.0.1:51054/docs/policy.docx
+  file  http://127.0.0.1:51054/docs/policy.docx
+  read  Excel, 8 words: http://127.0.0.1:51054/docs/stock.xlsx
+  file  http://127.0.0.1:51054/docs/stock.xlsx
+[  10] 200  http://127.0.0.1:51054/members  (12 queued)
+  file  http://127.0.0.1:51054/docs/guide.pdf
+[  11] 200  http://127.0.0.1:51054/members/reports  (10 queued)
+[  12] 404  http://127.0.0.1:51054/missing  (9 queued)
+[  13] 200  http://127.0.0.1:51054/product/11  (8 queued)
+[  14] 200  http://127.0.0.1:51054/product/12  (7 queued)
+[  15] 200  http://127.0.0.1:51054/product/21  (6 queued)
+[  16] 200  http://127.0.0.1:51054/product/22  (5 queued)
+[  17] 200  http://127.0.0.1:51054/tabs  (4 queued)
+[  18] 200  http://127.0.0.1:51054/product/31  (3 queued)
+[  19] 200  http://127.0.0.1:51054/product/32  (2 queued)
+[  20] 200  http://127.0.0.1:51054/deep  (1 queued)
+[  21] 200  http://127.0.0.1:51054/hidden-from-api  (0 queued)
+[  22] 200  http://127.0.0.1:51054/from-shadow  (0 queued)
+[  23] 200  http://127.0.0.1:51054/inner  (0 queued)
 Checking accuracy: re-reading 3 pages slowly and comparing.
 Accuracy check: 2 of 3 sampled pages match their slow re-read (average coverage 96.2%). See the overview for the pages that differ.
 Done in 14s: 23 pages, 8 assets, 6 files, 9 API responses.
@@ -232,8 +232,8 @@ PASS  closed window: both member pages listed as waiting, site marked as skipped
 PASS  the rest of the site was still scraped
 
 All sign-in checks passed
-DeepScrape dashboard: http://localhost:4953
-Results folder:       C:\Users\RUNNER~1\AppData\Local\Temp\deepscrape-dash-WFrHLL
+DeepScrape dashboard: http://localhost:4934
+Results folder:       C:\Users\RUNNER~1\AppData\Local\Temp\deepscrape-dash-wb0FFv
 Leave this window open while scraping. Ctrl+C to quit.
 PASS  job finished
 PASS  sign-in banner was shown
@@ -292,7 +292,7 @@ PASS  command-line report
 
 All batch checks passed
 PASS  progress updates work while the site is still answering its first request (9 updates before the first page)
-PASS  a connection that never finishes does not hold the page (9.5s)
+PASS  a connection that never finishes does not hold the page (10.4s)
 PASS  every page scraped
 PASS  data loaded after the page opens is read
 PASS  images that load on scroll are saved
@@ -302,7 +302,7 @@ PASS  pages open together grow while the site keeps up
 PASS  accuracy self-check: sampled pages match a slow re-read
 PASS  each page records where its time went
 
-19 pages in 23.7s (48 a minute)
+19 pages in 15.7s (72 a minute)
 
 All speed checks passed
 PASS  handshake

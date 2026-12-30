@@ -1,0 +1,362 @@
+
+> deepscrape@2.3.0 test:app
+> node test/a11y-test.js && node test/tall-page-test.js && node test/run-test.js && node test/login-test.js && node test/dashboard-test.js && node test/batch-test.js && node test/slow-start-test.js && node test/speed-test.js && node test/mcp-test.js && node test/api-test.js
+
+PASS  only the visible image with no alt is counted
+PASS  only the visible empty link is counted
+PASS  only the visible empty button is counted
+PASS  only the visible unlabelled field is counted (placeholder and wrapping label accepted)
+PASS  pale text counted once; hidden text and see-through backgrounds skipped
+PASS  nothing is scored when no pages could be read
+PASS  files alone are not scored as pages
+
+All accessibility checks passed
+PASS  the very long page is scraped in under a minute
+PASS  screenshot step takes under 15 seconds
+PASS  phone view takes under 15 seconds
+PASS  desktop screenshot saved
+PASS  phone screenshot saved
+PASS  the report says the screenshot shows only the top of the page
+PASS  the text of the whole page was still read
+
+All long-page checks passed
+Sitemap: 3 URLs listed, 1 added to the queue.
+  read  XML, 1 words: http://127.0.0.1:51020/feed.xml
+  read  Text, 8 words: http://127.0.0.1:51020/humans.txt
+Also found: /feed.xml, /humans.txt
+Scraping http://127.0.0.1:51020/
+Output: C:\Users\RUNNER~1\AppData\Local\Temp\deepscrape-test-pQoay1
+[   1] 200  http://127.0.0.1:51020/feed-only  (7 queued)
+[   2] 200  http://127.0.0.1:51020/orphan  (6 queued)
+  searching the site for 2 of your words
+[   3] 200  http://127.0.0.1:51020/  (15 queued)
+[   4] 200  http://127.0.0.1:51020/table  (14 queued)
+[   5] 200  http://127.0.0.1:51020/lazy  (14 queued)
+[   6] 200  http://127.0.0.1:51020/spa  (20 queued)
+[   7] 200  http://127.0.0.1:51020/form  (19 queued)
+[   8] 200  http://127.0.0.1:51020/shadow  (19 queued)
+  needs sign-in  http://127.0.0.1:51020/members
+  read  PDF, 11 words: http://127.0.0.1:51020/docs/fees.pdf
+  file  http://127.0.0.1:51020/docs/fees.pdf
+  redirect  http://127.0.0.1:51020/old -> http://127.0.0.1:51020/table
+  read  Word, 5 words: http://127.0.0.1:51020/docs/policy.docx
+  file  http://127.0.0.1:51020/docs/policy.docx
+  read  Excel, 8 words: http://127.0.0.1:51020/docs/stock.xlsx
+  file  http://127.0.0.1:51020/docs/stock.xlsx
+[   9] 200  http://127.0.0.1:51020/frame  (14 queued)
+  file  http://127.0.0.1:51020/docs/guide.pdf
+  needs sign-in  http://127.0.0.1:51020/members/reports
+[  10] 404  http://127.0.0.1:51020/missing  (11 queued)
+[  11] 200  http://127.0.0.1:51020/find?q=uniform  (10 queued)
+[  12] 200  http://127.0.0.1:51020/find?q=fees  (9 queued)
+[  13] 200  http://127.0.0.1:51020/deep  (8 queued)
+[  14] 200  http://127.0.0.1:51020/tabs  (7 queued)
+[  15] 200  http://127.0.0.1:51020/product/11  (6 queued)
+[  16] 200  http://127.0.0.1:51020/product/12  (5 queued)
+[  17] 200  http://127.0.0.1:51020/product/21  (4 queued)
+[  18] 200  http://127.0.0.1:51020/product/22  (3 queued)
+[  19] 200  http://127.0.0.1:51020/product/31  (2 queued)
+[  20] 200  http://127.0.0.1:51020/product/32  (1 queued)
+[  21] 200  http://127.0.0.1:51020/hidden-from-api  (0 queued)
+[  22] 200  http://127.0.0.1:51020/from-shadow  (0 queued)
+[  23] 200  http://127.0.0.1:51020/inner  (0 queued)
+Checking accuracy: re-reading 3 pages slowly and comparing.
+Accuracy check: 2 of 3 sampled pages match their slow re-read (average coverage 96.2%). See the overview for the pages that differ.
+Done in 14s: 23 pages, 8 assets, 6 files, 9 API responses.
+2 pages need a sign-in or human check and were not scraped (listed in site.json).
+1 URLs skipped because robots.txt disallows them.
+Open: C:\Users\RUNNER~1\AppData\Local\Temp\deepscrape-test-pQoay1
+
+PASS  exit code 0
+PASS  crawl complete
+PASS  page scraped: /
+PASS  page scraped: /spa
+PASS  page scraped: /lazy
+PASS  page scraped: /table
+PASS  page scraped: /form
+PASS  page scraped: /shadow
+PASS  page scraped: /frame
+PASS  page scraped: /orphan
+PASS  page scraped: /deep
+PASS  page scraped: /from-shadow
+PASS  page scraped: /inner
+PASS  page scraped: /missing
+PASS  page scraped: /product/11
+PASS  page scraped: /product/32
+PASS  no duplicate pages (tracking params, trailing slash, redirect)
+PASS  redirect recorded, target not scraped twice
+PASS  unique page ids
+PASS  robots.txt obeyed
+PASS  logout link not followed
+PASS  sitemap (gzipped) read
+PASS  404 recorded
+PASS  sign-in wall noticed, login page not scraped as content
+PASS  site searched for the given words
+PASS  broken link reported
+PASS  issues: duplicate + thin content found
+PASS  images.jsonl / api.jsonl / links.jsonl
+PASS  title + description
+PASS  open graph
+PASS  JSON-LD
+PASS  microdata
+PASS  embedded JSON script
+PASS  HTML comments
+PASS  data attributes
+PASS  collapsed <details> text
+PASS  response headers
+PASS  emails / phones / socials
+PASS  external links listed
+PASS  markdown
+PASS  images incl. srcset variants saved
+PASS  css + favicon saved
+PASS  background image found
+PASS  PDF downloaded
+PASS  home raw.html
+PASS  home rendered.html
+PASS  home content.md
+PASS  home text.txt
+PASS  home screenshot.png
+PASS  home network.json
+PASS  home page.mhtml
+PASS  JS-rendered content
+PASS  "load more" clicked to the end
+PASS  API responses captured
+PASS  app state + localStorage
+PASS  console log
+PASS  lazy content after scrolling
+PASS  table as records
+PASS  markdown table
+PASS  form fields
+PASS  password values never stored
+PASS  shadow DOM text
+PASS  iframe content
+PASS  PDF text read
+PASS  Word text read
+PASS  Excel cells read
+PASS  PDF without text flagged
+PASS  tabs clicked: on-demand panels captured
+PASS  accordion opened
+PASS  "next" followed to the last page
+PASS  risky buttons never clicked
+PASS  text inside an image read
+PASS  tooltip and style-drawn text captured
+PASS  page found only in background data
+PASS  page found only in the feed; humans.txt saved
+PASS  security: missing protections reported
+PASS  security: password over plain HTTP is high severity
+PASS  security: code comment flagged, hidden developer note
+PASS  design: colours, fonts and sizes extracted
+PASS  accessibility: unlabelled fields and missing descriptions counted
+PASS  speed: page weight and paint timing
+PASS  privacy: cookie flags recorded
+PASS  legal + content: footer contact, top words
+PASS  phone-width screenshot + accessibility tree
+PASS  1,860 lenses in 23 families, every one with an entry
+PASS  lens facts: contrast, forms, JavaScript off, sign-up
+PASS  every inside-only lens says what is needed
+PASS  all-lenses.md written with stats
+PASS  report scoped to chosen families
+PASS  Word report opens and has the lenses
+PASS  Excel report opens with its sheets
+PASS  PDF, HTML and CSV reports
+PASS  AI: Anthropic, OpenAI-style and Gemini-style services all answer
+PASS  AI: a refused key is reported plainly
+PASS  AI verdicts written for lenses with facts, inside-only left alone
+PASS  AI verdicts appear in reports
+PASS  ask AI: site facts and page text are sent, answer saved
+PASS  compare: new, gone and changed pages; resolved finding
+PASS  export preview: every data set counted, file groups sized
+PASS  Excel export: one sheet per data set, real values
+PASS  JSON, Markdown, web page, Word, PDF exports
+PASS  CSV export of several sets is zipped; one set is a plain file
+PASS  ZIP folder carries text and the ticked files only
+PASS  export narrowed to one section of the site
+PASS  export narrowed to pages with problems, and by address text
+PASS  nothing ticked is refused plainly
+PASS  report.md + perspectives.json written
+PASS  pages.csv / links.csv / all-content.md
+
+108 passed, 0 failed.  Output kept at C:\Users\RUNNER~1\AppData\Local\Temp\deepscrape-test-pQoay1
+Sitemap: 3 URLs listed, 1 added to the queue.
+  read  XML, 1 words: http://127.0.0.1:51054/feed.xml
+  read  Text, 8 words: http://127.0.0.1:51054/humans.txt
+Also found: /feed.xml, /humans.txt
+Scraping http://127.0.0.1:51054/
+Output: C:\Users\RUNNER~1\AppData\Local\Temp\deepscrape-login-gC1GLM
+[   1] 200  http://127.0.0.1:51054/feed-only  (7 queued)
+[   2] 200  http://127.0.0.1:51054/orphan  (6 queued)
+[   3] 200  http://127.0.0.1:51054/  (13 queued)
+[   4] 200  http://127.0.0.1:51054/table  (12 queued)
+[   5] 200  http://127.0.0.1:51054/spa  (18 queued)
+[   6] 200  http://127.0.0.1:51054/lazy  (18 queued)
+[   7] 200  http://127.0.0.1:51054/form  (17 queued)
+127.0.0.1 needs a sign-in. A browser window is open - sign in there, or close it to skip this site.
+[   8] 200  http://127.0.0.1:51054/shadow  (17 queued)
+[   9] 200  http://127.0.0.1:51054/frame  (18 queued)
+Signed in to 127.0.0.1. Carrying on with your session.
+  read  PDF, 11 words: http://127.0.0.1:51054/docs/fees.pdf
+  file  http://127.0.0.1:51054/docs/fees.pdf
+  redirect  http://127.0.0.1:51054/old -> http://127.0.0.1:51054/table
+  read  Word, 5 words: http://127.0.0.1:51054/docs/policy.docx
+  file  http://127.0.0.1:51054/docs/policy.docx
+  read  Excel, 8 words: http://127.0.0.1:51054/docs/stock.xlsx
+  file  http://127.0.0.1:51054/docs/stock.xlsx
+[  10] 200  http://127.0.0.1:51054/members  (12 queued)
+  file  http://127.0.0.1:51054/docs/guide.pdf
+[  11] 200  http://127.0.0.1:51054/members/reports  (10 queued)
+[  12] 404  http://127.0.0.1:51054/missing  (9 queued)
+[  13] 200  http://127.0.0.1:51054/product/11  (8 queued)
+[  14] 200  http://127.0.0.1:51054/product/12  (7 queued)
+[  15] 200  http://127.0.0.1:51054/product/21  (6 queued)
+[  16] 200  http://127.0.0.1:51054/product/22  (5 queued)
+[  17] 200  http://127.0.0.1:51054/tabs  (4 queued)
+[  18] 200  http://127.0.0.1:51054/product/31  (3 queued)
+[  19] 200  http://127.0.0.1:51054/product/32  (2 queued)
+[  20] 200  http://127.0.0.1:51054/deep  (1 queued)
+[  21] 200  http://127.0.0.1:51054/hidden-from-api  (0 queued)
+[  22] 200  http://127.0.0.1:51054/from-shadow  (0 queued)
+[  23] 200  http://127.0.0.1:51054/inner  (0 queued)
+Checking accuracy: re-reading 3 pages slowly and comparing.
+Accuracy check: 2 of 3 sampled pages match their slow re-read (average coverage 96.2%). See the overview for the pages that differ.
+Done in 14s: 23 pages, 8 assets, 6 files, 9 API responses.
+1 URLs skipped because robots.txt disallows them.
+PASS  sign-in window opened once and finished by itself
+PASS  members page scraped after sign-in
+PASS  deeper members-only page scraped
+PASS  nothing left behind the sign-in
+PASS  session cookie value hidden in results
+PASS  session remembered for next time
+PASS  saved session reused without a window
+PASS  window closed: opened exactly once, never re-opened
+PASS  closed window: both member pages listed as waiting, site marked as skipped
+PASS  the rest of the site was still scraped
+
+All sign-in checks passed
+DeepScrape dashboard: http://localhost:4934
+Results folder:       C:\Users\RUNNER~1\AppData\Local\Temp\deepscrape-dash-wb0FFv
+Leave this window open while scraping. Ctrl+C to quit.
+PASS  job finished
+PASS  sign-in banner was shown
+PASS  members-only pages scraped after sign-in
+PASS  search finds member-only text
+PASS  images / hidden data / links lists
+PASS  files list
+PASS  search reaches inside documents
+PASS  documents list with text
+PASS  lens review per family and by search
+PASS  report download: docx
+PASS  report download: xlsx
+PASS  report download: pdf
+PASS  report download: html
+PASS  report download: md
+PASS  report download: csv
+PASS  report download: json
+PASS  AI connection saved; key never sent back to the page
+PASS  AI connection test
+PASS  AI verdicts through the dashboard
+PASS  ask AI through the dashboard
+PASS  repeating scrape saved with a next run time
+PASS  no earlier scrape to compare with yet
+PASS  export choices and preview through the dashboard
+PASS  custom export download: xlsx
+PASS  custom export download: zip
+PASS  custom export download: md
+PASS  single page download
+PASS  summary with issues + contacts
+PASS  zip download
+PASS  saved sign-in listed
+PASS  cannot read outside the scrape folder
+PASS  other websites cannot start scrapes
+PASS  export by topic: eleven topics, and the first one downloads
+PASS  design pack carries tokens, a starter stylesheet, a style sheet and a report
+PASS  security pack carries the score and the header set-up files
+PASS  security report has a summary, a score with deductions and page-by-page tables
+PASS  the scrape carries five scores and an overall grade
+PASS  Connect dialog shows the Claude Code command and the desktop config
+PASS  no browser errors in the dashboard
+
+All dashboard checks passed
+PASS  list imported and counted
+PASS  three websites in one batch, duplicate dropped
+PASS  all three finished
+PASS  never more than two side by side
+PASS  side-by-side figures for each website
+PASS  every site fully scraped
+PASS  summary for Excel
+PASS  combined zip has a folder per website
+PASS  open one website from the batch, with a way back
+PASS  no browser errors
+PASS  command line: two websites, a folder each
+PASS  focused scrape: only chosen families, unneeded collectors skipped
+PASS  command-line report
+
+All batch checks passed
+PASS  progress updates work while the site is still answering its first request (9 updates before the first page)
+PASS  a connection that never finishes does not hold the page (10.4s)
+PASS  every page scraped
+PASS  data loaded after the page opens is read
+PASS  images that load on scroll are saved
+PASS  text behind tabs and "show more" is read
+PASS  a page that never goes quiet does not hold things up
+PASS  pages open together grow while the site keeps up
+PASS  accuracy self-check: sampled pages match a slow re-read
+PASS  each page records where its time went
+
+19 pages in 15.7s (72 a minute)
+
+All speed checks passed
+PASS  handshake
+PASS  eight tools, each with a description and an input schema
+PASS  scrape_website starts the scraper itself, scrapes and reports scores
+PASS  list_scrapes
+PASS  get_report gives the in-depth security report
+PASS  get_report: everything in one report
+PASS  list_pages with a filter
+PASS  get_page by address, with text revealed by clicking
+PASS  get_page design part
+PASS  search_scrape
+PASS  export_scrape saves the design pack to disk
+PASS  a wrong page id is reported as an error, not a crash
+PASS  unknown method answers with an error
+PASS  nothing but protocol messages on stdout
+PASS  the app gives ready-to-paste connection lines
+
+MCP bridge: all checks passed
+PASS  GET /v1 answers without a key
+PASS  OpenAPI description is valid JSON with the scrape operations
+PASS  every operation has a unique id (needed by ChatGPT actions)
+PASS  API guide page is served
+PASS  no key: 401 with a helpful message
+PASS  wrong key: 401
+PASS  browser apps can call it (CORS preflight)
+PASS  a key is made and shown once
+PASS  the key list shows the start of the key, never the whole key
+PASS  only a hash of the key is stored
+PASS  another device cannot use the dashboard, even with a key
+PASS  another device without a key is refused
+PASS  another device with a key can use the API
+PASS  bad request: no url
+PASS  bad request: unknown scope
+PASS  POST /v1/scrapes starts a scrape (202 with its address)
+PASS  the scrape finishes and reports pages and scores
+PASS  it is listed
+PASS  pages are listed, with paging
+PASS  one page comes back as Markdown text
+PASS  its details come back too
+PASS  search finds text from the pages
+PASS  a security report comes back as Markdown
+PASS  a report comes back as a PDF file
+PASS  unknown scrape: 404
+PASS  unknown topic: 400
+PASS  the webhook was called when the scrape ended
+PASS  the webhook is signed with the key's webhook secret
+PASS  MCP initialize over HTTP
+PASS  MCP tools listed, without saving files on this computer
+PASS  MCP tool call returns the scrape
+PASS  MCP over HTTP refuses to save files on this computer
+PASS  MCP notifications get 202
+PASS  MCP needs a key too
+PASS  a scrape can be deleted
+PASS  a removed key stops working at once
+
+All API checks passed
