@@ -1,31 +1,19 @@
-17:02:25 [1/10] https://jgthms.com/web-design-in-4-minutes/ (one long designed page)
-17:02:57    DeepScrape: 15 pages in 31s, overall 64
-17:03:10    Lighthouse a11y 89 perf 99 | axe 93 | Observatory D- 25
-17:03:10 [2/10] https://quotes.toscrape.com/js/ (content written by JavaScript)
-17:03:31    DeepScrape: 15 pages in 21s, overall 79
-17:03:43    Lighthouse a11y 83 perf 98 | axe 76 | Observatory F 20
-17:03:43 [3/10] https://webscraper.io/test-sites/e-commerce/allinone (shop sandbox, tabs and menus)
-17:05:59    DeepScrape: 15 pages in 136s, overall 78
-17:06:13    Lighthouse a11y 96 perf 59 | axe 84 | Observatory A+ 120
-17:06:13 [4/10] https://securityheaders.com/ (security-minded site)
-17:06:31    DeepScrape: 7 pages in 18s, overall 80
-17:06:44    Lighthouse a11y 86 perf 95 | axe - | Observatory A+ 115
-17:06:44 [5/10] https://go.dev/ (language site)
-17:08:03    DeepScrape: 15 pages in 79s, overall 76
-17:08:18    Lighthouse a11y 88 perf 84 | axe - | Observatory A+ 105
-17:08:18 [6/10] https://svelte.dev/ (Svelte site)
-17:09:27    DeepScrape: 25 pages in 68s, overall 82
-17:09:41    Lighthouse a11y 100 perf 97 | axe 98 | Observatory C 50
-17:09:41 [7/10] https://linear.app/ (animated single-page app)
-17:14:28    DeepScrape: 15 pages in 286s, overall 80
-17:14:50    Lighthouse a11y 93 perf 48 | axe 98 | Observatory B+ 80
-17:14:50 [8/10] https://ja.wikipedia.org/wiki/ (Japanese text)
-17:16:18    DeepScrape: 15 pages in 89s, overall 79
-17:16:35    Lighthouse a11y 88 perf 89 | axe 80 | Observatory C 55
-17:16:35 [9/10] https://www.nike.com/ (bot-protected shop)
-17:21:34    DeepScrape: 15 pages in 299s, overall 59
-17:22:14    Lighthouse a11y 79 perf 25 | axe 25 | Observatory C- 45
-17:22:14 [10/10] https://httpstat.us/ (status-code test service)
-17:22:22    DeepScrape: 1 pages in 8s, overall null, FLAGS: no pages read
-17:22:29    Lighthouse a11y null perf null | axe - | Observatory -
-17:22:29 Done: 10 sites, 1 flagged.
+20:37:14 [1/10] https://jgthms.com/web-design-in-4-minutes/ (one long designed page)
+20:37:45    DeepScrape: 15 pages in 32s, overall 65
+20:38:04    Lighthouse a11y 89 perf 98 | axe 93 | Observatory D- 25
+20:38:04 [2/10] https://quotes.toscrape.com/js/ (content written by JavaScript)
+20:38:29    DeepScrape: 15 pages in 25s, overall 79
+20:38:41    Lighthouse a11y 83 perf 97 | axe 76 | Observatory F 20
+20:38:41 [3/10] https://webscraper.io/test-sites/e-commerce/allinone (shop sandbox, tabs and menus)
+20:40:56    DeepScrape: 15 pages in 134s, overall 78
+20:41:09    Lighthouse a11y 96 perf 61 | axe 84 | Observatory A+ 120
+20:41:09 [4/10] https://securityheaders.com/ (security-minded site)
+20:41:27    DeepScrape: 7 pages in 17s, overall 80
+20:41:40    Lighthouse a11y 86 perf 96 | axe - | Observatory A+ 115
+20:41:40 [5/10] https://go.dev/ (language site)
+20:42:35    DeepScrape: 15 pages in 55s, overall 76
+20:42:51    Lighthouse a11y 88 perf 84 | axe - | Observatory A+ 105
+20:42:51 [6/10] https://svelte.dev/ (Svelte site)
+20:43:54    DeepScrape: 25 pages in 63s, overall 82
+20:44:09    Lighthouse a11y 100 perf 97 | axe 98 | Observatory C 50
+20:44:09 [7/10] https://linear.app/ (animated single-page app)

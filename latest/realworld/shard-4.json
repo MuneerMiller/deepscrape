@@ -4,20 +4,20 @@
   "pages": 15,
   "node": "v22.24.0",
   "platform": "linux",
-  "finished": "2026-12-30T17:22:29.778Z",
+  "finished": "2026-12-30T20:44:09.258Z",
   "results": [
     {
       "url": "https://jgthms.com/web-design-in-4-minutes/",
       "kind": "one long designed page",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 31,
+        "seconds": 32,
         "hung": false,
         "crashed": false,
         "error": null,
         "pages": 15,
         "okPages": 15,
-        "words": 4174,
+        "words": 4168,
         "emptyPages": 0,
         "statuses": "200:15",
         "needSignIn": 1,
@@ -29,11 +29,11 @@
           "differing": []
         },
         "scores": {
-          "overall": 64,
-          "security": 43,
+          "overall": 65,
+          "security": 45,
           "accessibility": 68,
           "speed": 100,
-          "privacy": 15,
+          "privacy": 18,
           "search": 92
         },
         "topDeductions": {
@@ -70,23 +70,23 @@
           "Jekyll v3.10.0",
           "React"
         ],
-        "peakRssMb": 232,
+        "peakRssMb": 233,
         "lastLog": [
           "[  15] 200  https://jgthms.com/wysiwyg.css/  (28 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 29s: 15 pages, 346 assets, 1 files, 21 API responses.",
+          "Done in 31s: 15 pages, 346 assets, 1 files, 22 API responses.",
           "28 URLs were still queued (page limit reached or stopped). Resume to continue.",
           "1 pages need a sign-in or human check and were not scraped (listed in site.json)."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 99,
+        "performance": 98,
         "accessibility": 89,
         "bestPractices": 100,
         "seo": 91,
-        "lcpMs": 1708
+        "lcpMs": 1917
       },
       "axe": {
         "rules": 2,
@@ -112,7 +112,7 @@
       "kind": "content written by JavaScript",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 21,
+        "seconds": 25,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -163,7 +163,7 @@
           "Bootstrap",
           "jQuery 2.1.4"
         ],
-        "peakRssMb": 205,
+        "peakRssMb": 200,
         "lastLog": [
           "[  14] 200  https://quotes.toscrape.com/tag/life/page/1/  (74 queued)",
           "[  15] 200  https://quotes.toscrape.com/tag/live/page/1/  (74 queued)",
@@ -175,11 +175,11 @@
         "flags": []
       },
       "lighthouse": {
-        "performance": 98,
+        "performance": 97,
         "accessibility": 83,
         "bestPractices": 89,
         "seo": 90,
-        "lcpMs": 1916
+        "lcpMs": 2044
       },
       "axe": {
         "rules": 4,
@@ -207,13 +207,13 @@
       "kind": "shop sandbox, tabs and menus",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 136,
+        "seconds": 134,
         "hung": false,
         "crashed": false,
         "error": null,
         "pages": 15,
         "okPages": 15,
-        "words": 13146,
+        "words": 13140,
         "emptyPages": 0,
         "statuses": "200:15",
         "needSignIn": 0,
@@ -259,23 +259,23 @@
           "Amazon CloudFront",
           "WooCommerce"
         ],
-        "peakRssMb": 228,
+        "peakRssMb": 235,
         "lastLog": [
           "[  14] 200  https://webscraper.io/tutorials  (463 queued)",
           "[  15] 200  https://webscraper.io/test-sites  (463 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 133s: 15 pages, 152 assets, 3 files, 149 API responses.",
+          "Done in 133s: 15 pages, 116 assets, 3 files, 149 API responses.",
           "463 URLs were still queued (page limit reached or stopped). Resume to continue."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 59,
+        "performance": 61,
         "accessibility": 96,
         "bestPractices": 96,
         "seo": 100,
-        "lcpMs": 4798
+        "lcpMs": 4846
       },
       "axe": {
         "rules": 2,
@@ -301,7 +301,7 @@
       "kind": "security-minded site",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 18,
+        "seconds": 17,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -356,26 +356,26 @@
           "Google Analytics",
           "Google Fonts"
         ],
-        "peakRssMb": 216,
+        "peakRssMb": 223,
         "lastLog": [
           "  bot check  https://securityheaders.com/api/manage",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
           "Done in 16s: 7 pages, 29 assets, 2 files, 6 API responses.",
           "1 pages need a sign-in or human check and were not scraped (listed in site.json).",
-          "22 URLs skipped because robots.txt disallows them."
+          "18 URLs skipped because robots.txt disallows them."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 95,
+        "performance": 96,
         "accessibility": 86,
         "bestPractices": 93,
         "seo": 100,
-        "lcpMs": 2740
+        "lcpMs": 2473
       },
       "axe": {
-        "error": "page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'script-src 'nonce-T24sPuVSYNekuAXzIZg5Sl' 'unsafe-eval' https://challenges.cloudflare.com'. Either the 'unsafe-inline' keyword, a hash ('sha256-h2IXB6eQho27Dj+vz4OaTmk347w8QkPSVHmwbg9vOi8='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        "error": "page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'script-src 'nonce-pxtgNsFHWyyWTuDXSO15eA' 'unsafe-eval' https://challenges.cloudflare.com'. Either the 'unsafe-inline' keyword, a hash ('sha256-h2IXB6eQho27Dj+vz4OaTmk347w8QkPSVHmwbg9vOi8='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
       },
       "observatory": {
         "grade": "A+",
@@ -389,7 +389,7 @@
       "kind": "language site",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 79,
+        "seconds": 55,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -445,13 +445,13 @@
           "Google Fonts",
           "Server: Google Frontend"
         ],
-        "peakRssMb": 729,
+        "peakRssMb": 809,
         "lastLog": [
-          "  file  https://go.dev/dl/go1.27.5.linux-amd64.tar.gz",
-          "[  15] 200  https://go.dev/solutions/  (9346 queued)",
+          "[  14] 200  https://go.dev/solutions/  (192 queued)",
+          "[  15] 200  https://go.dev/dl  (9346 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 77s: 15 pages, 132 assets, 3 files, 25 API responses.",
+          "Done in 53s: 15 pages, 132 assets, 3 files, 25 API responses.",
           "9346 URLs were still queued (page limit reached or stopped). Resume to continue."
         ],
         "flags": []
@@ -461,7 +461,7 @@
         "accessibility": 88,
         "bestPractices": 93,
         "seo": 85,
-        "lcpMs": 3373
+        "lcpMs": 3399
       },
       "axe": {
         "error": "page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'sha256-n6OdwTrm52KqKm6aHYgD0TFUdMgww4a0GQlIAVrMzck=' 'sha256-4ryYrf7Y5daLOBv0CpYtyBIcJPZkRD2eBPdfqsN3r1M=' 'sha256-sVKX08+SqOmnWhiySYk3xC7RDUgKyAkmbXV2GWts4fo=' www.google.com apis.google.com www.gstatic.com gstatic.com support.google.com www.googletagmanager.com www.google-analytics.com ssl.google-analytics.com tagmanager.google.com'. Either the 'unsafe-inline' keyword, a hash ('sha256-h2IXB6eQho27Dj+vz4OaTmk347w8QkPSVHmwbg9vOi8='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
@@ -478,13 +478,13 @@
       "kind": "Svelte site",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 68,
+        "seconds": 63,
         "hung": false,
         "crashed": false,
         "error": null,
         "pages": 25,
         "okPages": 14,
-        "words": 29061,
+        "words": 29058,
         "emptyPages": 0,
         "statuses": "200:24 404:1",
         "needSignIn": 0,
@@ -532,13 +532,13 @@
           "Server: Vercel",
           "Vercel"
         ],
-        "peakRssMb": 410,
+        "peakRssMb": 364,
         "lastLog": [
           "[  24] 200  https://svelte.dev/docs/kit/remote-functions  (435 queued)",
           "[  25] 200  https://svelte.dev/docs/ai/skills  (436 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 67s: 25 pages, 119 assets, 14 files, 22 API responses.",
+          "Done in 62s: 25 pages, 119 assets, 14 files, 22 API responses.",
           "436 URLs were still queued (page limit reached or stopped). Resume to continue."
         ],
         "flags": []
@@ -548,7 +548,7 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 92,
-        "lcpMs": 2494
+        "lcpMs": 2540
       },
       "axe": {
         "rules": 1,
@@ -566,361 +566,6 @@
         "score": 50,
         "testsFailed": 3,
         "testsPassed": 9
-      }
-    },
-    {
-      "url": "https://linear.app/",
-      "kind": "animated single-page app",
-      "expect": "ok",
-      "deepscrape": {
-        "seconds": 286,
-        "hung": false,
-        "crashed": false,
-        "error": null,
-        "pages": 15,
-        "okPages": 15,
-        "words": 18863,
-        "emptyPages": 0,
-        "statuses": "200:15",
-        "needSignIn": 0,
-        "robotsSkipped": 0,
-        "selfCheck": {
-          "checked": 3,
-          "agree": 3,
-          "coverage": 99.8,
-          "differing": []
-        },
-        "scores": {
-          "overall": 80,
-          "security": 88,
-          "accessibility": 87,
-          "speed": 67,
-          "privacy": 61,
-          "search": 99
-        },
-        "topDeductions": {
-          "security": [
-            "Content Security Policy allows inline scripts (-4)",
-            "Scripts from other sites loaded without integrity checks (-4)",
-            "No X-Content-Type-Options: nosniff (-3.9)"
-          ],
-          "accessibility": [
-            "Text with low contrast (-10.3)",
-            "Links without text (-2.4)",
-            "Heading levels skipped (-0.4)"
-          ],
-          "speed": [
-            "Pages are heavy (-20)",
-            "Many requests per page (-10)",
-            "Very large page structure (-3.5)"
-          ],
-          "privacy": [
-            "Trackers (-24)",
-            "Tracking with no consent banner seen (-15)"
-          ],
-          "search": [
-            "Pages with very little text (-0.7)"
-          ]
-        },
-        "technologies": [
-          "Next.js",
-          "Sentry",
-          "Intercom",
-          "Server: cloudflare",
-          "Cloudflare"
-        ],
-        "peakRssMb": 539,
-        "lastLog": [
-          "[  14] 200  https://linear.app/data/code-review  (1305 queued)",
-          "[  15] 200  https://linear.app/docs  (1306 queued)",
-          "Checking accuracy: re-reading 3 pages slowly and comparing.",
-          "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 99.8%).",
-          "Done in 283s: 15 pages, 837 assets, 2 files, 638 API responses.",
-          "1306 URLs were still queued (page limit reached or stopped). Resume to continue."
-        ],
-        "flags": []
-      },
-      "lighthouse": {
-        "performance": 48,
-        "accessibility": 93,
-        "bestPractices": 96,
-        "seo": 100,
-        "lcpMs": 16729
-      },
-      "axe": {
-        "rules": 1,
-        "critical": 0,
-        "serious": 0,
-        "moderate": 1,
-        "minor": 0,
-        "score": 98,
-        "top": [
-          "heading-order (moderate, 1)"
-        ]
-      },
-      "observatory": {
-        "grade": "B+",
-        "score": 80,
-        "testsFailed": 1,
-        "testsPassed": 11
-      }
-    },
-    {
-      "url": "https://ja.wikipedia.org/wiki/",
-      "kind": "Japanese text",
-      "expect": "ok",
-      "deepscrape": {
-        "seconds": 89,
-        "hung": false,
-        "crashed": false,
-        "error": null,
-        "pages": 15,
-        "okPages": 15,
-        "words": 11979,
-        "emptyPages": 0,
-        "statuses": "200:15",
-        "needSignIn": 0,
-        "robotsSkipped": 0,
-        "selfCheck": {
-          "checked": 3,
-          "agree": 3,
-          "coverage": 100,
-          "differing": []
-        },
-        "scores": {
-          "overall": 79,
-          "security": 55,
-          "accessibility": 61,
-          "speed": 87,
-          "privacy": 100,
-          "search": 90
-        },
-        "topDeductions": {
-          "security": [
-            "Cookie without the Secure flag (-10)",
-            "Session-type cookie readable by scripts (-10)",
-            "Page can be framed by other sites (-9.3)"
-          ],
-          "accessibility": [
-            "Text with low contrast (-11.2)",
-            "Links without text (-10)",
-            "Buttons without a name (-10)"
-          ],
-          "speed": [
-            "Very large page structure (-6.6)",
-            "Pages are heavy (-6.1)"
-          ],
-          "privacy": [],
-          "search": [
-            "Pages without a description (-10)",
-            "Pages with several main headings (-0.3)"
-          ]
-        },
-        "technologies": [
-          "MediaWiki 1.48.0-wmf.9",
-          "jQuery 3.7.1",
-          "Vue.js",
-          "Server: mw-web.codfw.main-6b4d75d44b-jfch8",
-          "Server: mw-web.codfw.main-6b4d75d44b-g7pn2",
-          "Server: mw-web.codfw.main-6b4d75d44b-lr6xd",
-          "Server: mw-web.codfw.main-6b4d75d44b-xvtpl",
-          "Server: mw-web.codfw.main-6b4d75d44b-mxss9",
-          "Server: mw-web.codfw.main-6b4d75d44b-pqt5x",
-          "Server: mw-web.codfw.main-6b4d75d44b-fvzdl",
-          "Server: mw-web.codfw.main-6b4d75d44b-48f9s",
-          "Server: mw-web.codfw.main-6b4d75d44b-zbfq5"
-        ],
-        "peakRssMb": 422,
-        "lastLog": [
-          "[  15] 200  https://ja.wikipedia.org/wiki/Wikipedia:%E4%BA%95%E6%88%B8%E7%AB%AF  (3788 queued)",
-          "Checking accuracy: re-reading 3 pages slowly and comparing.",
-          "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 83s: 15 pages, 278 assets, 0 files, 72 API responses.",
-          "3788 URLs were still queued (page limit reached or stopped). Resume to continue.",
-          "956 URLs skipped because robots.txt disallows them."
-        ],
-        "flags": []
-      },
-      "lighthouse": {
-        "performance": 89,
-        "accessibility": 88,
-        "bestPractices": 79,
-        "seo": 85,
-        "lcpMs": 3680
-      },
-      "axe": {
-        "rules": 5,
-        "critical": 1,
-        "serious": 1,
-        "moderate": 2,
-        "minor": 3,
-        "score": 80,
-        "top": [
-          "image-alt (critical, 1)",
-          "link-in-text-block (serious, 1)",
-          "landmark-unique (moderate, 1)",
-          "page-has-heading-one (moderate, 1)",
-          "aria-allowed-role (minor, 3)"
-        ]
-      },
-      "observatory": {
-        "grade": "C",
-        "score": 55,
-        "testsFailed": 3,
-        "testsPassed": 9
-      }
-    },
-    {
-      "url": "https://www.nike.com/",
-      "kind": "bot-protected shop",
-      "expect": "blocked",
-      "deepscrape": {
-        "seconds": 299,
-        "hung": false,
-        "crashed": false,
-        "error": null,
-        "pages": 15,
-        "okPages": 15,
-        "words": 11791,
-        "emptyPages": 0,
-        "statuses": "200:15",
-        "needSignIn": 0,
-        "robotsSkipped": 0,
-        "selfCheck": {
-          "checked": 3,
-          "agree": 3,
-          "coverage": 100,
-          "differing": []
-        },
-        "scores": {
-          "overall": 59,
-          "security": 60,
-          "accessibility": 79,
-          "speed": 47,
-          "privacy": 15,
-          "search": 94
-        },
-        "topDeductions": {
-          "security": [
-            "Session-type cookie readable by scripts (-10)",
-            "Security certificate expires soon (-10)",
-            "Cookie without the Secure flag (-4)"
-          ],
-          "accessibility": [
-            "Pages that block zooming (-9.3)",
-            "Heading levels skipped (-5)",
-            "Pages without a main landmark (-4.7)"
-          ],
-          "speed": [
-            "Layout jumps while loading (-20)",
-            "Pages are heavy (-20)",
-            "Many requests per page (-10)"
-          ],
-          "privacy": [
-            "Trackers (-40)",
-            "Many other companies contacted (-15)",
-            "Tracking with no consent banner seen (-15)"
-          ],
-          "search": [
-            "Pages with several main headings (-5)",
-            "Pages without a description (-0.7)"
-          ]
-        },
-        "technologies": [
-          "Next.js",
-          "React",
-          "Google Tag Manager",
-          "Server: unified-edge-router",
-          "Powered by: Next.js",
-          "Meta Pixel"
-        ],
-        "peakRssMb": 703,
-        "lastLog": [
-          "[  14] 200  https://www.nike.com/help/a/nrc-indoor-run  (22992 queued)",
-          "[  15] 200  https://www.nike.com/help/a/ca-prop65-disclosure  (22993 queued)",
-          "Checking accuracy: re-reading 3 pages slowly and comparing.",
-          "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 295s: 15 pages, 369 assets, 0 files, 988 API responses.",
-          "22993 URLs were still queued (page limit reached or stopped). Resume to continue."
-        ],
-        "flags": []
-      },
-      "lighthouse": {
-        "performance": 25,
-        "accessibility": 79,
-        "bestPractices": 57,
-        "seo": 85,
-        "lcpMs": 17774
-      },
-      "axe": {
-        "rules": 11,
-        "critical": 10,
-        "serious": 72,
-        "moderate": 2,
-        "minor": 14,
-        "score": 25,
-        "top": [
-          "aria-required-children (critical, 1)",
-          "aria-required-parent (critical, 9)",
-          "aria-hidden-focus (serious, 61)",
-          "color-contrast (serious, 1)",
-          "link-name (serious, 1)"
-        ]
-      },
-      "observatory": {
-        "grade": "C-",
-        "score": 45,
-        "testsFailed": 4,
-        "testsPassed": 8
-      }
-    },
-    {
-      "url": "https://httpstat.us/",
-      "kind": "status-code test service",
-      "expect": "ok",
-      "deepscrape": {
-        "seconds": 8,
-        "hung": false,
-        "crashed": false,
-        "error": null,
-        "pages": 1,
-        "okPages": 0,
-        "words": 0,
-        "emptyPages": 0,
-        "statuses": "error:1",
-        "needSignIn": 0,
-        "robotsSkipped": 0,
-        "selfCheck": null,
-        "scores": {
-          "overall": null
-        },
-        "topDeductions": {},
-        "technologies": [],
-        "peakRssMb": 703,
-        "lastLog": [
-          "Scraping https://httpstat.us/",
-          "Output: /tmp/ds-real-5BXUtr",
-          "  retry https://httpstat.us/  (page.goto: net::ERR_SSL_UNRECOGNIZED_NAME_ALERT at https://httpstat.us/)",
-          "  retry https://httpstat.us/  (page.goto: net::ERR_SSL_UNRECOGNIZED_NAME_ALERT at https://httpstat.us/)",
-          "[   1] ERR   https://httpstat.us/  - page.goto: net::ERR_SSL_UNRECOGNIZED_NAME_ALERT at https://httpstat.us/  (0 queued)",
-          "Done in 7s: 1 pages, 0 assets, 0 files, 0 API responses."
-        ],
-        "flags": [
-          "no pages read"
-        ]
-      },
-      "lighthouse": {
-        "performance": null,
-        "accessibility": null,
-        "bestPractices": null,
-        "seo": null,
-        "lcpMs": null
-      },
-      "axe": {
-        "error": "page.goto: net::ERR_SSL_UNRECOGNIZED_NAME_ALERT at https://httpstat.us/"
-      },
-      "observatory": {
-        "error": "scan-failed"
       }
     }
   ]
