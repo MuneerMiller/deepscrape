@@ -18,7 +18,7 @@
     "test:desktop": "node test/desktop-test.js",
     "benchmark": "node tools/benchmark.js",
     "mcp": "node mcp.js",
-    "test:app": "node test/a11y-test.js && node test/run-test.js && node test/login-test.js && node test/dashboard-test.js && node test/batch-test.js && node test/slow-start-test.js && node test/speed-test.js && node test/mcp-test.js",
+    "test:app": "node test/a11y-test.js && node test/tall-page-test.js && node test/run-test.js && node test/login-test.js && node test/dashboard-test.js && node test/batch-test.js && node test/slow-start-test.js && node test/speed-test.js && node test/mcp-test.js",
     "test:live": "node test/live/live-test.js",
     "live": "node test/live/relay-local.js",
     "live:sites": "node test/live/sites.js"
