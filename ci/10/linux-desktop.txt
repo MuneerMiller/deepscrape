@@ -1,0 +1,16 @@
+
+> deepscrape@2.3.0 test:desktop
+> node test/desktop-test.js
+
+Downloading Electron binary...
+ok   window shows the dashboard
+ok   scraper started by the app
+ok   data goes to the chosen folder
+ok   window title
+ok   question box returns the choice
+ok   question box cancel returns nothing
+ok   only one copy runs at a time
+ok   closing the window quits the app
+ok   scraper stopped with it
+
+Desktop app: all checks passed
