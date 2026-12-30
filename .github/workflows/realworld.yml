@@ -38,7 +38,7 @@ jobs:
         run: mkdir -p results && cp results-log-*.txt results/ || true
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: shard-${{ matrix.shard }}, path: results }
+        with: { name: 'shard-${{ matrix.shard }}', path: results }
 
   stress:
     name: 3,000-page stress test
