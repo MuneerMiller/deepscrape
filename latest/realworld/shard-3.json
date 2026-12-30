@@ -4,14 +4,14 @@
   "pages": 15,
   "node": "v22.24.0",
   "platform": "linux",
-  "finished": "2026-12-30T16:43:08.185Z",
+  "finished": "2026-12-30T17:18:59.743Z",
   "results": [
     {
       "url": "https://www.berkshirehathaway.com/",
       "kind": "1990s HTML, frames-era markup",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 24,
+        "seconds": 21,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -64,23 +64,23 @@
           "Google Analytics",
           "Google Tag Manager"
         ],
-        "peakRssMb": 211,
+        "peakRssMb": 214,
         "lastLog": [
           "[  14] 200  https://www.berkshirehathaway.com/sustainability/sustainabilityintro.html  (250 queued)",
           "[  15] 200  https://www.berkshirehathaway.com/disclaimer.html  (250 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 20s: 15 pages, 11 assets, 2 files, 12 API responses.",
+          "Done in 20s: 15 pages, 13 assets, 2 files, 12 API responses.",
           "250 URLs were still queued (page limit reached or stopped). Resume to continue."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 77,
+        "performance": 86,
         "accessibility": 85,
         "bestPractices": 82,
         "seo": 91,
-        "lcpMs": 858
+        "lcpMs": 2522
       },
       "axe": {
         "rules": 5,
@@ -109,7 +109,7 @@
       "kind": "scraping sandbox",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 27,
+        "seconds": 20,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -171,11 +171,11 @@
         "flags": []
       },
       "lighthouse": {
-        "performance": 91,
+        "performance": 96,
         "accessibility": 83,
         "bestPractices": 89,
         "seo": 90,
-        "lcpMs": 2792
+        "lcpMs": 2237
       },
       "axe": {
         "rules": 4,
@@ -203,7 +203,7 @@
       "kind": "sandbox with forms and AJAX",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 25,
+        "seconds": 22,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -221,11 +221,11 @@
           "differing": []
         },
         "scores": {
-          "overall": 65,
+          "overall": 66,
           "security": 46,
           "accessibility": 86,
           "speed": 94,
-          "privacy": 6,
+          "privacy": 7,
           "search": 95
         },
         "topDeductions": {
@@ -236,11 +236,11 @@
           ],
           "accessibility": [
             "Pages without a main landmark (-5)",
-            "Images without a description (-3.4)",
+            "Images without a description (-3.2)",
             "Form fields without a label (-2.7)"
           ],
           "speed": [
-            "Pages are heavy (-5.7)"
+            "Pages are heavy (-5.8)"
           ],
           "privacy": [
             "Trackers (-40)",
@@ -263,23 +263,23 @@
           "Server: cloudflare",
           "Cloudflare"
         ],
-        "peakRssMb": 231,
+        "peakRssMb": 247,
         "lastLog": [
           "[  15] 200  https://www.scrapethissite.com/pages/forms/?page_num=7  (21 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 21s: 15 pages, 100 assets, 0 files, 66 API responses.",
+          "Done in 21s: 15 pages, 94 assets, 0 files, 66 API responses.",
           "21 URLs were still queued (page limit reached or stopped). Resume to continue.",
           "2 URLs skipped because robots.txt disallows them."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 77,
+        "performance": 81,
         "accessibility": 81,
         "bestPractices": 75,
         "seo": 92,
-        "lcpMs": 2838
+        "lcpMs": 3692
       },
       "axe": {
         "rules": 4,
@@ -307,7 +307,7 @@
       "kind": "TLS test site",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 18,
+        "seconds": 16,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -355,14 +355,14 @@
         "technologies": [
           "Server: nginx/1.10.3 (Ubuntu)"
         ],
-        "peakRssMb": 231,
+        "peakRssMb": 243,
         "lastLog": [
           "  file  https://badssl.com/certs/badssl.com-client.p12",
-          "  file  https://badssl.com/certs/badssl.com-client.pem",
           "[   3] 200  https://badssl.com/dashboard/  (0 queued)",
+          "  file  https://badssl.com/certs/badssl.com-client.pem",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 13s: 3 pages, 34 assets, 2 files, 0 API responses."
+          "Done in 10s: 3 pages, 34 assets, 2 files, 0 API responses."
         ],
         "flags": []
       },
@@ -371,7 +371,7 @@
         "accessibility": 75,
         "bestPractices": 100,
         "seo": 83,
-        "lcpMs": 1356
+        "lcpMs": 1355
       },
       "axe": {
         "rules": 5,
@@ -400,7 +400,7 @@
       "kind": "framework-built docs",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 75,
+        "seconds": 72,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -418,9 +418,9 @@
           "differing": []
         },
         "scores": {
-          "overall": 84,
+          "overall": 86,
           "security": 76,
-          "accessibility": 90,
+          "accessibility": 100,
           "speed": 80,
           "privacy": 77,
           "search": 95
@@ -431,10 +431,7 @@
             "Page can be framed by other sites (-10)",
             "No Referrer-Policy (-4)"
           ],
-          "accessibility": [
-            "Links without text (-10)",
-            "Text with low contrast (-0.1)"
-          ],
+          "accessibility": [],
           "speed": [
             "Pages are heavy (-20)"
           ],
@@ -443,8 +440,8 @@
             "Trackers (-8)"
           ],
           "search": [
-            "Pages with several main headings (-2)",
-            "Broken links inside the site (-1)",
+            "Pages with several main headings (-2.1)",
+            "Broken links inside the site (-1.1)",
             "Pages sharing a title (-0.7)"
           ]
         },
@@ -455,23 +452,23 @@
           "Cloudflare",
           "Vercel"
         ],
-        "peakRssMb": 273,
+        "peakRssMb": 266,
         "lastLog": [
           "[  15] 200  https://nodejs.org/en/blog/weekly/weekly-update2015-03-27  (2881 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 73s: 15 pages, 49 assets, 7 files, 199 API responses.",
+          "Done in 71s: 15 pages, 49 assets, 7 files, 198 API responses.",
           "2881 URLs were still queued (page limit reached or stopped). Resume to continue.",
           "77 URLs skipped because robots.txt disallows them."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 94,
+        "performance": 89,
         "accessibility": 99,
         "bestPractices": 100,
         "seo": 100,
-        "lcpMs": 2733
+        "lcpMs": 3637
       },
       "axe": {
         "rules": 1,
@@ -496,13 +493,13 @@
       "kind": "Vue site",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 56,
+        "seconds": 50,
         "hung": false,
         "crashed": false,
         "error": null,
         "pages": 15,
         "okPages": 15,
-        "words": 15762,
+        "words": 15763,
         "emptyPages": 0,
         "statuses": "200:15",
         "needSignIn": 0,
@@ -510,23 +507,23 @@
         "selfCheck": {
           "checked": 3,
           "agree": 2,
-          "coverage": 98.4,
+          "coverage": 98.6,
           "differing": [
             {
               "url": "https://vuejs.org/api/compile-time-flags.html",
-              "coverage": 97,
+              "coverage": 97.5,
               "missing": [
-                "Agents write fast. Understand and trust their code before merge with CodeRabbit. Try it for free."
+                "CodePen PRO unlocks Private Pens, Live Updating Previews, Deployment, and more!"
               ]
             }
           ]
         },
         "scores": {
-          "overall": 81,
+          "overall": 83,
           "security": 84,
           "accessibility": 75,
-          "speed": 84,
-          "privacy": 61,
+          "speed": 91,
+          "privacy": 63,
           "search": 100
         },
         "topDeductions": {
@@ -541,14 +538,13 @@
             "Heading levels skipped (-0.1)"
           ],
           "speed": [
-            "Layout jumps while loading (-11.2)",
-            "Many requests per page (-3.4)",
-            "Pages are heavy (-1)"
+            "Layout jumps while loading (-6.1)",
+            "Many requests per page (-3.4)"
           ],
           "privacy": [
             "Trackers (-16)",
             "Tracking with no consent banner seen (-15)",
-            "Many other companies contacted (-8)"
+            "Many other companies contacted (-6)"
           ],
           "search": [
             "Pages with several main headings (-0.3)"
@@ -560,23 +556,23 @@
           "Server: Netlify",
           "Netlify"
         ],
-        "peakRssMb": 283,
+        "peakRssMb": 337,
         "lastLog": [
           "[  14] 200  https://vuejs.org/api/component-instance.html  (157 queued)",
           "[  15] 200  https://vuejs.org/api/composition-api-dependency-injection.html  (157 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
-          "Accuracy check: 2 of 3 sampled pages match their slow re-read (average coverage 98.4%). See the overview for the pages that differ.",
-          "Done in 52s: 15 pages, 342 assets, 2 files, 50 API responses.",
+          "Accuracy check: 2 of 3 sampled pages match their slow re-read (average coverage 98.6%). See the overview for the pages that differ.",
+          "Done in 48s: 15 pages, 337 assets, 2 files, 53 API responses.",
           "157 URLs were still queued (page limit reached or stopped). Resume to continue."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 89,
+        "performance": 93,
         "accessibility": 91,
         "bestPractices": 100,
         "seo": 91,
-        "lcpMs": 2411
+        "lcpMs": 2769
       },
       "axe": {
         "rules": 5,
@@ -605,13 +601,13 @@
       "kind": "polished marketing site, heavy scripts",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 103,
+        "seconds": 86,
         "hung": false,
         "crashed": false,
         "error": null,
         "pages": 15,
         "okPages": 15,
-        "words": 67396,
+        "words": 67397,
         "emptyPages": 0,
         "statuses": "200:15",
         "needSignIn": 0,
@@ -623,10 +619,10 @@
           "differing": []
         },
         "scores": {
-          "overall": 75,
+          "overall": 74,
           "security": 78,
           "accessibility": 78,
-          "speed": 74,
+          "speed": 73,
           "privacy": 45,
           "search": 98
         },
@@ -642,7 +638,7 @@
             "Heading levels skipped (-0.8)"
           ],
           "speed": [
-            "Pages are heavy (-16.1)",
+            "Pages are heavy (-16.6)",
             "Many requests per page (-10)"
           ],
           "privacy": [
@@ -660,23 +656,23 @@
           "React",
           "WooCommerce"
         ],
-        "peakRssMb": 512,
+        "peakRssMb": 524,
         "lastLog": [
           "[  14] 200  https://stripe.com/legal/issuing/spend-card/fifth-third-issuing-offer-document-fees  (8534 queued)",
           "[  15] 200  https://stripe.com/legal/consumer  (8612 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 97s: 15 pages, 809 assets, 3 files, 402 API responses.",
+          "Done in 85s: 15 pages, 803 assets, 3 files, 401 API responses.",
           "8612 URLs were still queued (page limit reached or stopped). Resume to continue."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 29,
+        "performance": null,
         "accessibility": 97,
-        "bestPractices": 79,
+        "bestPractices": null,
         "seo": 92,
-        "lcpMs": 8970
+        "lcpMs": null
       },
       "axe": {
         "error": "page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'script-src https://b.stripecdn.com https://js.stripe.com 'self' 'sha256-3aWvb9tRBjmz1OjR3n7mwiTm94+s4iki4mMZF82asmc=' 'sha256-5LtzXhT7UFn+GqP5pKEMGL08UNZsrzANHFEBW/mQHGw=' 'sha256-beLzNcen8LrazzSCRjAapoIMTgJI0osPWGNSX7aK6lc=' 'sha256-cCM0Z4lzGkzQnmbdVw+ouz0JRawyaKcZ4yiqzqYS7ek=' 'sha256-vTifGUJH6hJYTvstw4xJ4xfr/vE0ELkOV4GpCumyqfg=' 'sha256-KxhSaxKB5RFTQsqfRwp+zG7iLjvMrTAySqnSvWlqct0=' 'sha256-tMuJ8c00j54yuxogrdIJeGhNVB350dc56i969XRz/Mc=' 'sha256-aEFSvCaVnb2wNwuO3IzA8J44RdTKt6vms9beA7BcCYg=' 'sha256-0SWEc2BfR2o77i2vUiNNIrFKQkjc2Ujsr2hlfZ6oUek=' 'sha256-++XO0UzhS9XkPcAXD939+/NfpH8YUO8EoIgEQerdgxY=' 'report-sample''. Either the 'unsafe-inline' keyword, a hash ('sha256-h2IXB6eQho27Dj+vz4OaTmk347w8QkPSVHmwbg9vOi8='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
@@ -693,7 +689,7 @@
       "kind": "South African organisation",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 9,
+        "seconds": 7,
         "hung": false,
         "crashed": false,
         "error": null,
@@ -706,23 +702,14 @@
         "robotsSkipped": 0,
         "selfCheck": null,
         "scores": {
-          "overall": 95,
-          "security": 100,
-          "speed": 100,
-          "privacy": 85
+          "overall": null
         },
-        "topDeductions": {
-          "security": [],
-          "speed": [],
-          "privacy": [
-            "No privacy policy found (-15)"
-          ]
-        },
+        "topDeductions": {},
         "technologies": [],
-        "peakRssMb": 435,
+        "peakRssMb": 382,
         "lastLog": [
           "Scraping https://www.sanparks.org/",
-          "Output: /tmp/ds-real-Li785V",
+          "Output: /tmp/ds-real-wE93fm",
           "  bot check  https://www.sanparks.org/",
           "Done in 5s: 0 pages, 3 assets, 0 files, 0 API responses.",
           "1 pages need a sign-in or human check and were not scraped (listed in site.json)."
@@ -732,14 +719,14 @@
         ]
       },
       "lighthouse": {
-        "performance": 75,
-        "accessibility": 94,
-        "bestPractices": 57,
-        "seo": 100,
-        "lcpMs": 2715
+        "performance": 69,
+        "accessibility": 93,
+        "bestPractices": 96,
+        "seo": 40,
+        "lcpMs": 2749
       },
       "axe": {
-        "error": "page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'script-src 'nonce-Aby32OB9xeadfuLqGlGqkf' 'unsafe-eval' https://challenges.cloudflare.com'. Either the 'unsafe-inline' keyword, a hash ('sha256-h2IXB6eQho27Dj+vz4OaTmk347w8QkPSVHmwbg9vOi8='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        "error": "page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'script-src 'nonce-8VD6oApaj6DMJLElpiTH2v' 'unsafe-eval' https://challenges.cloudflare.com'. Either the 'unsafe-inline' keyword, a hash ('sha256-h2IXB6eQho27Dj+vz4OaTmk347w8QkPSVHmwbg9vOi8='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
       },
       "observatory": {
         "grade": "D+",
@@ -753,15 +740,15 @@
       "kind": "Shopify shop",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 391,
+        "seconds": 273,
         "hung": false,
         "crashed": false,
         "error": null,
-        "pages": 15,
+        "pages": 16,
         "okPages": 15,
-        "words": 8083,
-        "emptyPages": 1,
-        "statuses": "200:15",
+        "words": 8591,
+        "emptyPages": 0,
+        "statuses": "200:16",
         "needSignIn": 0,
         "robotsSkipped": 0,
         "selfCheck": {
@@ -771,9 +758,9 @@
           "differing": []
         },
         "scores": {
-          "overall": 66,
+          "overall": 71,
           "security": 78,
-          "accessibility": 72,
+          "accessibility": 96,
           "speed": 41,
           "privacy": 45,
           "search": 95
@@ -785,9 +772,9 @@
             "No Referrer-Policy (-4)"
           ],
           "accessibility": [
-            "Text with low contrast (-15)",
-            "Buttons without a name (-6)",
-            "Form fields without a label (-5)"
+            "Heading levels skipped (-1.9)",
+            "Text with low contrast (-1.3)",
+            "Buttons without a name (-0.4)"
           ],
           "speed": [
             "Largest content appears late (-25)",
@@ -799,7 +786,7 @@
             "Many other companies contacted (-15)"
           ],
           "search": [
-            "Pages with several main headings (-4.6)"
+            "Pages with several main headings (-4.7)"
           ]
         },
         "technologies": [
@@ -813,23 +800,23 @@
           "Server: cloudflare",
           "Cloudflare"
         ],
-        "peakRssMb": 425,
+        "peakRssMb": 450,
         "lastLog": [
-          "[  15] 200  https://www.allbirds.com/products/womens-superlight-wool-runners-natural-black-light-grey  (2406 queued)",
+          "[  16] 200  https://www.allbirds.com/products/womens-soft-merino-tee-medium-grey  (2440 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 388s: 15 pages, 892 assets, 4 files, 1387 API responses.",
-          "2406 URLs were still queued (page limit reached or stopped). Resume to continue.",
+          "Done in 270s: 16 pages, 762 assets, 4 files, 1470 API responses.",
+          "2440 URLs were still queued (page limit reached or stopped). Resume to continue.",
           "3 URLs skipped because robots.txt disallows them."
         ],
         "flags": []
       },
       "lighthouse": {
-        "performance": 30,
+        "performance": 35,
         "accessibility": 100,
         "bestPractices": 75,
         "seo": 100,
-        "lcpMs": 14830
+        "lcpMs": 14833
       },
       "axe": {
         "rules": 2,
@@ -855,15 +842,15 @@
       "kind": "owner's app, long-held connections",
       "expect": "ok",
       "deepscrape": {
-        "seconds": 181,
+        "seconds": 144,
         "hung": false,
         "crashed": false,
         "error": null,
-        "pages": 15,
+        "pages": 16,
         "okPages": 15,
-        "words": 6001,
-        "emptyPages": 1,
-        "statuses": "200:15",
+        "words": 6462,
+        "emptyPages": 0,
+        "statuses": "200:16",
         "needSignIn": 0,
         "robotsSkipped": 0,
         "selfCheck": {
@@ -873,9 +860,9 @@
           "differing": []
         },
         "scores": {
-          "overall": 69,
+          "overall": 71,
           "security": 86,
-          "accessibility": 90,
+          "accessibility": 99,
           "speed": 70,
           "privacy": 0,
           "search": 100
@@ -887,7 +874,7 @@
             "Scripts from other sites loaded without integrity checks (-4)"
           ],
           "accessibility": [
-            "Text with low contrast (-10.3)"
+            "Text with low contrast (-1.2)"
           ],
           "speed": [
             "Pages are heavy (-20)",
@@ -910,13 +897,13 @@
           "Server: cloudflare",
           "Cloudflare"
         ],
-        "peakRssMb": 438,
+        "peakRssMb": 437,
         "lastLog": [
-          "[  15] 200  https://confessionsza.com/products/be-naked-phone-case  (484 queued)",
+          "[  16] 200  https://confessionsza.com/products/nba-phone-case  (580 queued)",
           "Checking accuracy: re-reading 3 pages slowly and comparing.",
           "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
-          "Done in 178s: 15 pages, 556 assets, 4 files, 448 API responses.",
-          "484 URLs were still queued (page limit reached or stopped). Resume to continue.",
+          "Done in 143s: 16 pages, 443 assets, 4 files, 454 API responses.",
+          "580 URLs were still queued (page limit reached or stopped). Resume to continue.",
           "1 URLs skipped because robots.txt disallows them."
         ],
         "flags": []
@@ -926,7 +913,7 @@
         "accessibility": 100,
         "bestPractices": 75,
         "seo": 100,
-        "lcpMs": 4005
+        "lcpMs": 4481
       },
       "axe": {
         "rules": 1,

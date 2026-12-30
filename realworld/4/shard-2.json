@@ -1,0 +1,954 @@
+{
+  "shard": 2,
+  "shards": 4,
+  "pages": 15,
+  "node": "v22.24.0",
+  "platform": "linux",
+  "finished": "2026-12-30T17:20:46.181Z",
+  "results": [
+    {
+      "url": "http://info.cern.ch/",
+      "kind": "the first website, plain http",
+      "expect": "ok",
+      "deepscrape": {
+        "seconds": 22,
+        "hung": false,
+        "crashed": false,
+        "error": null,
+        "pages": 15,
+        "okPages": 14,
+        "words": 3483,
+        "emptyPages": 0,
+        "statuses": "200:14 404:1",
+        "needSignIn": 0,
+        "robotsSkipped": 0,
+        "selfCheck": {
+          "checked": 3,
+          "agree": 3,
+          "coverage": 100,
+          "differing": []
+        },
+        "scores": {
+          "overall": 81,
+          "security": 47,
+          "accessibility": 85,
+          "speed": 100,
+          "privacy": 85,
+          "search": 88
+        },
+        "topDeductions": {
+          "security": [
+            "Page is not served over HTTPS (-25)",
+            "No Content Security Policy (-10)",
+            "Page can be framed by other sites (-10)"
+          ],
+          "accessibility": [
+            "Pages without a stated language (-10)",
+            "Pages without a main landmark (-5)",
+            "Heading levels skipped (-0.1)"
+          ],
+          "speed": [],
+          "privacy": [
+            "No privacy policy found (-15)"
+          ],
+          "search": [
+            "Pages without a description (-10)",
+            "Broken links inside the site (-1.1)",
+            "Pages that return an error (-0.7)"
+          ]
+        },
+        "technologies": [
+          "Server: Apache"
+        ],
+        "peakRssMb": 157,
+        "lastLog": [
+          "[  14] 200  http://info.cern.ch/hypertext/WWW/LineMode/Browser.html  (83 queued)",
+          "[  15] 200  http://info.cern.ch/hypertext/WWW/NeXT/WorldWideWeb.html  (88 queued)",
+          "Checking accuracy: re-reading 3 pages slowly and comparing.",
+          "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
+          "Done in 19s: 15 pages, 0 assets, 0 files, 0 API responses.",
+          "88 URLs were still queued (page limit reached or stopped). Resume to continue."
+        ],
+        "flags": []
+      },
+      "lighthouse": {
+        "performance": null,
+        "accessibility": null,
+        "bestPractices": null,
+        "seo": null,
+        "lcpMs": null
+      },
+      "axe": {
+        "rules": 3,
+        "critical": 0,
+        "serious": 1,
+        "moderate": 4,
+        "minor": 0,
+        "score": 90,
+        "top": [
+          "html-has-lang (serious, 1)",
+          "landmark-one-main (moderate, 1)",
+          "region (moderate, 3)"
+        ]
+      },
+      "observatory": {
+        "grade": "F",
+        "score": 10,
+        "testsFailed": 5,
+        "testsPassed": 7
+      }
+    },
+    {
+      "url": "https://danluu.com/",
+      "kind": "text-heavy blog, long pages",
+      "expect": "ok",
+      "deepscrape": {
+        "seconds": 36,
+        "hung": false,
+        "crashed": false,
+        "error": null,
+        "pages": 15,
+        "okPages": 5,
+        "words": 41031,
+        "emptyPages": 0,
+        "statuses": "200:5 404:10",
+        "needSignIn": 0,
+        "robotsSkipped": 0,
+        "selfCheck": {
+          "checked": 3,
+          "agree": 3,
+          "coverage": 100,
+          "differing": []
+        },
+        "scores": {
+          "overall": 73,
+          "security": 58,
+          "accessibility": 88,
+          "speed": 100,
+          "privacy": 54,
+          "search": 66
+        },
+        "topDeductions": {
+          "security": [
+            "No HSTS header (-10)",
+            "No Content Security Policy (-10)",
+            "Page can be framed by other sites (-10)"
+          ],
+          "accessibility": [
+            "Pages without a stated language (-7.3)",
+            "Pages without a main landmark (-3.7)",
+            "Links without text (-1.2)"
+          ],
+          "speed": [],
+          "privacy": [
+            "Trackers (-16)",
+            "Tracking with no consent banner seen (-15)",
+            "No privacy policy found (-15)"
+          ],
+          "search": [
+            "Pages without a description (-10)",
+            "Pages without a main heading (-10)",
+            "Pages that return an error (-10)"
+          ]
+        },
+        "technologies": [
+          "Server: cloudflare",
+          "Cloudflare",
+          "GitHub Pages"
+        ],
+        "peakRssMb": 252,
+        "lastLog": [
+          "[  14] 404  https://danluu.com/no-slow/&  (509 queued)",
+          "[  15] 404  https://danluu.com/bitfunnel-sigir.pdf&  (509 queued)",
+          "Checking accuracy: re-reading 3 pages slowly and comparing.",
+          "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
+          "Done in 34s: 15 pages, 3 assets, 1 files, 21 API responses.",
+          "509 URLs were still queued (page limit reached or stopped). Resume to continue."
+        ],
+        "flags": []
+      },
+      "lighthouse": {
+        "performance": 96,
+        "accessibility": 70,
+        "bestPractices": 96,
+        "seo": 73,
+        "lcpMs": 1147
+      },
+      "axe": {
+        "rules": 6,
+        "critical": 0,
+        "serious": 3,
+        "moderate": 3,
+        "minor": 0,
+        "score": 79,
+        "top": [
+          "document-title (serious, 1)",
+          "html-has-lang (serious, 1)",
+          "list (serious, 1)",
+          "landmark-one-main (moderate, 1)",
+          "page-has-heading-one (moderate, 1)"
+        ]
+      },
+      "observatory": {
+        "grade": "D-",
+        "score": 25,
+        "testsFailed": 5,
+        "testsPassed": 7
+      }
+    },
+    {
+      "url": "https://books.toscrape.com/",
+      "kind": "shop sandbox, pagination",
+      "expect": "ok",
+      "deepscrape": {
+        "seconds": 22,
+        "hung": false,
+        "crashed": false,
+        "error": null,
+        "pages": 15,
+        "okPages": 15,
+        "words": 4235,
+        "emptyPages": 0,
+        "statuses": "200:15",
+        "needSignIn": 0,
+        "robotsSkipped": 0,
+        "selfCheck": {
+          "checked": 3,
+          "agree": 3,
+          "coverage": 100,
+          "differing": []
+        },
+        "scores": {
+          "overall": 83,
+          "security": 54,
+          "accessibility": 78,
+          "speed": 100,
+          "privacy": 85,
+          "search": 99
+        },
+        "topDeductions": {
+          "security": [
+            "No Content Security Policy (-10)",
+            "Page can be framed by other sites (-10)",
+            "Insecure (http://) resources on a secure page (-10)"
+          ],
+          "accessibility": [
+            "Text with low contrast (-15)",
+            "Pages without a main landmark (-5)",
+            "Heading levels skipped (-2)"
+          ],
+          "speed": [],
+          "privacy": [
+            "No privacy policy found (-15)"
+          ],
+          "search": [
+            "Pages without a description (-0.7)"
+          ]
+        },
+        "technologies": [
+          "jQuery 1.9.1",
+          "Bootstrap"
+        ],
+        "peakRssMb": 197,
+        "lastLog": [
+          "[  14] 200  https://books.toscrape.com/catalogue/category/books/nonfiction_13/index.html  (266 queued)",
+          "[  15] 200  https://books.toscrape.com/catalogue/category/books/music_14/index.html  (277 queued)",
+          "Checking accuracy: re-reading 3 pages slowly and comparing.",
+          "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
+          "Done in 21s: 15 pages, 241 assets, 0 files, 0 API responses.",
+          "277 URLs were still queued (page limit reached or stopped). Resume to continue."
+        ],
+        "flags": []
+      },
+      "lighthouse": {
+        "performance": 100,
+        "accessibility": 87,
+        "bestPractices": 75,
+        "seo": 91,
+        "lcpMs": 1466
+      },
+      "axe": {
+        "rules": 4,
+        "critical": 0,
+        "serious": 135,
+        "moderate": 86,
+        "minor": 0,
+        "score": 75,
+        "top": [
+          "color-contrast (serious, 135)",
+          "heading-order (moderate, 1)",
+          "landmark-one-main (moderate, 1)",
+          "region (moderate, 84)"
+        ]
+      },
+      "observatory": {
+        "grade": "F",
+        "score": 0,
+        "testsFailed": 6,
+        "testsPassed": 6
+      }
+    },
+    {
+      "url": "https://www.w3.org/WAI/demos/bad/after/home.html",
+      "kind": "the same demo, fixed",
+      "expect": "ok",
+      "deepscrape": {
+        "seconds": 35,
+        "hung": false,
+        "crashed": false,
+        "error": null,
+        "pages": 15,
+        "okPages": 15,
+        "words": 15859,
+        "emptyPages": 0,
+        "statuses": "200:15",
+        "needSignIn": 0,
+        "robotsSkipped": 0,
+        "selfCheck": {
+          "checked": 3,
+          "agree": 3,
+          "coverage": 100,
+          "differing": []
+        },
+        "scores": {
+          "overall": 81,
+          "security": 92,
+          "accessibility": 86,
+          "speed": 100,
+          "privacy": 38,
+          "search": 89
+        },
+        "topDeductions": {
+          "security": [
+            "No Referrer-Policy (-4)",
+            "Cookie without SameSite protection (-4)"
+          ],
+          "accessibility": [
+            "Images without a description (-6.6)",
+            "Pages without a main landmark (-4.3)",
+            "Links without text (-1.4)"
+          ],
+          "speed": [],
+          "privacy": [
+            "Trackers (-40)",
+            "Tracking with no consent banner seen (-15)",
+            "Many other companies contacted (-5)"
+          ],
+          "search": [
+            "Pages without a description (-8.7)",
+            "Pages with several main headings (-2)",
+            "Pages with very little text (-0.7)"
+          ]
+        },
+        "technologies": [
+          "Server: cloudflare",
+          "Cloudflare",
+          "Jekyll v4.4.1",
+          "GitHub Pages"
+        ],
+        "peakRssMb": 212,
+        "lastLog": [
+          "[  15] 200  https://www.w3.org/WAI/demos/bad/changelog.html  (242 queued)",
+          "Checking accuracy: re-reading 3 pages slowly and comparing.",
+          "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
+          "Done in 35s: 15 pages, 158 assets, 1 files, 6 API responses.",
+          "242 URLs were still queued (page limit reached or stopped). Resume to continue.",
+          "1 URLs skipped because robots.txt disallows them."
+        ],
+        "flags": []
+      },
+      "lighthouse": {
+        "performance": 67,
+        "accessibility": 93,
+        "bestPractices": 96,
+        "seo": 45,
+        "lcpMs": 2697
+      },
+      "axe": {
+        "rules": 2,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 15,
+        "minor": 0,
+        "score": 94,
+        "top": [
+          "landmark-one-main (moderate, 1)",
+          "region (moderate, 14)"
+        ]
+      },
+      "observatory": {
+        "grade": "B+",
+        "score": 80,
+        "testsFailed": 1,
+        "testsPassed": 11
+      }
+    },
+    {
+      "url": "https://docs.python.org/3/",
+      "kind": "large documentation site",
+      "expect": "ok",
+      "deepscrape": {
+        "seconds": 435,
+        "hung": true,
+        "crashed": false,
+        "error": "still running after 7 minutes",
+        "pages": 14,
+        "okPages": 14,
+        "words": 12198,
+        "emptyPages": 0,
+        "statuses": "200:14",
+        "needSignIn": 0,
+        "robotsSkipped": 0,
+        "selfCheck": null,
+        "scores": null,
+        "topDeductions": null,
+        "technologies": [],
+        "peakRssMb": 228,
+        "lastLog": [
+          "[   9] 200  https://docs.python.org/3/genindex.html  (196 queued)",
+          "[  10] 200  https://docs.python.org/3/py-modindex.html  (461 queued)",
+          "[  11] 200  https://docs.python.org/3/whatsnew/index.html  (485 queued)",
+          "[  12] 200  https://docs.python.org/3/tutorial/index.html  (501 queued)",
+          "[  13] 200  https://docs.python.org/3/builtins/index.html  (509 queued)",
+          "[  14] 200  https://docs.python.org/3/library/index.html  (548 queued)"
+        ],
+        "flags": [
+          "hang",
+          "no scores"
+        ]
+      },
+      "lighthouse": {
+        "performance": 99,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1573
+      },
+      "axe": {
+        "rules": 4,
+        "critical": 0,
+        "serious": 2,
+        "moderate": 4,
+        "minor": 0,
+        "score": 87,
+        "top": [
+          "link-name (serious, 2)",
+          "heading-order (moderate, 1)",
+          "landmark-unique (moderate, 2)",
+          "region (moderate, 1)"
+        ]
+      },
+      "observatory": {
+        "grade": "C",
+        "score": 50,
+        "testsFailed": 3,
+        "testsPassed": 9
+      }
+    },
+    {
+      "url": "https://react.dev/",
+      "kind": "React single-page app",
+      "expect": "ok",
+      "deepscrape": {
+        "seconds": 86,
+        "hung": false,
+        "crashed": false,
+        "error": null,
+        "pages": 15,
+        "okPages": 15,
+        "words": 29389,
+        "emptyPages": 0,
+        "statuses": "200:15",
+        "needSignIn": 0,
+        "robotsSkipped": 0,
+        "selfCheck": {
+          "checked": 3,
+          "agree": 3,
+          "coverage": 100,
+          "differing": []
+        },
+        "scores": {
+          "overall": 70,
+          "security": 64,
+          "accessibility": 86,
+          "speed": 73,
+          "privacy": 31,
+          "search": 96
+        },
+        "topDeductions": {
+          "security": [
+            "No Content Security Policy (-10)",
+            "Page can be framed by other sites (-10)",
+            "Cookie without the Secure flag (-4)"
+          ],
+          "accessibility": [
+            "Text with low contrast (-10.5)",
+            "Images without a description (-1.2)",
+            "Heading levels skipped (-1.2)"
+          ],
+          "speed": [
+            "Pages are heavy (-20)",
+            "Many requests per page (-7)"
+          ],
+          "privacy": [
+            "Trackers (-40)",
+            "Tracking with no consent banner seen (-15)",
+            "Many other companies contacted (-8)"
+          ],
+          "search": [
+            "Pages without a title (-1.4)",
+            "Pages without a description (-0.7)",
+            "Pages without a main heading (-0.7)"
+          ]
+        },
+        "technologies": [
+          "Server: Vercel",
+          "Vercel",
+          "Next.js",
+          "React",
+          "Google Analytics",
+          "Google Tag Manager",
+          "Google Fonts"
+        ],
+        "peakRssMb": 403,
+        "lastLog": [
+          "[  14] 200  https://react.dev/blog/2024/05/22/react-conf-2024-recap  (265 queued)",
+          "[  15] 200  https://react.dev/blog/2025/04/23/react-labs-view-transitions-activity-and-more  (269 queued)",
+          "Checking accuracy: re-reading 3 pages slowly and comparing.",
+          "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
+          "Done in 85s: 15 pages, 153 assets, 4 files, 706 API responses.",
+          "269 URLs were still queued (page limit reached or stopped). Resume to continue."
+        ],
+        "flags": []
+      },
+      "lighthouse": {
+        "performance": 79,
+        "accessibility": 94,
+        "bestPractices": 100,
+        "seo": 92,
+        "lcpMs": 4112
+      },
+      "axe": {
+        "rules": 3,
+        "critical": 0,
+        "serious": 6,
+        "moderate": 1,
+        "minor": 0,
+        "score": 85,
+        "top": [
+          "color-contrast (serious, 5)",
+          "label-content-name-mismatch (serious, 1)",
+          "heading-order (moderate, 1)"
+        ]
+      },
+      "observatory": {
+        "grade": "C-",
+        "score": 45,
+        "testsFailed": 4,
+        "testsPassed": 8
+      }
+    },
+    {
+      "url": "https://tailwindcss.com/",
+      "kind": "heavy design system",
+      "expect": "ok",
+      "deepscrape": {
+        "seconds": 115,
+        "hung": false,
+        "crashed": false,
+        "error": null,
+        "pages": 15,
+        "okPages": 15,
+        "words": 31935,
+        "emptyPages": 0,
+        "statuses": "200:15",
+        "needSignIn": 1,
+        "robotsSkipped": 0,
+        "selfCheck": {
+          "checked": 3,
+          "agree": 3,
+          "coverage": 100,
+          "differing": []
+        },
+        "scores": {
+          "overall": 69,
+          "security": 41,
+          "accessibility": 95,
+          "speed": 66,
+          "privacy": 44,
+          "search": 100
+        },
+        "topDeductions": {
+          "security": [
+            "Sign-in form uses GET (-13.3)",
+            "No Content Security Policy (-10)",
+            "Page can be framed by other sites (-10)"
+          ],
+          "accessibility": [
+            "Pages without a main landmark (-5)",
+            "Heading levels skipped (-0.3)"
+          ],
+          "speed": [
+            "Pages are heavy (-20)",
+            "Many requests per page (-10)",
+            "Very large page structure (-3.7)"
+          ],
+          "privacy": [
+            "Trackers (-16)",
+            "Tracking with no consent banner seen (-15)",
+            "No privacy policy found (-15)"
+          ],
+          "search": []
+        },
+        "technologies": [
+          "Next.js",
+          "Google Analytics",
+          "Google Tag Manager",
+          "Server: cloudflare",
+          "Cloudflare",
+          "Vercel",
+          "Powered by: Next.js"
+        ],
+        "peakRssMb": 382,
+        "lastLog": [
+          "[  15] 200  https://tailwindcss.com/docs/colors  (292 queued)",
+          "Checking accuracy: re-reading 3 pages slowly and comparing.",
+          "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
+          "Done in 114s: 15 pages, 324 assets, 0 files, 1935 API responses.",
+          "292 URLs were still queued (page limit reached or stopped). Resume to continue.",
+          "1 pages need a sign-in or human check and were not scraped (listed in site.json)."
+        ],
+        "flags": []
+      },
+      "lighthouse": {
+        "performance": 69,
+        "accessibility": 85,
+        "bestPractices": 96,
+        "seo": 91,
+        "lcpMs": 13881
+      },
+      "axe": {
+        "rules": 9,
+        "critical": 5,
+        "serious": 18,
+        "moderate": 83,
+        "minor": 11,
+        "score": 40,
+        "top": [
+          "aria-allowed-attr (critical, 3)",
+          "image-alt (critical, 2)",
+          "color-contrast (serious, 16)",
+          "label-content-name-mismatch (serious, 1)",
+          "scrollable-region-focusable (serious, 1)"
+        ]
+      },
+      "observatory": {
+        "grade": "C",
+        "score": 50,
+        "testsFailed": 3,
+        "testsPassed": 9
+      }
+    },
+    {
+      "url": "https://www.gov.za/",
+      "kind": "South African government",
+      "expect": "ok",
+      "deepscrape": {
+        "seconds": 61,
+        "hung": false,
+        "crashed": false,
+        "error": null,
+        "pages": 15,
+        "okPages": 15,
+        "words": 11968,
+        "emptyPages": 0,
+        "statuses": "200:15",
+        "needSignIn": 0,
+        "robotsSkipped": 0,
+        "selfCheck": {
+          "checked": 3,
+          "agree": 3,
+          "coverage": 100,
+          "differing": []
+        },
+        "scores": {
+          "overall": 77,
+          "security": 78,
+          "accessibility": 82,
+          "speed": 99,
+          "privacy": 30,
+          "search": 98
+        },
+        "topDeductions": {
+          "security": [
+            "Cookie without the Secure flag (-4)",
+            "Content Security Policy allows inline scripts (-4)",
+            "Content Security Policy allows eval (-4)"
+          ],
+          "accessibility": [
+            "Links without text (-10)",
+            "Images without a description (-3)",
+            "Text with low contrast (-2.8)"
+          ],
+          "speed": [
+            "Pages are heavy (-1)"
+          ],
+          "privacy": [
+            "Trackers (-32)",
+            "Tracking with no consent banner seen (-15)",
+            "No privacy policy found (-15)"
+          ],
+          "search": [
+            "Pages without a description (-1.3)",
+            "Pages without a main heading (-0.7)"
+          ]
+        },
+        "technologies": [
+          "jQuery 4.1.0",
+          "Drupal",
+          "Google Analytics",
+          "Google Tag Manager",
+          "Font Awesome",
+          "Server: CWAF"
+        ],
+        "peakRssMb": 636,
+        "lastLog": [
+          "[  14] 200  https://www.gov.za/blog/marikana-lonmin  (192806 queued)",
+          "[  15] 200  https://www.gov.za/blog/hard-lessons-mining-tragedy  (192806 queued)",
+          "Checking accuracy: re-reading 3 pages slowly and comparing.",
+          "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
+          "Done in 59s: 15 pages, 69 assets, 2 files, 31 API responses.",
+          "192806 URLs were still queued (page limit reached or stopped). Resume to continue."
+        ],
+        "flags": []
+      },
+      "lighthouse": {
+        "performance": 71,
+        "accessibility": 75,
+        "bestPractices": 89,
+        "seo": 85,
+        "lcpMs": 4560
+      },
+      "axe": {
+        "rules": 13,
+        "critical": 2,
+        "serious": 26,
+        "moderate": 32,
+        "minor": 1,
+        "score": 32,
+        "top": [
+          "aria-required-attr (critical, 1)",
+          "image-alt (critical, 1)",
+          "color-contrast (serious, 14)",
+          "link-name (serious, 9)",
+          "list (serious, 1)"
+        ]
+      },
+      "observatory": {
+        "grade": "B+",
+        "score": 80,
+        "testsFailed": 1,
+        "testsPassed": 11
+      }
+    },
+    {
+      "url": "https://wordpress.org/news/",
+      "kind": "WordPress",
+      "expect": "ok",
+      "deepscrape": {
+        "seconds": 61,
+        "hung": false,
+        "crashed": false,
+        "error": null,
+        "pages": 15,
+        "okPages": 14,
+        "words": 6529,
+        "emptyPages": 0,
+        "statuses": "200:14 428:1",
+        "needSignIn": 0,
+        "robotsSkipped": 0,
+        "selfCheck": {
+          "checked": 3,
+          "agree": 3,
+          "coverage": 100,
+          "differing": []
+        },
+        "scores": {
+          "overall": 74,
+          "security": 58,
+          "accessibility": 83,
+          "speed": 92,
+          "privacy": 54,
+          "search": 84
+        },
+        "topDeductions": {
+          "security": [
+            "No Content Security Policy (-10)",
+            "No HSTS header (-5.4)",
+            "Page can be framed by other sites (-5.4)"
+          ],
+          "accessibility": [
+            "Images without a description (-15)",
+            "Pages without a stated language (-0.7)",
+            "Text with low contrast (-0.5)"
+          ],
+          "speed": [
+            "Pages are heavy (-5.6)",
+            "Very large page structure (-2)"
+          ],
+          "privacy": [
+            "Trackers (-40)",
+            "Many other companies contacted (-6)"
+          ],
+          "search": [
+            "Broken links inside the site (-15)",
+            "Pages that return an error (-0.7)"
+          ]
+        },
+        "technologies": [
+          "Server: nginx",
+          "WordPress 7.3-alpha-66164",
+          "WordPress",
+          "Google Analytics",
+          "Google Tag Manager",
+          "WooCommerce",
+          "jQuery 3.7.1",
+          "Google Fonts",
+          "reCAPTCHA"
+        ],
+        "peakRssMb": 450,
+        "lastLog": [
+          "[  14] 200  https://wordpress.org/enterprise/ecommerce/  (50474 queued)",
+          "[  15] 200  https://wordpress.org/enterprise/education/  (50474 queued)",
+          "Checking accuracy: re-reading 3 pages slowly and comparing.",
+          "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
+          "Done in 56s: 15 pages, 399 assets, 4 files, 32 API responses.",
+          "50474 URLs were still queued (page limit reached or stopped). Resume to continue."
+        ],
+        "flags": []
+      },
+      "lighthouse": {
+        "performance": 94,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 92,
+        "lcpMs": 2635
+      },
+      "axe": {
+        "rules": 3,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 3,
+        "minor": 0,
+        "score": 94,
+        "top": [
+          "landmark-no-duplicate-contentinfo (moderate, 1)",
+          "landmark-unique (moderate, 1)",
+          "region (moderate, 1)"
+        ]
+      },
+      "observatory": {
+        "grade": "C",
+        "score": 55,
+        "testsFailed": 4,
+        "testsPassed": 8
+      }
+    },
+    {
+      "url": "https://muneermiller.github.io/",
+      "kind": "owner's portfolio, GitHub Pages",
+      "expect": "ok",
+      "deepscrape": {
+        "seconds": 38,
+        "hung": false,
+        "crashed": false,
+        "error": null,
+        "pages": 24,
+        "okPages": 12,
+        "words": 9363,
+        "emptyPages": 1,
+        "statuses": "200:24",
+        "needSignIn": 0,
+        "robotsSkipped": 0,
+        "selfCheck": {
+          "checked": 3,
+          "agree": 3,
+          "coverage": 100,
+          "differing": []
+        },
+        "scores": {
+          "overall": 91,
+          "security": 65,
+          "accessibility": 99,
+          "speed": 98,
+          "privacy": 100,
+          "search": 91
+        },
+        "topDeductions": {
+          "security": [
+            "Page can be framed by other sites (-10)",
+            "No Content Security Policy (-9.6)",
+            "No HSTS header (-5.4)"
+          ],
+          "accessibility": [
+            "Pages without a main landmark (-0.8)",
+            "Text with low contrast (-0.3)",
+            "Heading levels skipped (-0.3)"
+          ],
+          "speed": [
+            "Pages are heavy (-2.2)"
+          ],
+          "privacy": [],
+          "search": [
+            "Pages without a description (-6.7)",
+            "Pages with very little text (-1.7)",
+            "Pages without a main heading (-0.8)"
+          ]
+        },
+        "technologies": [
+          "Server: GitHub.com",
+          "GitHub Pages",
+          "Google Fonts",
+          "Font Awesome",
+          "Google Analytics",
+          "Flutter",
+          "Bootstrap"
+        ],
+        "peakRssMb": 342,
+        "lastLog": [
+          "[  22] 200  https://muneermiller.github.io/WeThinkCode-Projects/medical-disclaimer.html  (1 queued)",
+          "[  23] 200  https://muneermiller.github.io/WeThinkCode-Projects/accessibility.html  (0 queued)",
+          "[  24] 200  https://muneermiller.github.io/WeThinkCode-Projects/credits.html  (0 queued)",
+          "Checking accuracy: re-reading 3 pages slowly and comparing.",
+          "Accuracy check: 3 of 3 sampled pages match their slow re-read (average coverage 100%).",
+          "Done in 35s: 24 pages, 45 assets, 13 files, 18 API responses."
+        ],
+        "flags": []
+      },
+      "lighthouse": {
+        "performance": 79,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 4167
+      },
+      "axe": {
+        "rules": 1,
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0,
+        "score": 95,
+        "top": [
+          "label-content-name-mismatch (serious, 1)"
+        ]
+      },
+      "observatory": {
+        "grade": "C",
+        "score": 50,
+        "testsFailed": 3,
+        "testsPassed": 9
+      }
+    }
+  ]
+}
